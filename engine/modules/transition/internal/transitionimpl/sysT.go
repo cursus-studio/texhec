@@ -32,6 +32,7 @@ func NewSysT[Component any](c ioc.Dic) ecs.SystemRegister {
 		s.componentArray = ecs.GetComponentArray[Component](s.World())
 
 		events.Listen(s.EventsBuilder(), s.ListenTransition)
+		events.Listen(s.EventsBuilder(), s.ListenRemoveTransition)
 
 		s.transitionArray.AddDirtySet(s.dirtySet)
 		events.Listen(s.EventsBuilder(), s.ListenFrame)
@@ -42,6 +43,9 @@ func NewSysT[Component any](c ioc.Dic) ecs.SystemRegister {
 
 func (s *sysT[Component]) ListenTransition(event transition.TransitionEvent[Component]) {
 	s.transitionArray.Set(event.Entity, event.Component)
+}
+func (s *sysT[Component]) ListenRemoveTransition(event transition.RemoveTransitionEvent[Component]) {
+	s.transitionArray.Remove(event.Entity)
 }
 
 func (s *sysT[Component]) ListenFrame(event loop.FrameEvent) {

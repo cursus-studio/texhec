@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               6             57             13            231
+Go                               6             57             13            244
 -------------------------------------------------------------------------------
-SUM:                             6             57             13            231
+SUM:                             6             57             13            244
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -52,6 +52,7 @@ SUM:                             6             57             13            231
   - `engine/modules/transition.Lerp`
   - `engine/modules/transition.LerpConstraint`
   - `engine/modules/transition.Progress`
+  - `engine/modules/transition.RemoveTransitionEvent`
   - `engine/modules/transition.Service`
   - `engine/modules/transition.To`
   - `engine/modules/transition.TransitionComponent`

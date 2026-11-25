@@ -2,7 +2,6 @@ package player
 
 import (
 	"core/modules/actions"
-	"engine/modules/connection"
 	"engine/modules/ecs"
 	"engine/modules/relation"
 	"engine/modules/uuid"
@@ -22,28 +21,17 @@ type PlayerUUIDComponent struct {
 	UUID uuid.UUID
 }
 type ActingPlayerComponent struct{}
-type ActingConnectionComponent struct{ Connection ecs.EntityID }
+type ActingConnectionComponent struct{ Connection uuid.UUID }
 
 func NewName(name string) NameComponent                { return NameComponent{name} }
 func NewColor(color mgl32.Vec3) ColorComponent         { return ColorComponent{color} }
 func NewPlayerUUID(uuid uuid.UUID) PlayerUUIDComponent { return PlayerUUIDComponent{uuid} }
 func NewActingPlayer() ActingPlayerComponent           { return ActingPlayerComponent{} }
-func NewActiongConnection(entity ecs.EntityID) ActingConnectionComponent {
-	return ActingConnectionComponent{entity}
+func NewActiongConnection(uuid uuid.UUID) ActingConnectionComponent {
+	return ActingConnectionComponent{uuid}
 }
 
 type OwnerLink struct{}
-
-//
-
-type AssignActingPlayerDTO struct {
-	connection.MsgCtx
-	PlayerUUID uuid.UUID
-}
-
-func NewAssignActingPlayerDTO(playerUUID uuid.UUID) AssignActingPlayerDTO {
-	return AssignActingPlayerDTO{PlayerUUID: playerUUID}
-}
 
 //
 
@@ -59,6 +47,16 @@ func NewPlayersConnection(acceptnewConnections bool) PlayersConnectionComponent 
 }
 func NewPlayerConnection(player uuid.UUID) PlayerConnectionComponent {
 	return PlayerConnectionComponent{player}
+}
+
+//
+
+type AssignPlayerActingConnectionEvent struct {
+	Player, Connection uuid.UUID
+}
+
+func NewAssignPlayerActingConnectionEvent(player, connection uuid.UUID) AssignPlayerActingConnectionEvent {
+	return AssignPlayerActingConnectionEvent{player, connection}
 }
 
 //

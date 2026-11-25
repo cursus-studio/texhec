@@ -75,14 +75,7 @@ func (s *Service) AfterTick(loop.TickEvent) {
 	if !ok {
 		return
 	}
-	for _, entity := range recording.Entities.GetIndices() {
-		components, _ := recording.Entities.Get(entity)
-		if len(components) == 0 {
-			s.state.Entities.Remove(entity)
-			continue
-		}
-		s.state.Entities.Set(entity, components)
-	}
+	s.state = recording
 	s.postTickEvents = s.postTickEvents[:0]
 }
 

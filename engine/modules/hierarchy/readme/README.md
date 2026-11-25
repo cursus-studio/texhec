@@ -13,18 +13,18 @@ goos: linux
 goarch: amd64
 pkg: engine/modules/hierarchy/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkChildren_1-8                          	222155427	         5.443 ns/op
-BenchmarkChildren_10-8                         	219609798	         5.464 ns/op
-BenchmarkChildren_100-8                        	222874813	         5.380 ns/op
-BenchmarkFlatChildren_1_1-8                    	182304591	         6.585 ns/op
-BenchmarkFlatChildren_10_10-8                  	183836434	         6.518 ns/op
-BenchmarkAddChildToParentWithGrandParent-8     	 7330680	       160.6 ns/op
-BenchmarkAddChildToParentWith5GrandParents-8   	 7226611	       164.7 ns/op
-BenchmarkRemoveChild-8                         	  976084	      1141 ns/op
-BenchmarkRemoveParentWith1Children-8           	   63080	     17757 ns/op
-BenchmarkRemoveParentWith100Children-8         	    8671	    139983 ns/op
+BenchmarkChildren_1-8                          	220916876	         5.529 ns/op
+BenchmarkChildren_10-8                         	219282109	         5.422 ns/op
+BenchmarkChildren_100-8                        	217110837	         5.514 ns/op
+BenchmarkFlatChildren_1_1-8                    	193696632	         6.212 ns/op
+BenchmarkFlatChildren_10_10-8                  	187740724	         6.367 ns/op
+BenchmarkAddChildToParentWithGrandParent-8     	 6440296	       178.8 ns/op
+BenchmarkAddChildToParentWith5GrandParents-8   	 6191734	       178.7 ns/op
+BenchmarkRemoveChild-8                         	  100779	    108945 ns/op
+BenchmarkRemoveParentWith1Children-8           	   75751	     15154 ns/op
+BenchmarkRemoveParentWith100Children-8         	   10000	    118493 ns/op
 PASS
-ok  	engine/modules/hierarchy/test	14.038s
+ok  	engine/modules/hierarchy/test	24.116s
 ```
 ## Lines of code
 ```
@@ -32,9 +32,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               9            127             22            587
+Go                               9            126             22            585
 -------------------------------------------------------------------------------
-SUM:                             9            127             22            587
+SUM:                             9            126             22            585
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -52,7 +52,6 @@ SUM:                             9            127             22            587
 
 `engine/modules/ecs`:
   - `engine/modules/ecs.ComponentArray`
-  - `engine/modules/ecs.ComponentComparator`
   - `engine/modules/ecs.EntityID`
   - `engine/modules/ecs.GetComponentArray`
   - `engine/modules/ecs.NewDirtySet`

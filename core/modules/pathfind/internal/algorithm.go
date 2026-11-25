@@ -20,11 +20,19 @@ type PriorityQueue []*Item
 
 func (pq PriorityQueue) Len() int { return len(pq) }
 func (pq PriorityQueue) Less(i, j int) bool {
-	if pq[i].fScore == pq[j].fScore {
-		// Tie-breaker: favor nodes closer to the goal (lower hScore / higher gScore)
+	if pq[i].fScore != pq[j].fScore {
+		return pq[i].fScore < pq[j].fScore
+	}
+	if pq[i].gScore != pq[j].gScore {
+		// Favor nodes closer to the goal (lower hScore / higher gScore)
 		return pq[i].gScore > pq[j].gScore
 	}
-	return pq[i].fScore < pq[j].fScore
+	// Final tie-break by coords so equal-cost nodes have a total order
+	// independent of insertion order.
+	if pq[i].coords.X != pq[j].coords.X {
+		return pq[i].coords.X < pq[j].coords.X
+	}
+	return pq[i].coords.Y < pq[j].coords.Y
 }
 func (pq PriorityQueue) Swap(i, j int) { pq[i], pq[j] = pq[j], pq[i] }
 func (pq *PriorityQueue) Push(x any)   { *pq = append(*pq, x.(*Item)) }

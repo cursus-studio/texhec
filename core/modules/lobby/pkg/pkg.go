@@ -25,7 +25,6 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 		typeregistrypkg.PkgT[lobby.SetPlayersWalletEvent],
 		typeregistrypkg.PkgT[lobby.AddPlayersUnitEvent],
 		typeregistrypkg.PkgT[lobby.RemovePlayersUnitEvent],
-		typeregistrypkg.PkgT[lobby.SetConnectionPlayerEvent],
 		typeregistrypkg.PkgT[lobby.SetPlayersConnectionEvent],
 
 		typeregistrypkg.PkgT[lobby.GenerateEvent],
@@ -45,7 +44,6 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 		netsyncpkg.EventPkg[lobby.SetPlayersWalletEvent],
 		netsyncpkg.EventPkg[lobby.AddPlayersUnitEvent],
 		netsyncpkg.EventPkg[lobby.RemovePlayersUnitEvent],
-		netsyncpkg.EventPkg[lobby.SetConnectionPlayerEvent],
 		netsyncpkg.EventPkg[lobby.SetPlayersConnectionEvent],
 
 		netsyncpkg.EventPkg[lobby.GenerateEvent],

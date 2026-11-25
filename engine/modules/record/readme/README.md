@@ -17,12 +17,12 @@ goos: linux
 goarch: amd64
 pkg: engine/modules/record/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkEntityRecording-8                  	  333686	      3678 ns/op
-BenchmarkCreateNEntitiesEntityRecording-8   	10982412	       128.6 ns/op
-BenchmarkEntityApply1Entities-8             	 7506349	       155.2 ns/op
-BenchmarkEntityApply10Entities-8            	 3837843	       310.2 ns/op
+BenchmarkEntityRecording-8                  	  366982	      3375 ns/op
+BenchmarkCreateNEntitiesEntityRecording-8   	10726291	       111.8 ns/op
+BenchmarkEntityApply1Entities-8             	 7124646	       167.7 ns/op
+BenchmarkEntityApply10Entities-8            	 2180480	       541.7 ns/op
 PASS
-ok  	engine/modules/record/test	6.100s
+ok  	engine/modules/record/test	9.183s
 ```
 ## Lines of code
 ```
@@ -30,14 +30,15 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               8            126             34            631
+Go                               8            124             35            661
 -------------------------------------------------------------------------------
-SUM:                             8            126             34            631
+SUM:                             8            124             35            661
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
 `engine`:
   - `engine.EngineWorld`
+  - `engine.Events`
   - `engine.UUID`
   - `engine.WarmUp`
   - `engine.World`
@@ -49,12 +50,15 @@ SUM:                             8            126             34            631
   - `engine/modules/datastructures.NewSet`
   - `engine/modules/datastructures.NewSparseArray`
   - `engine/modules/datastructures.NewSparseSet`
+  - `engine/modules/datastructures.NewStableSparseArray`
   - `engine/modules/datastructures.Set`
   - `engine/modules/datastructures.SparseArray`
   - `engine/modules/datastructures.SparseSet`
 
 `engine/modules/ecs`:
   - `engine/modules/ecs.AnyComponentArray`
+  - `engine/modules/ecs.ApplyEntity`
+  - `engine/modules/ecs.ApplyEntityEvent`
   - `engine/modules/ecs.ComponentArray`
   - `engine/modules/ecs.DirtySet`
   - `engine/modules/ecs.EntityID`
@@ -79,6 +83,9 @@ SUM:                             8            126             34            631
   - `engine/modules/record.UUIDState`
   - `engine/modules/record.Values`
 
+`engine/modules/transition`:
+  - `engine/modules/transition.RemoveTransitionEvent`
+
 `engine/modules/typeregistry/pkg`:
   - `engine/modules/typeregistry/pkg.PkgT`
 
@@ -93,4 +100,5 @@ SUM:                             8            126             34            631
   - `engine/pkg.Pkg`
 
 ### Third Party
+- `github.com/ogiusek/events`
 - `github.com/ogiusek/ioc/v2`

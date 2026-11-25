@@ -60,6 +60,9 @@ type TransitionEvent[Component any] struct {
 	Entity    ecs.EntityID
 	Component TransitionComponent[Component]
 }
+type RemoveTransitionEvent[Component any] struct {
+	Entity ecs.EntityID
+}
 
 func NewTransitionEvent[Component LerpConstraint[Component]](
 	entity ecs.EntityID,
@@ -73,6 +76,12 @@ func NewTransitionEvent[Component LerpConstraint[Component]](
 			duration,
 		),
 	}
+}
+func NewRemoveTransitionEvent[Component any](entity ecs.EntityID) RemoveTransitionEvent[Component] {
+	return RemoveTransitionEvent[Component]{entity}
+}
+func (RemoveTransitionEvent[Component]) ApplyEntity(entity ecs.EntityID) any {
+	return RemoveTransitionEvent[Component]{entity}
 }
 
 //

@@ -89,14 +89,6 @@ type ComponentArray[Component any] interface {
 	SetEmpty(Component)
 	// it gets called imidiately with current empty
 	GetEmpty() Component
-}
 
-//
-
-func ComponentComparator[Component any]() func(c1, c2 Component) bool {
-	equal := func(Component, Component) bool { return false }
-	if reflect.TypeFor[Component]().Comparable() {
-		equal = func(c1, c2 Component) bool { return any(c1) == any(c2) }
-	}
-	return equal
+	Equal(c1, c2 Component) bool
 }

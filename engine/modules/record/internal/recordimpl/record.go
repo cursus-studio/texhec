@@ -1,6 +1,7 @@
 package recordimpl
 
 import (
+	// "core/modules/player"
 	"engine"
 	"engine/modules/datastructures"
 	"engine/modules/ecs"
@@ -9,11 +10,13 @@ import (
 	"reflect"
 	"sync"
 
+	"github.com/ogiusek/events"
 	"github.com/ogiusek/ioc/v2"
 )
 
 type entityArray struct {
-	dirtySet ecs.DirtySet
+	removeTransitionEvent ecs.ApplyEntityEvent
+	dirtySet              ecs.DirtySet
 
 	// backwards dependencies
 	dependencies datastructures.Set[*BackwardRecording]
@@ -66,26 +69,32 @@ func (s *service) UUIDState(recording record.Recording) record.UUIDState {
 	return state
 }
 func (s *service) ApplyUUIDState(config record.Config, state record.UUIDState) {
-	arrays := make([]ecs.AnyComponentArray, 0, len(*config.ComponentsOrder))
+	arrays := make([]entityArray, 0, len(*config.ComponentsOrder))
 	for _, arrayType := range *config.ComponentsOrder {
 		array := s.GetWorldArray(arrayType, config)
 		array.PrepareBulk()
 		arrays = append(arrays, array)
 	}
-
-	overflowEntities := datastructures.NewSparseSet[ecs.EntityID]()
 	for _, array := range arrays {
 		for _, entity := range array.GetEntities() {
-			overflowEntities.Add(entity)
+			s.World().RemoveEntity(entity)
 		}
 	}
+	for _, array := range arrays {
+		array.CommitBulk()
+	}
 
+	for _, arrayType := range *config.ComponentsOrder {
+		array := s.GetWorldArray(arrayType, config)
+		array.PrepareBulk()
+		arrays = append(arrays, array)
+	}
 	for i, uuid := range state.Keys {
 		entity := s.UUID().CreateGetEntity(uuid)
-		overflowEntities.Remove(entity)
 		components := state.Values[i]
 		for i, component := range components {
 			array := arrays[i]
+			events.EmitAny(s.Events(), array.removeTransitionEvent.ApplyEntity(entity))
 			if component == nil {
 				array.Remove(entity)
 				continue
@@ -93,11 +102,6 @@ func (s *service) ApplyUUIDState(config record.Config, state record.UUIDState) {
 			array.SetAny(entity, component)
 		}
 	}
-
-	for _, overflowEntity := range overflowEntities.GetIndices() {
-		s.World().RemoveEntity(overflowEntity)
-	}
-
 	for _, array := range arrays {
 		array.CommitBulk()
 	}
@@ -182,18 +186,20 @@ func (s *service) GetWorldCopyArray(arrayType reflect.Type, config record.Config
 func (s *service) createWorldArrays(arrayType reflect.Type, config record.Config) (entityArray, ecs.AnyComponentArray) {
 	arrayKey := arrayType.String()
 	arrayCtor := config.RecordedComponents[arrayType]
+	worldArray, removeTransitionEvent := arrayCtor(s.World())
 	inheritCtor := config.InheritZero[arrayType]
 	entityArray := entityArray{
-		dirtySet:          ecs.NewDirtySet(),
-		dependencies:      datastructures.NewSet[*BackwardRecording](),
-		AnyComponentArray: arrayCtor(s.World()),
+		removeTransitionEvent: removeTransitionEvent,
+		dirtySet:              ecs.NewDirtySet(),
+		dependencies:          datastructures.NewSet[*BackwardRecording](),
+		AnyComponentArray:     worldArray,
 	}
 	entityArray.AddDirtySet(entityArray.dirtySet)
 	s.worldArrays[arrayKey] = entityArray
 	entityArray.dirtySet.Clear()
 
 	inheritCtor(s.World())
-	array := arrayCtor(s.worldCopy)
+	array, _ := arrayCtor(s.worldCopy)
 	s.worldCopyArrays[arrayKey] = array
 
 	for _, entity := range entityArray.GetEntities() {

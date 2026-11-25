@@ -4,6 +4,8 @@ import (
 	"engine/modules/datastructures"
 	"engine/modules/ecs"
 	"engine/modules/record"
+
+	"github.com/ogiusek/events"
 )
 
 type FowardRecording struct {
@@ -63,7 +65,7 @@ func (s *entityKeyedRecorder) StartBackwardsRecording(config record.Config) reco
 	recording := &BackwardRecording{
 		Config:          config,
 		WorldCopyArrays: make([]ecs.AnyComponentArray, 0, len(*config.ComponentsOrder)),
-		Entities:        datastructures.NewSparseArray[ecs.EntityID, []any](),
+		Entities:        datastructures.NewStableSparseArray[ecs.EntityID, []any](),
 	}
 	for _, arrayType := range *config.ComponentsOrder {
 		array := s.GetWorldArray(arrayType, config)
@@ -140,7 +142,7 @@ func (s *entityKeyedRecorder) Apply(config record.Config, recordings ...record.R
 		return
 	}
 
-	arrays := make([]ecs.AnyComponentArray, 0, len(*config.ComponentsOrder))
+	arrays := make([]entityArray, 0, len(*config.ComponentsOrder))
 	for _, arrayType := range *config.ComponentsOrder {
 		array := s.GetWorldArray(arrayType, config)
 		array.PrepareBulk()
@@ -165,6 +167,7 @@ func (s *entityKeyedRecorder) Apply(config record.Config, recordings ...record.R
 		}
 		for i, component := range components {
 			array := arrays[i]
+			events.EmitAny(s.Events(), array.removeTransitionEvent.ApplyEntity(entity))
 			if component == nil {
 				array.Remove(entity)
 				continue
@@ -185,7 +188,7 @@ func (s *entityKeyedRecorder) getStateFor(config record.Config, entities []ecs.E
 	}
 
 	recording := record.Recording{
-		Entities: datastructures.NewSparseArray[ecs.EntityID, []any](),
+		Entities: datastructures.NewStableSparseArray[ecs.EntityID, []any](),
 	}
 
 	for _, entity := range entities {

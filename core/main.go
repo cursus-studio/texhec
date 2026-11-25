@@ -151,7 +151,8 @@ func main() {
 
 // TODO
 
-// 1. fix pathfinding
-// 2. add texhec buildings
-// 3. add on itch io
-// 4. add AI
+// 1. health component isn't registered in netsync because of definitions
+// 2. fix pathfinding
+// 3. add texhec buildings
+// 4. add on itch io
+// 5. add AI

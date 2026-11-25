@@ -9,9 +9,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               7            139             36            761
+Go                               7            135             36            744
 -------------------------------------------------------------------------------
-SUM:                             7            139             36            761
+SUM:                             7            135             36            744
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -51,7 +51,6 @@ SUM:                             7            139             36            761
   - `core/modules/lobby.AddPlayerEvent`
   - `core/modules/lobby.AddPlayersUnitEvent`
   - `core/modules/lobby.Color`
-  - `core/modules/lobby.Connection`
   - `core/modules/lobby.GameCameraComponent`
   - `core/modules/lobby.GenerateEvent`
   - `core/modules/lobby.InputAddPlayerEvent`
@@ -73,7 +72,6 @@ SUM:                             7            139             36            761
   - `core/modules/lobby.NewSetPlayersConnectionEvent`
   - `core/modules/lobby.NewSetSeed`
   - `core/modules/lobby.PasteSeedEvent`
-  - `core/modules/lobby.Player`
   - `core/modules/lobby.PlayerUUID`
   - `core/modules/lobby.PlayersInitialsComponent`
   - `core/modules/lobby.ReRollSeedEvent`
@@ -82,7 +80,6 @@ SUM:                             7            139             36            761
   - `core/modules/lobby.RemovePlayersUnitEvent`
   - `core/modules/lobby.Seed`
   - `core/modules/lobby.Service`
-  - `core/modules/lobby.SetConnectionPlayerEvent`
   - `core/modules/lobby.SetPlayerColorEvent`
   - `core/modules/lobby.SetPlayerNameEvent`
   - `core/modules/lobby.SetPlayersConnectionEvent`
@@ -102,7 +99,6 @@ SUM:                             7            139             36            761
   - `core/modules/player.Name`
   - `core/modules/player.NameRelation`
   - `core/modules/player.NewActingPlayer`
-  - `core/modules/player.NewActiongConnection`
   - `core/modules/player.NewColor`
   - `core/modules/player.NewName`
   - `core/modules/player.NewPlayersConnection`

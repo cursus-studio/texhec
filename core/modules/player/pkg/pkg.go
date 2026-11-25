@@ -36,12 +36,16 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 		typeregistrypkg.PkgT[player.ColorComponent],
 		typeregistrypkg.PkgT[player.PlayerUUIDComponent],
 		typeregistrypkg.PkgT[player.ActingPlayerComponent],
-		typeregistrypkg.PkgT[player.AssignActingPlayerDTO],
+		typeregistrypkg.PkgT[player.ActingConnectionComponent],
+		typeregistrypkg.PkgT[player.AssignPlayerActingConnectionEvent],
 
 		netsyncpkg.ComponentPkg[player.NameComponent],
 		netsyncpkg.ComponentPkg[player.ColorComponent],
 		netsyncpkg.ComponentPkg[player.PlayerUUIDComponent],
+		netsyncpkg.ComponentPkg[player.ActingConnectionComponent],
 		netsyncpkg.ComponentPkg[uuid.LinkUUIDComponent[player.OwnerLink]],
+
+		netsyncpkg.EventPkg[player.AssignPlayerActingConnectionEvent],
 
 		connectionpkg.ParentPkg(func(c ioc.Dic) func(parent ecs.EntityID, conn ecs.EntityID, comp player.PlayersConnectionComponent) {
 			s := ioc.Get[game.GameWorld](c)
@@ -63,10 +67,7 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 				return 0, uuid
 			}
 			return func(parent, connEntity ecs.EntityID, comp player.PlayersConnectionComponent) {
-				conn, ok := s.Connection().Connection().Get(connEntity)
-				if !ok {
-					return
-				}
+				connUUID, _ := s.UUID().UUID().Get(connEntity)
 
 				playerEntity, playerUUID := getFreePlayer()
 				if playerEntity == 0 {
@@ -75,13 +76,10 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 						return
 					}
 					events.Emit(s.Events(), lobby.NewInputAddPlayerEvent())
-					playerEntity, playerUUID = getFreePlayer()
+					_, playerUUID = getFreePlayer()
 				}
 				s.Player().PlayerConnection().Set(connEntity, player.NewPlayerConnection(playerUUID))
-				s.Player().ActingConnection().Set(playerEntity, player.NewActiongConnection(connEntity))
-				if err := conn.Conn().Send(player.NewAssignActingPlayerDTO(playerUUID)); err != nil {
-					s.Logger().Warn(err)
-				}
+				events.Emit(s.Events(), player.NewAssignPlayerActingConnectionEvent(playerUUID, connUUID.ID))
 				events.Emit(s.Events(), lobby.NewReloadLobbyEvent())
 			}
 		}),
@@ -106,9 +104,14 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 			if !ok {
 				return world.Actions().Own().Error()
 			}
+
+			clientUUID, ok := world.UUID().UUID().Get(client)
+			if !ok {
+				return world.Actions().Own().Error()
+			}
 			// require player to be controled by client
 			conn, ok := world.Player().ActingConnection().Get(playerEntity)
-			if !ok || conn.Connection != client {
+			if !ok || conn.Connection != clientUUID.ID {
 				return world.Actions().Own().Error()
 			}
 			return nil

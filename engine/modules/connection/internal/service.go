@@ -98,6 +98,7 @@ func (s *service) OnConnectionMod(ecs.EntityID) {
 
 func (s *service) Register() error {
 	events.Listen(s.EventsBuilder(), s.OnFrame)
+	events.Listen(s.EventsBuilder(), s.OnSetUUID)
 	return nil
 }
 

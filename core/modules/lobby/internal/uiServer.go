@@ -16,6 +16,7 @@ import (
 	"engine/modules/seed"
 	"engine/modules/text"
 	"engine/modules/transform"
+	"fmt"
 	"strings"
 
 	"github.com/ogiusek/events"
@@ -30,10 +31,6 @@ func (s *service) setupServerLobbyVariables() {
 	s.Hierarchy().SetParent(hostEntity, s.Scene().Scene())
 	s.Player().PlayersConnection().Set(hostEntity, player.NewPlayersConnection(true))
 	s.NetSync().Clients().Set(hostEntity, netsync.ClientsComponent{})
-	if err := s.Connection().Host(hostEntity, ":8080"); err != nil {
-		s.Logger().Warn(err)
-		return
-	}
 	s.Seed().Seed().Set(hostEntity, seed.NewSeed(seed.New(21377137))) // seed.NewSeed(seed.New(s.Clock().Now().UnixNano()))
 	s.PlayersInitials().Set(hostEntity, s.NewPlayersInitials(economy.NewWallet(10), []ecs.EntityID{
 		s.Definitions().Objects().Farm,
@@ -43,7 +40,17 @@ func (s *service) setupServerLobbyVariables() {
 	s.GameCamera().Set(hostEntity, lobby.NewGameCamera(3))
 
 	events.Emit(s.Events(), lobby.NewInputAddPlayerEvent())
-	s.Player().ActingPlayer().Set(s.Player().Name().GetEntities()[0], player.NewActingPlayer())
+	players := s.Player().Name().GetEntities()
+	if len(players) == 0 {
+		s.Logger().Warn(fmt.Errorf("lobby: host player was not created"))
+		return
+	}
+	s.Player().ActingPlayer().Set(players[0], player.NewActingPlayer())
+
+	if err := s.Connection().Host(hostEntity, ":8080"); err != nil {
+		s.Logger().Warn(err)
+		return
+	}
 }
 
 func (s *service) renderServerLobby() {

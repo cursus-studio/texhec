@@ -4,9 +4,9 @@ import (
 	"core/game"
 	"core/modules/actions"
 	"core/modules/economy"
+	"core/modules/lobby"
 	"core/modules/player"
 	"engine/modules/ecs"
-	"engine/modules/loop"
 	"engine/modules/relation"
 	"engine/modules/uuid"
 	"fmt"
@@ -40,9 +40,11 @@ func NewService(c ioc.Dic) player.Service {
 	s.playerConnection = ecs.GetComponentArray[player.PlayerConnectionComponent](s.World())
 
 	s.Name().OnUpsert(s.OnPlayerUpsert)
-	s.playerUUID.OnUpsert(s.OnPlayerUUIDUpsert)
+	s.PlayerUUID().OnUpsert(s.OnPlayerUUIDUpsert)
+	s.PlayerUUID().OnUpsert(s.OnPlayerUUIDUpsert)
+	s.ActingConnection().OnUpsert(s.OnActingConnectionUpsert)
 
-	events.Listen(s.EventsBuilder(), s.OnAssignActingPlayerDTO)
+	events.Listen(s.EventsBuilder(), s.OnAssignPlayerActingConnection)
 
 	return s
 }
@@ -108,11 +110,6 @@ func (s *service) OnPlayerUpsert(playerEntity ecs.EntityID) {
 		return
 	}
 	s.Hierarchy().SetParent(playerEntity, worldGenerationEntity)
-	if _, ok := s.PlayerUUID().Get(playerEntity); !ok {
-		playerComp, _ := s.Name().Get(playerEntity)
-		playerUUID := s.UUID().NewDeterministicUUID(fmt.Appendf(nil, "player:%v", playerComp.Name))
-		s.PlayerUUID().Set(playerEntity, player.NewPlayerUUID(playerUUID))
-	}
 	if _, ok := s.Economy().Wallet().Get(playerEntity); !ok {
 		s.Economy().Wallet().Set(playerEntity, economy.NewWallet(0))
 	}
@@ -126,15 +123,29 @@ func (s *service) OnPlayerUUIDUpsert(playerEntity ecs.EntityID) {
 	s.UUID().UUID().Set(playerEntity, uuid.NewUUID(playerUUID.UUID))
 }
 
-func (s *service) OnAssignActingPlayerDTO(dto player.AssignActingPlayerDTO) {
-	if playerEntity, ok := s.UUID().Entity(dto.PlayerUUID); ok {
-		s.ActingPlayer().Set(playerEntity, player.NewActingPlayer())
+func (s *service) OnAssignPlayerActingConnection(event player.AssignPlayerActingConnectionEvent) {
+	playerEntity, ok := s.UUID().Entity(event.Player)
+	if !ok {
+		s.Logger().Warn(fmt.Errorf("player:AssignPlayerActingConnection passed invalid uuid"))
 		return
 	}
-	if _, ok := s.Connection().Connection().Get(dto.ConnEntity); !ok {
+	s.Player().ActingConnection().Set(playerEntity, player.NewActiongConnection(event.Connection))
+}
+
+func (s *service) OnActingConnectionUpsert(actingConnectionPlayer ecs.EntityID) {
+	actingConnection, ok := s.ActingConnection().Get(actingConnectionPlayer)
+	if !ok {
 		return
 	}
-	events.Emit(s.Events(), loop.NewEmitOnFrameEvent(dto))
+	connection, ok := s.UUID().Entity(actingConnection.Connection)
+	if !ok {
+		return
+	}
+	if _, ok := s.NetSync().Server().Get(connection); !ok {
+		return
+	}
+	s.ActingPlayer().Set(actingConnectionPlayer, player.NewActingPlayer())
+	events.Emit(s.Events(), lobby.NewReloadLobbyEvent())
 }
 
 func (s *service) GetContext() actions.PlayerContext {

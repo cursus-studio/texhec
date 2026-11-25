@@ -2,13 +2,14 @@ package record
 
 import (
 	"engine/modules/ecs"
+	"engine/modules/transition"
 	"reflect"
 )
 
 type Config struct {
 	ComponentsOrder    *[]reflect.Type
 	ComponentsIndices  map[reflect.Type]int
-	RecordedComponents map[reflect.Type]func(ecs.World) ecs.AnyComponentArray
+	RecordedComponents map[reflect.Type]func(ecs.World) (arr ecs.AnyComponentArray, removeTransition ecs.ApplyEntityEvent)
 	InheritZero        map[reflect.Type]func(ecs.World)
 }
 
@@ -17,7 +18,7 @@ func NewConfig() Config {
 	return Config{
 		ComponentsOrder:    &componentsOrder,
 		ComponentsIndices:  make(map[reflect.Type]int),
-		RecordedComponents: make(map[reflect.Type]func(ecs.World) ecs.AnyComponentArray),
+		RecordedComponents: make(map[reflect.Type]func(ecs.World) (ecs.AnyComponentArray, ecs.ApplyEntityEvent)),
 		InheritZero:        make(map[reflect.Type]func(ecs.World)),
 	}
 }
@@ -37,8 +38,8 @@ func AddToConfig[Component any](config Config) ComponentGetter[Component] {
 	i = len(*config.ComponentsOrder)
 	*config.ComponentsOrder = append(*config.ComponentsOrder, componentType)
 	config.ComponentsIndices[componentType] = i
-	config.RecordedComponents[componentType] = func(w ecs.World) ecs.AnyComponentArray {
-		return ecs.GetComponentArray[Component](w)
+	config.RecordedComponents[componentType] = func(w ecs.World) (ecs.AnyComponentArray, ecs.ApplyEntityEvent) {
+		return ecs.GetComponentArray[Component](w), transition.RemoveTransitionEvent[Component]{}
 	}
 	config.InheritZero[componentType] = func(inherit ecs.World) {
 		zero = ecs.GetComponentArray[Component](inherit).GetEmpty

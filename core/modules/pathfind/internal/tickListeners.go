@@ -103,7 +103,7 @@ func (s *service) PathfindOnTick(e loop.TickEvent) {
 		from, ok := s.Tile().Pos().Get(entity)
 		if !ok {
 			s.Logger().Log(tile.ErrInvalidPosition)
-			return
+			continue
 		}
 		target, _ := s.Target().Get(entity)
 		fromAligned, _ := from.Aligned()
@@ -123,9 +123,9 @@ func (s *service) PathfindOnTick(e loop.TickEvent) {
 			continue
 		}
 		step := pathfind.NewStep(grid.Coord(path[0].X), grid.Coord(path[0].Y))
-		for !s.Pathfind().CanStep(fromCoords, size, obstruction, step) {
-			path, _ = s.findPath(fromCoords, toCoords, size, obstruction)
-			step = pathfind.NewStep(grid.Coord(path[0].X), grid.Coord(path[0].Y))
+		if !s.Pathfind().CanStep(fromCoords, size, obstruction, step) {
+			s.Logger().Log(pathfind.ErrInvalidPath)
+			continue
 		}
 		s.Pathfind().Step().Set(entity, step)
 	}

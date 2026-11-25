@@ -7,6 +7,8 @@ import (
 	"engine/modules/ecs"
 	"engine/modules/entityregistry"
 	"engine/modules/grid"
+	netsyncpkg "engine/modules/netsync/pkg"
+	typeregistrypkg "engine/modules/typeregistry/pkg"
 	"math/bits"
 	"runtime"
 	"strconv"
@@ -15,6 +17,14 @@ import (
 )
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
+	pkgs := []ioc.Pkg{
+		typeregistrypkg.PkgT[generation.GeneratorComponent],
+
+		netsyncpkg.ComponentPkg[generation.GeneratorComponent],
+	}
+	for _, pkg := range pkgs {
+		pkg(b)
+	}
 	ioc.Register(b, func(c ioc.Dic) *internal.Config {
 		world := ioc.Get[game.GameWorld](c)
 		s := int(world.Grid().ChunkSize())

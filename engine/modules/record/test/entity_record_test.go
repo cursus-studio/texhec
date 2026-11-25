@@ -15,27 +15,37 @@ func TestEntityForwardRecording(t *testing.T) {
 	entity := s.World.NewEntity()
 	s.ComponentArray.Set(entity, initialState)
 
-	recordingID := s.Record.StartRecording(s.Config)
+	recording1ID := s.Record.StartRecording(s.Config)
+	recording2ID := s.Record.StartRecording(s.Config)
 
 	s.ComponentArray.Set(entity, middleState)
 	s.Record.Stop(s.Record.StartRecording(s.Config))
 	s.ComponentArray.Set(entity, finalState)
 
-	recording, ok := s.Record.Stop(recordingID)
+	recording1, ok := s.Record.Stop(recording1ID)
 	if !ok {
-		t.Error("expected recording to exist")
-		return
+		t.Fatal("expected recording to exist")
+	}
+	recording2, ok := s.Record.Stop(recording2ID)
+	if !ok {
+		t.Fatal("expected recording to exist")
 	}
 
-	if len(recording.Entities.GetIndices()) != 1 || recording.Entities.GetIndices()[0] != entity {
-		t.Errorf("expected array entities to be only entity [%v] not %v", entity, recording.Entities.GetIndices())
-		return
+	if len(recording1.Entities.GetIndices()) != 1 || recording1.Entities.GetIndices()[0] != entity {
+		t.Fatalf("expected array entities to be only entity [%v] not %v", entity, recording1.Entities.GetIndices())
 	}
-	if len(recording.Entities.GetValues()) != 1 ||
-		len(recording.Entities.GetValues()[0]) != 1 ||
-		recording.Entities.GetValues()[0][0] != finalState {
-		t.Errorf("expected array components to be only component [%v] not %v", finalState, recording.Entities.GetValues())
-		return
+	if len(recording1.Entities.GetValues()) != 1 ||
+		len(recording1.Entities.GetValues()[0]) != 1 ||
+		recording1.Entities.GetValues()[0][0] != finalState {
+		t.Fatalf("expected array components to be only component [%v] not %v", finalState, recording1.Entities.GetValues())
+	}
+	if len(recording2.Entities.GetIndices()) != 1 || recording2.Entities.GetIndices()[0] != entity {
+		t.Fatalf("expected array entities to be only entity [%v] not %v", entity, recording2.Entities.GetIndices())
+	}
+	if len(recording2.Entities.GetValues()) != 1 ||
+		len(recording2.Entities.GetValues()[0]) != 1 ||
+		recording2.Entities.GetValues()[0][0] != finalState {
+		t.Fatalf("expected array components to be only component [%v] not %v", finalState, recording2.Entities.GetValues())
 	}
 }
 
@@ -50,34 +60,43 @@ func TestEntityBackwardsRecording(t *testing.T) {
 	entity := s.World.NewEntity()
 	s.ComponentArray.Set(entity, initialState)
 
-	recordingID := s.Record.StartBackwardsRecording(s.Config)
+	recording1ID := s.Record.StartBackwardsRecording(s.Config)
+	recording2ID := s.Record.StartBackwardsRecording(s.Config)
 
 	s.ComponentArray.Set(entity, middleState)
 	s.Record.Stop(s.Record.StartRecording(s.Config))
 	s.ComponentArray.Set(entity, finalState)
 
-	recording, ok := s.Record.Stop(recordingID)
+	recording1, ok := s.Record.Stop(recording1ID)
 	if !ok {
-		t.Error("expected recording to exist")
-		return
+		t.Fatal("expected recording to exist")
+	}
+	recording2, ok := s.Record.Stop(recording2ID)
+	if !ok {
+		t.Fatal("expected recording to exist")
 	}
 
-	if len(recording.Entities.GetIndices()) != 1 || recording.Entities.GetIndices()[0] != entity {
-		t.Errorf("expected array entities to be only entity [%v] not %v", entity, recording.Entities.GetIndices())
-		return
+	if len(recording1.Entities.GetIndices()) != 1 || recording1.Entities.GetIndices()[0] != entity {
+		t.Fatalf("expected array entities to be only entity [%v] not %v", entity, recording1.Entities.GetIndices())
 	}
-	if len(recording.Entities.GetValues()) != 1 ||
-		len(recording.Entities.GetValues()[0]) != 1 ||
-		recording.Entities.GetValues()[0][0] != initialState {
-		t.Errorf("expected array components to be only component [%v] not %v", initialState, recording.Entities.GetValues())
-		return
+	if len(recording1.Entities.GetValues()) != 1 ||
+		len(recording1.Entities.GetValues()[0]) != 1 ||
+		recording1.Entities.GetValues()[0][0] != initialState {
+		t.Fatalf("expected array components to be only component [%v] not %v", initialState, recording1.Entities.GetValues())
+	}
+	if len(recording2.Entities.GetIndices()) != 1 || recording2.Entities.GetIndices()[0] != entity {
+		t.Fatalf("expected array entities to be only entity [%v] not %v", entity, recording2.Entities.GetIndices())
+	}
+	if len(recording2.Entities.GetValues()) != 1 ||
+		len(recording2.Entities.GetValues()[0]) != 1 ||
+		recording2.Entities.GetValues()[0][0] != initialState {
+		t.Fatalf("expected array components to be only component [%v] not %v", initialState, recording2.Entities.GetValues())
 	}
 
-	s.Record.Apply(s.Config, recording)
+	s.Record.Apply(s.Config, recording1)
 
 	if c, ok := s.ComponentArray.Get(entity); !ok || c != initialState {
-		t.Errorf("unexpected component on apply. expected %v %t got %v %t", initialState, true, c, ok)
-		return
+		t.Fatalf("unexpected component on apply. expected %v %t got %v %t", initialState, true, c, ok)
 	}
 }
 

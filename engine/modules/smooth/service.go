@@ -6,22 +6,7 @@ import (
 	"engine/modules/transition"
 )
 
-type AddWaypointEvent[StateComponent any] struct {
-	Entity ecs.EntityID
-	State  StateComponent
-}
-
-func NewAddWaypointEvent[StateComponent any](entity ecs.EntityID, state StateComponent) AddWaypointEvent[StateComponent] {
-	return AddWaypointEvent[StateComponent]{entity, state}
-}
-
-//
-
-type ServiceT[StateComponent any] interface {
-	// AddWaypoint appends a state snapshot for the next tick interval.
-	// Multiple waypoints within a single tick period are distributed evenly across the frame duration.
-	AddWaypoint(ecs.EntityID, StateComponent)
-}
+type ServiceT[StateComponent any] any
 
 type Service interface {
 	Start() ecs.SystemRegister

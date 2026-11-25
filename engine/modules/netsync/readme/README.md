@@ -6,7 +6,7 @@ synchronizes client and server worlds while accounting for permissions
 ```
 $ go test ./... -bench=.
 PASS
-ok  	engine/modules/netsync/test/prediction_test	0.017s
+ok  	engine/modules/netsync/test/prediction_test	0.015s
 ```
 ## Lines of code
 ```
@@ -14,10 +14,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              14            205             94           1033
+Go                              14            205             94           1030
 Markdown                         1              2              0              5
 -------------------------------------------------------------------------------
-SUM:                            15            207             94           1038
+SUM:                            15            207             94           1035
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -86,7 +86,6 @@ transparent events are going to be messed.
   - `engine/modules/record.Apply`
   - `engine/modules/record.ApplyUUIDState`
   - `engine/modules/record.Config`
-  - `engine/modules/record.Entities`
   - `engine/modules/record.NewConfig`
   - `engine/modules/record.Peek`
   - `engine/modules/record.Recording`
