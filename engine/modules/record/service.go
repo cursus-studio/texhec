@@ -38,13 +38,28 @@ type Service interface {
 }
 
 type RecordingID uint16
-type EntityComponents = []any
+type EntityComponents = []EntityComponent
+type EntityComponent struct {
+	Value    any
+	Modified bool
+}
+
+func NewEntityComponent(val any, modified bool) EntityComponent {
+	return EntityComponent{val, modified}
+}
 
 // recording cannot be encoded
 type Recording struct {
 	// [componentArrayLayoutID]any component
 	// nil for removed entity
 	Entities datastructures.SparseArray[ecs.EntityID, EntityComponents]
+}
+
+func NewEmptyRecording() Recording {
+	return NewRecording(datastructures.NewStableSparseArray[ecs.EntityID, EntityComponents]())
+}
+func NewRecording(entities datastructures.SparseArray[ecs.EntityID, EntityComponents]) Recording {
+	return Recording{entities}
 }
 
 //

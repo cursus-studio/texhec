@@ -34,17 +34,15 @@ func TestEntityForwardRecording(t *testing.T) {
 	if len(recording1.Entities.GetIndices()) != 1 || recording1.Entities.GetIndices()[0] != entity {
 		t.Fatalf("expected array entities to be only entity [%v] not %v", entity, recording1.Entities.GetIndices())
 	}
-	if len(recording1.Entities.GetValues()) != 1 ||
-		len(recording1.Entities.GetValues()[0]) != 1 ||
-		recording1.Entities.GetValues()[0][0] != finalState {
+	if val := recording1.Entities.GetValues()[0]; len(recording1.Entities.GetValues()) != 1 ||
+		len(val) != 1 || val[0].Value != finalState || !val[0].Modified {
 		t.Fatalf("expected array components to be only component [%v] not %v", finalState, recording1.Entities.GetValues())
 	}
 	if len(recording2.Entities.GetIndices()) != 1 || recording2.Entities.GetIndices()[0] != entity {
 		t.Fatalf("expected array entities to be only entity [%v] not %v", entity, recording2.Entities.GetIndices())
 	}
-	if len(recording2.Entities.GetValues()) != 1 ||
-		len(recording2.Entities.GetValues()[0]) != 1 ||
-		recording2.Entities.GetValues()[0][0] != finalState {
+	if val := recording2.Entities.GetValues()[0]; len(recording2.Entities.GetValues()) != 1 ||
+		len(val) != 1 || val[0].Value != finalState || !val[0].Modified {
 		t.Fatalf("expected array components to be only component [%v] not %v", finalState, recording2.Entities.GetValues())
 	}
 }
@@ -79,17 +77,15 @@ func TestEntityBackwardsRecording(t *testing.T) {
 	if len(recording1.Entities.GetIndices()) != 1 || recording1.Entities.GetIndices()[0] != entity {
 		t.Fatalf("expected array entities to be only entity [%v] not %v", entity, recording1.Entities.GetIndices())
 	}
-	if len(recording1.Entities.GetValues()) != 1 ||
-		len(recording1.Entities.GetValues()[0]) != 1 ||
-		recording1.Entities.GetValues()[0][0] != initialState {
+	if val := recording1.Entities.GetValues()[0]; len(recording1.Entities.GetValues()) != 1 ||
+		len(val) != 1 || val[0].Value != initialState || !val[0].Modified {
 		t.Fatalf("expected array components to be only component [%v] not %v", initialState, recording1.Entities.GetValues())
 	}
 	if len(recording2.Entities.GetIndices()) != 1 || recording2.Entities.GetIndices()[0] != entity {
 		t.Fatalf("expected array entities to be only entity [%v] not %v", entity, recording2.Entities.GetIndices())
 	}
-	if len(recording2.Entities.GetValues()) != 1 ||
-		len(recording2.Entities.GetValues()[0]) != 1 ||
-		recording2.Entities.GetValues()[0][0] != initialState {
+	if val := recording2.Entities.GetValues()[0]; len(recording2.Entities.GetValues()) != 1 ||
+		len(val) != 1 || val[0].Value != initialState || !val[0].Modified {
 		t.Fatalf("expected array components to be only component [%v] not %v", initialState, recording2.Entities.GetValues())
 	}
 
@@ -115,9 +111,8 @@ func TestEntityGetState(t *testing.T) {
 		t.Errorf("expected array entities to be only entity [%v] not %v", entity, recording.Entities.GetIndices())
 		return
 	}
-	if len(recording.Entities.GetValues()) != 1 ||
-		len(recording.Entities.GetValues()[0]) != 1 ||
-		recording.Entities.GetValues()[0][0] != initialState {
+	if val := recording.Entities.GetValues()[0]; len(recording.Entities.GetValues()) != 1 ||
+		len(val) != 1 || val[0].Value != initialState || !val[0].Modified {
 		t.Errorf("expected array components to be only component [%v] not %v", initialState, recording.Entities.GetValues())
 		return
 	}

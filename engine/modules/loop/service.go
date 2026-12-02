@@ -2,6 +2,7 @@
 package loop
 
 import (
+	"engine/modules/ecs"
 	"time"
 )
 
@@ -42,6 +43,7 @@ type FrameEvent struct{ Delta time.Duration }
 type Stats interface {
 	FrameBudget() time.Duration
 	FrameBudgetLeft() time.Duration
+	TickBudget() time.Duration
 }
 
 //
@@ -61,8 +63,8 @@ func NewEmitOnTickEvent(event any) EmitOnTickEvent {
 //
 
 type Service interface {
+	ecs.SystemRegister
 	LastTick() LastTickComponent
-	// also re-ticks
 	SyncToUnixNano(int64)
 
 	// Starts the game loop if it isn't started.

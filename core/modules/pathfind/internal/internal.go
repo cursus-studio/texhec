@@ -31,23 +31,6 @@ func NewService(c ioc.Dic) pathfind.Service {
 	s.speed = ecs.GetComponentArray[pathfind.SpeedComponent](s.World())
 	s.step = ecs.GetComponentArray[pathfind.StepComponent](s.World())
 
-	// events.Listen(s.EventsBuilder(), func(loop.TickEvent) {
-	// 	targetEntities := s.target.GetEntities()
-	// 	targets := []pathfind.TargetComponent{}
-	// 	for _, target := range targetEntities {
-	// 		target, _ := s.Target().Get(target)
-	// 		targets = append(targets, target)
-	// 	}
-	//
-	// 	stepEntities := s.step.GetEntities()
-	// 	steps := []pathfind.StepComponent{}
-	// 	for _, step := range stepEntities {
-	// 		step, _ := s.Step().Get(step)
-	// 		steps = append(steps, step)
-	// 	}
-	//
-	// 	s.Logger().Info(fmt.Errorf("%v %v", targets, steps))
-	// })
 	return s
 }
 

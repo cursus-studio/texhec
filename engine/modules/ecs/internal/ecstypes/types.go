@@ -77,6 +77,7 @@ type AnyComponentArray interface {
 	ComponentArrayListeners
 
 	ComponentType() reflect.Type
+	AnyEqual(c1, c2 Component) bool
 }
 type ComponentArray[Component any] interface {
 	AnyComponentArray

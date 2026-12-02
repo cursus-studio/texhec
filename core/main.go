@@ -80,6 +80,7 @@ func main() {
 		world.Smooth().Start(),
 		world.NetSync().Start(),
 		// update {
+		world.Loop(),
 		world.Connection(),
 
 		// inputs

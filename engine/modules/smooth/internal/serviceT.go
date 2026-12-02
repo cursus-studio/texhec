@@ -67,7 +67,7 @@ func (s *system[Component]) Last(event LastEvent) {
 		if !ok || beforeComponents == nil {
 			continue
 		}
-		before, ok := beforeComponents[0].(Component)
+		before, ok := beforeComponents[0].Value.(Component)
 		if !ok {
 			continue
 		}

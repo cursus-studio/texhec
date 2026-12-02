@@ -6,7 +6,7 @@ synchronizes client and server worlds while accounting for permissions
 ```
 $ go test ./... -bench=.
 PASS
-ok  	engine/modules/netsync/test/prediction_test	0.015s
+ok  	engine/modules/netsync/test/prediction_test	0.039s
 ```
 ## Lines of code
 ```
@@ -14,10 +14,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              14            205             94           1030
+Go                              14            207             94           1009
 Markdown                         1              2              0              5
 -------------------------------------------------------------------------------
-SUM:                            15            207             94           1035
+SUM:                            15            209             94           1014
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -53,7 +53,6 @@ transparent events are going to be messed.
   - `engine/modules/connection/pkg.ParentPkg`
 
 `engine/modules/datastructures`:
-  - `engine/modules/datastructures.NewSparseArray`
   - `engine/modules/datastructures.NewStableSparseArray`
   - `engine/modules/datastructures.SparseArray`
 
@@ -67,7 +66,9 @@ transparent events are going to be messed.
 `engine/modules/loop`:
   - `engine/modules/loop.FrameEvent`
   - `engine/modules/loop.LastTick`
+  - `engine/modules/loop.Stats`
   - `engine/modules/loop.SyncToUnixNano`
+  - `engine/modules/loop.TickBudget`
   - `engine/modules/loop.TickEvent`
   - `engine/modules/loop.UnixNano`
 
@@ -87,6 +88,7 @@ transparent events are going to be messed.
   - `engine/modules/record.ApplyUUIDState`
   - `engine/modules/record.Config`
   - `engine/modules/record.NewConfig`
+  - `engine/modules/record.NewEmptyRecording`
   - `engine/modules/record.Peek`
   - `engine/modules/record.Recording`
   - `engine/modules/record.RecordingID`

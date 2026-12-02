@@ -17,12 +17,12 @@ goos: linux
 goarch: amd64
 pkg: engine/modules/record/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkEntityRecording-8                  	  366982	      3375 ns/op
-BenchmarkCreateNEntitiesEntityRecording-8   	10726291	       111.8 ns/op
-BenchmarkEntityApply1Entities-8             	 7124646	       167.7 ns/op
-BenchmarkEntityApply10Entities-8            	 2180480	       541.7 ns/op
+BenchmarkEntityRecording-8                  	  268273	      4266 ns/op
+BenchmarkCreateNEntitiesEntityRecording-8   	 9488071	       155.3 ns/op
+BenchmarkEntityApply1Entities-8             	 5460278	       192.7 ns/op
+BenchmarkEntityApply10Entities-8            	 2164293	       564.8 ns/op
 PASS
-ok  	engine/modules/record/test	9.183s
+ok  	engine/modules/record/test	5.986s
 ```
 ## Lines of code
 ```
@@ -30,9 +30,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               8            124             35            661
+Go                               8            126             33            674
 -------------------------------------------------------------------------------
-SUM:                             8            124             35            661
+SUM:                             8            126             33            674
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -75,12 +75,17 @@ SUM:                             8            124             35            661
   - `engine/modules/record.EntityComponents`
   - `engine/modules/record.InheritZero`
   - `engine/modules/record.Keys`
+  - `engine/modules/record.Modified`
   - `engine/modules/record.NewConfig`
+  - `engine/modules/record.NewEmptyRecording`
+  - `engine/modules/record.NewEntityComponent`
+  - `engine/modules/record.NewRecording`
   - `engine/modules/record.RecordedComponents`
   - `engine/modules/record.Recording`
   - `engine/modules/record.RecordingID`
   - `engine/modules/record.Service`
   - `engine/modules/record.UUIDState`
+  - `engine/modules/record.Value`
   - `engine/modules/record.Values`
 
 `engine/modules/transition`:

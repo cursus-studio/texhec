@@ -39,6 +39,7 @@ SUM:                             4             27              8            138
   - `engine/modules/record.RecordingID`
   - `engine/modules/record.StartBackwardsRecording`
   - `engine/modules/record.Stop`
+  - `engine/modules/record.Value`
 
 `engine/modules/smooth`:
   - `engine/modules/smooth.Service`

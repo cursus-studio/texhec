@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"io"
 	"net"
 	"os"
 	"time"
@@ -20,7 +19,7 @@ func main() {
 		fmt.Printf("Error starting TCP listener: %v\n", err)
 		os.Exit(1)
 	}
-	defer listener.Close()
+	defer func() { _ = listener.Close() }()
 
 	fmt.Printf("[*] TCP Proxy running: %s <---> %s (Fake Ping: %v)\n", ListenAddr, TargetAddr, FakePing)
 
@@ -37,7 +36,7 @@ func main() {
 }
 
 func handleConnection(clientConn net.Conn) {
-	defer clientConn.Close()
+	defer func() { _ = clientConn.Close() }()
 
 	// Connect to the actual target application on port 8080
 	targetConn, err := net.Dial("tcp", TargetAddr)
@@ -45,7 +44,7 @@ func handleConnection(clientConn net.Conn) {
 		fmt.Printf("Error connecting to target %s: %v\n", TargetAddr, err)
 		return
 	}
-	defer targetConn.Close()
+	defer func() { _ = targetConn.Close() }()
 
 	// Use a channel or wait group to close both sides when one disconnects
 	done := make(chan struct{})
@@ -70,9 +69,9 @@ func proxyWithDelay(src net.Conn, dst net.Conn, delay time.Duration) {
 	for {
 		n, err := src.Read(buf)
 		if err != nil {
-			if err != io.EOF {
-				// Connection closed or reset
-			}
+			// if err != io.EOF {
+			// Connection closed or reset
+			// }
 			break
 		}
 

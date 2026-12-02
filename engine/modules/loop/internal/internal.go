@@ -4,6 +4,7 @@ import (
 	"engine"
 	"engine/modules/ecs"
 	"engine/modules/loop"
+	"engine/modules/uuid"
 	"slices"
 	"time"
 
@@ -22,7 +23,6 @@ type service struct {
 	FrameDuration time.Duration
 
 	LastFrameTime time.Time
-	TickProgress  time.Duration
 
 	Ticker *time.Ticker
 }
@@ -38,21 +38,26 @@ func NewService(c ioc.Dic) loop.Service {
 	// FrameDuration is initalized lazily
 
 	// LastFrameTime is initialized lazily
-	s.TickProgress = 0
 
 	s.Ticker = nil
 
+	return s
+}
+
+func (s *service) Register() error {
 	events.Listen(s.EventsBuilder(), func(loop.StopEvent) {
 		s.Running = false
 	})
 
+	uuid := uuid.NewUUID(s.UUID().NewDeterministicUUID([]byte("loop.LastTickComponent")))
 	events.Listen(s.EventsBuilder(), func(loop.TickEvent) {
 		entity, lastTick, ok := s.lastTick.GetSingleton()
 		if !ok {
 			entity = s.World().NewEntity()
 		}
-		defer s.lastTick.Set(entity, lastTick)
 		lastTick.UnixNano = time.Unix(0, lastTick.UnixNano).Add(s.TickDuration).UnixNano()
+		s.UUID().UUID().Set(entity, uuid)
+		s.lastTick.Set(entity, lastTick)
 	})
 
 	//
@@ -83,7 +88,7 @@ func NewService(c ioc.Dic) loop.Service {
 
 	events.Listen(s.EventsBuilder(), s.Configure)
 
-	return s
+	return nil
 }
 
 func (s *service) LastTick() loop.LastTickComponent {
@@ -108,9 +113,7 @@ func (s *service) Run(e loop.ConfigureEvent) {
 		s.LastFrameTime = currentTime
 
 		frameEvent := loop.FrameEvent{Delta: delta}
-		s.TickProgress += delta
-		for s.TickProgress > s.TickDuration {
-			s.TickProgress -= s.TickDuration
+		for _, lastTick, _ := s.lastTick.GetSingleton(); lastTick.UnixNano <= s.Clock().Now().Add(-s.TickDuration).UnixNano(); _, lastTick, _ = s.lastTick.GetSingleton() {
 			events.Emit(s.Events(), loop.TickEvent{Delta: s.TickDuration})
 		}
 		events.Emit(s.Events(), frameEvent)
@@ -123,15 +126,14 @@ func (s *service) Configure(e loop.ConfigureEvent) {
 	s.FrameDuration = time.Second / time.Duration(e.FPS)
 
 	now := s.Clock().Now()
-	s.TickProgress = now.Sub(now.Truncate(s.TickDuration))
 
-	tickTime := now.Add(-s.TickProgress)
+	tickTime := now.Add(-now.Sub(now.Truncate(s.TickDuration)))
 	entity, lastTick, ok := s.lastTick.GetSingleton()
 	if !ok {
 		entity = s.World().NewEntity()
 	}
-	defer s.lastTick.Set(entity, lastTick)
 	lastTick.UnixNano = tickTime.UnixNano()
+	s.lastTick.Set(entity, lastTick)
 
 	prev := s.Ticker
 	s.Ticker = time.NewTicker(s.FrameDuration)
@@ -145,11 +147,9 @@ func (s *service) SyncToUnixNano(lastTickUnix int64) {
 	if !ok {
 		entity = s.World().NewEntity()
 	}
-	defer s.lastTick.Set(entity, lastTick)
-	lastTick.UnixNano = time.Unix(0, lastTick.UnixNano).Add(-s.TickDuration).UnixNano()
-	for s.LastTick().UnixNano-lastTickUnix != 0 {
-		events.Emit(s.Events(), loop.TickEvent{Delta: s.TickDuration})
-	}
+
+	lastTick.UnixNano = min(lastTick.UnixNano, lastTickUnix)
+	s.lastTick.Set(entity, lastTick)
 }
 
 func (s *service) Stats() loop.Stats { return s }
@@ -161,6 +161,8 @@ func (s *service) FrameBudget() time.Duration {
 func (s *service) FrameBudgetLeft() time.Duration {
 	return max(0, s.LastFrameTime.Add(s.FrameDuration).Sub(s.Clock().Now()))
 }
+
+func (s *service) TickBudget() time.Duration { return s.TickDuration }
 
 func (s *service) EmitOnFrame(event any) {
 	entity := s.World().NewEntity()

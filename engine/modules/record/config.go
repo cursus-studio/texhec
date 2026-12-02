@@ -23,7 +23,7 @@ func NewConfig() Config {
 	}
 }
 
-type ComponentGetter[Component any] func(components []any) (Component, bool)
+type ComponentGetter[Component any] func(components EntityComponents) (Component, bool)
 
 func AddToConfig[Component any](config Config) ComponentGetter[Component] {
 	zero := func() Component {
@@ -46,15 +46,13 @@ func AddToConfig[Component any](config Config) ComponentGetter[Component] {
 	}
 
 cleanup:
-	return func(components []any) (Component, bool) {
+	return func(components EntityComponents) (Component, bool) {
 		if len(components) == 0 {
 			return zero(), false
 		}
-		if components[i] == nil {
+		if components[i].Value == nil {
 			return zero(), false
 		}
-		return components[i].(Component), true
+		return components[i].Value.(Component), true
 	}
 }
-
-//

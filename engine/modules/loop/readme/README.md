@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             56             21            204
+Go                               3             61             20            208
 -------------------------------------------------------------------------------
-SUM:                             3             56             21            204
+SUM:                             3             61             20            208
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -19,11 +19,13 @@ SUM:                             3             56             21            204
   - `engine.EngineWorld`
   - `engine.Events`
   - `engine.EventsBuilder`
+  - `engine.UUID`
   - `engine.World`
 
 `engine/modules/ecs`:
   - `engine/modules/ecs.ComponentArray`
   - `engine/modules/ecs.GetComponentArray`
+  - `engine/modules/ecs.SystemRegister`
 
 `engine/modules/loop`:
   - `engine/modules/loop.ConfigureEvent`
@@ -44,10 +46,16 @@ SUM:                             3             56             21            204
 
 `engine/modules/netsync/pkg`:
   - `engine/modules/netsync/pkg.AddTickEvent`
+  - `engine/modules/netsync/pkg.ComponentPkg`
   - `engine/modules/netsync/pkg.Config`
 
 `engine/modules/typeregistry/pkg`:
   - `engine/modules/typeregistry/pkg.PkgT`
+
+`engine/modules/uuid`:
+  - `engine/modules/uuid.NewDeterministicUUID`
+  - `engine/modules/uuid.NewUUID`
+  - `engine/modules/uuid.UUID`
 
 ### Third Party
 - `github.com/ogiusek/events`

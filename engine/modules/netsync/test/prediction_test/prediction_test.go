@@ -10,43 +10,43 @@ import (
 func TestPredictions(t *testing.T) {
 	w := NewWorld(t)
 
-	lastCompValue := Component(0)
-	w.AssertState(NewValue(int(lastCompValue)))
+	var lastCompValue Component
+	w.AssertState(NewValue(lastCompValue))
 
 	w.PredictionID.QueueID(prediction.IgnoreEventID)
-	events.Emit(w.Events(), IncreaseToNextOddEvent{})
-	w.AssertWorldState(lastCompValue.NextOdd(), Queued(0), Flushed{})
+	events.Emit(w.Events(), Op2Event{})
+	w.AssertWorldState(lastCompValue.Op2(), Queued(0), Flushed{})
 
-	lastCompValue = lastCompValue.NextOdd().NextEven()
+	lastCompValue = lastCompValue.Op2().Op1()
 
 	w.PredictionID.QueueID(prediction.IgnoreEventID)
-	events.Emit(w.Events(), IncreaseToNextEvenEvent{})
+	events.Emit(w.Events(), Op1Event{})
 	w.AssertWorldState(lastCompValue, Queued(0), Flushed{})
 
-	// client predicts ticks and server sends them and [IncreaseByTenEvent] should be applied only once per its emission
+	// client predicts ticks and server sends them and [TickEvent] should be applied only once per its emission
 	{
-		events.Emit(w.Events(), IncreaseByTenEvent{})
-		w.AssertWorldState(lastCompValue.IncrementByTen(), Queued(1), Flushed{})
+		events.Emit(w.Events(), TickEvent{})
+		w.AssertWorldState(lastCompValue.Tick(), Queued(1), Flushed{})
 
-		events.Emit(w.Events(), IncreaseByTenEvent{})
-		w.AssertWorldState(lastCompValue.IncrementByTen().IncrementByTen(), Queued(2), Flushed{})
+		events.Emit(w.Events(), TickEvent{})
+		w.AssertWorldState(lastCompValue.Tick().Tick(), Queued(2), Flushed{})
 
-		lastCompValue = lastCompValue.IncrementByTen().IncrementByTen()
+		lastCompValue = lastCompValue.Tick().Tick()
 
-		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: IncreaseByTenEvent{}})
+		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: TickEvent{}})
 		w.AssertWorldState(lastCompValue, Queued(1), Flushed{})
 
-		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: IncreaseByTenEvent{}})
+		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: TickEvent{}})
 		w.AssertWorldState(lastCompValue, Queued(0), Flushed{})
 	}
 
 	// test reconcile
 	{
 		for range MaxPredictions {
-			events.Emit(w.Events(), IncreaseToNextOddEvent{})
+			events.Emit(w.Events(), Op2Event{})
 		}
 		// expecte reconcile
-		events.Emit(w.Events(), IncreaseToNextOddEvent{})
+		events.Emit(w.Events(), Op2Event{})
 		w.AssertWorldState(lastCompValue, Queued(0), Flushed{})
 	}
 
@@ -59,15 +59,15 @@ func TestPredictions(t *testing.T) {
 	// - server mirrors [prediction.ClientEvent] and send it to [prediction.Service.QueueServerEvent]
 	//   removes [prediction.Prediction]
 	{
-		events.Emit(w.Events(), IncreaseToNextOddEvent{})
+		events.Emit(w.Events(), Op2Event{})
 		predictionID := w.AssertWorldState(
-			lastCompValue.NextOdd(), Queued(1), Flushed{IncreaseToNextOddEvent{}})[0]
+			lastCompValue.Op2(), Queued(1), Flushed{Op2Event{}})[0]
 
-		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: IncreaseToNextEvenEvent{}})
+		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: Op1Event{}})
 		w.AssertWorldState(
-			lastCompValue.NextEven().NextOdd(), Queued(1), Flushed{})
+			lastCompValue.Op1().Op2(), Queued(1), Flushed{})
 
-		lastCompValue = lastCompValue.NextEven().NextOdd()
+		lastCompValue = lastCompValue.Op1().Op2()
 
 		err := w.Prediction.ServerResponseToPrediction(predictionID, true)
 		w.AssertSuccess(err)
@@ -88,56 +88,56 @@ func TestPredictions(t *testing.T) {
 	//   the confirmed tick must stay applied even though its prediction was dequeued earlier
 	// - server responds to [prediction.ClientEvent] and removes the normal [prediction.Prediction] in order
 	{
-		events.Emit(w.Events(), IncreaseToNextOddEvent{})
+		events.Emit(w.Events(), Op2Event{})
 		firstPredictionID := w.AssertWorldState(
-			lastCompValue.NextOdd(), Queued(1), Flushed{IncreaseToNextOddEvent{}})[0]
+			lastCompValue.Op2(), Queued(1), Flushed{Op2Event{}})[0]
 
-		events.Emit(w.Events(), IncreaseByFiveTickEvent{})
-		w.AssertWorldState(lastCompValue.NextOdd().IncrementByFive(), Queued(2), Flushed{})
+		events.Emit(w.Events(), TickEvent{})
+		w.AssertWorldState(lastCompValue.Op2().Tick(), Queued(2), Flushed{})
 
 		// tick prediction is confirmed out of order, no re-application is needed
-		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: IncreaseByFiveTickEvent{}})
-		w.AssertWorldState(lastCompValue.IncrementByFive().NextOdd(), Queued(1), Flushed{})
+		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: TickEvent{}})
+		w.AssertWorldState(lastCompValue.Tick().Op2(), Queued(1), Flushed{})
 
-		events.Emit(w.Events(), IncreaseToNextEvenEvent{})
+		events.Emit(w.Events(), Op1Event{})
 		secondPredictionID := w.AssertWorldState(
-			lastCompValue.IncrementByFive().NextOdd().NextEven(), Queued(2),
-			Flushed{IncreaseToNextEvenEvent{}})[0]
+			lastCompValue.Tick().Op2().Op1(), Queued(2),
+			Flushed{Op1Event{}})[0]
 
 		// rejecting the first normal event must keep the confirmed tick applied
 		err := w.Prediction.ServerResponseToPrediction(firstPredictionID, true)
 		w.AssertSuccess(err)
-		w.AssertWorldState(lastCompValue.IncrementByFive().NextOdd().NextEven(), Queued(1), Flushed{})
+		w.AssertWorldState(lastCompValue.Tick().Op2().Op1(), Queued(1), Flushed{})
 
 		err = w.Prediction.ServerResponseToPrediction(secondPredictionID, true)
 		w.AssertSuccess(err)
-		w.AssertWorldState(lastCompValue.IncrementByFive().NextOdd().NextEven(), Queued(0), Flushed{})
+		w.AssertWorldState(lastCompValue.Tick().Op2().Op1(), Queued(0), Flushed{})
 
-		lastCompValue = lastCompValue.IncrementByFive().NextOdd().NextEven()
+		lastCompValue = lastCompValue.Tick().Op2().Op1()
 	}
 
 	// client prediction in between ticks
 	{
-		events.Emit(w.Events(), IncreaseByTenEvent{})
-		w.AssertWorldState(lastCompValue.IncrementByTen(), Queued(1), Flushed{})
+		events.Emit(w.Events(), TickEvent{})
+		w.AssertWorldState(lastCompValue.Tick(), Queued(1), Flushed{})
 
-		events.Emit(w.Events(), IncreaseToNextOddEvent{})
+		events.Emit(w.Events(), Op2Event{})
 		predictionID := w.AssertWorldState(
-			lastCompValue.IncrementByTen().NextOdd(), Queued(2), Flushed{IncreaseToNextOddEvent{}})[0]
+			lastCompValue.Tick().Op2(), Queued(2), Flushed{Op2Event{}})[0]
 
-		events.Emit(w.Events(), IncreaseByTenEvent{})
-		w.AssertWorldState(lastCompValue.IncrementByTen().NextOdd().IncrementByTen(), Queued(3), Flushed{})
+		events.Emit(w.Events(), TickEvent{})
+		w.AssertWorldState(lastCompValue.Tick().Op2().Tick(), Queued(3), Flushed{})
 
-		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: IncreaseByTenEvent{}})
-		w.AssertWorldState(lastCompValue.IncrementByTen().NextOdd().IncrementByTen(), Queued(2), Flushed{})
+		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: TickEvent{}})
+		w.AssertWorldState(lastCompValue.Tick().Op2().Tick(), Queued(2), Flushed{})
 
 		err := w.Prediction.ServerResponseToPrediction(predictionID, true)
 		w.AssertSuccess(err)
-		w.AssertWorldState(lastCompValue.IncrementByTen().NextOdd().IncrementByTen(), Queued(1), Flushed{})
+		w.AssertWorldState(lastCompValue.Tick().Op2().Tick(), Queued(1), Flushed{})
 
-		lastCompValue = lastCompValue.IncrementByTen().NextOdd().IncrementByTen()
+		lastCompValue = lastCompValue.Tick().Op2().Tick()
 
-		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: IncreaseByTenEvent{}})
+		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: TickEvent{}})
 		w.AssertWorldState(lastCompValue, Queued(0), Flushed{})
 	}
 
@@ -148,15 +148,15 @@ func TestPredictions(t *testing.T) {
 	//   removes [prediction.Prediction]
 	//   creates again other [prediction.Prediction]
 	{
-		events.Emit(w.Events(), IncreaseToNextEvenEvent{})
+		events.Emit(w.Events(), Op1Event{})
 		serverResponse := w.AssertWorldState(
-			lastCompValue.NextEven(), Queued(1), Flushed{IncreaseToNextEvenEvent{}})[0]
+			lastCompValue.Op1(), Queued(1), Flushed{Op1Event{}})[0]
 
-		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: IncreaseToNextEvenEvent{}})
+		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: Op1Event{}})
 		w.AssertWorldState(
-			lastCompValue.NextEven().NextEven(), Queued(1), Flushed{})
+			lastCompValue.Op1().Op1(), Queued(1), Flushed{})
 
-		lastCompValue = lastCompValue.NextEven()
+		lastCompValue = lastCompValue.Op1()
 
 		err := w.Prediction.ServerResponseToPrediction(serverResponse, false)
 		w.AssertSuccess(err)
@@ -166,9 +166,9 @@ func TestPredictions(t *testing.T) {
 	// server sends [prediction.ServerEvent] :
 	// - server sends [prediction.ServerEvent] and send it to [prediction.Service.QueueServerEvent]
 	{
-		lastCompValue = lastCompValue.NextEven()
+		lastCompValue = lastCompValue.Op1()
 
-		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: IncreaseToNextEvenEvent{}})
+		w.Prediction.QueueServerEvent(prediction.ServerEvent{Event: Op1Event{}})
 		w.AssertWorldState(
 			lastCompValue, Queued(0), Flushed{})
 	}

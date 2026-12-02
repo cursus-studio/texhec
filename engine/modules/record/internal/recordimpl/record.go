@@ -1,7 +1,6 @@
 package recordimpl
 
 import (
-	// "core/modules/player"
 	"engine"
 	"engine/modules/datastructures"
 	"engine/modules/ecs"
@@ -95,11 +94,14 @@ func (s *service) ApplyUUIDState(config record.Config, state record.UUIDState) {
 		for i, component := range components {
 			array := arrays[i]
 			events.EmitAny(s.Events(), array.removeTransitionEvent.ApplyEntity(entity))
-			if component == nil {
+			if !component.Modified {
+				continue
+			}
+			if component.Value == nil {
 				array.Remove(entity)
 				continue
 			}
-			array.SetAny(entity, component)
+			array.SetAny(entity, component.Value)
 		}
 	}
 	for _, array := range arrays {
@@ -133,17 +135,20 @@ func (s *service) synchronizeArrayState(
 			if _, ok := recording.Entities.Get(entity); ok {
 				continue
 			}
-			var components []any
+			var components record.EntityComponents
 			if !s.worldCopy.EntityExists(entity) {
 				goto saveEntity
 			}
-			components = make([]any, 0, len(recording.WorldCopyArrays))
-			for _, array := range recording.WorldCopyArrays {
-				component, ok := array.GetAny(entity)
+			components = make(record.EntityComponents, 0, len(recording.WorldCopyArrays))
+			for i, worldCopyArray := range recording.WorldCopyArrays {
+				worldArray := recording.WorldArrays[i]
+				originalComponent, originalComponentOk := worldArray.GetAny(entity)
+				component, ok := worldCopyArray.GetAny(entity)
+				modified := originalComponentOk != ok || !worldArray.AnyEqual(originalComponent, component)
 				if !ok {
 					component = nil
 				}
-				components = append(components, component)
+				components = append(components, record.NewEntityComponent(component, modified))
 			}
 		saveEntity:
 			recording.Entities.Set(entity, components)

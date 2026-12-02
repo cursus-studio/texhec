@@ -15,8 +15,9 @@ type FowardRecording struct {
 
 type BackwardRecording struct {
 	Config          record.Config
+	WorldArrays     []ecs.AnyComponentArray
 	WorldCopyArrays []ecs.AnyComponentArray
-	Entities        datastructures.SparseArray[ecs.EntityID, []any]
+	Entities        datastructures.SparseArray[ecs.EntityID, record.EntityComponents]
 }
 
 type entityKeyedRecorder struct {
@@ -64,13 +65,15 @@ func (s *entityKeyedRecorder) StartBackwardsRecording(config record.Config) reco
 	id := s.getID()
 	recording := &BackwardRecording{
 		Config:          config,
+		WorldArrays:     make([]ecs.AnyComponentArray, 0, len(*config.ComponentsOrder)),
 		WorldCopyArrays: make([]ecs.AnyComponentArray, 0, len(*config.ComponentsOrder)),
-		Entities:        datastructures.NewStableSparseArray[ecs.EntityID, []any](),
+		Entities:        datastructures.NewStableSparseArray[ecs.EntityID, record.EntityComponents](),
 	}
 	for _, arrayType := range *config.ComponentsOrder {
 		array := s.GetWorldArray(arrayType, config)
 		array.dependencies.Add(recording)
 		worldCopyArray := s.GetWorldCopyArray(arrayType, config)
+		recording.WorldArrays = append(recording.WorldArrays, array)
 		recording.WorldCopyArrays = append(recording.WorldCopyArrays, worldCopyArray)
 	}
 	s.backwardsRecordings.Set(id, recording)
@@ -119,7 +122,7 @@ func (s *entityKeyedRecorder) Stop(id record.RecordingID) (record.Recording, boo
 		s.backwardsRecordings.Remove(id)
 		s.holes.Add(id)
 
-		return record.Recording{Entities: recording.Entities}, true
+		return record.NewRecording(recording.Entities), true
 	}
 	return record.Recording{}, false
 }
@@ -132,7 +135,7 @@ func (s *entityKeyedRecorder) Peek(id record.RecordingID) (r record.Recording, o
 	}
 	if recording, ok := s.backwardsRecordings.Get(id); ok {
 		s.SyncBackwardsRecordingState()
-		return record.Recording{Entities: recording.Entities}, true
+		return record.NewRecording(recording.Entities), true
 	}
 	return record.Recording{}, false
 }
@@ -149,32 +152,31 @@ func (s *entityKeyedRecorder) Apply(config record.Config, recordings ...record.R
 		arrays = append(arrays, array)
 	}
 
-	finalRecording := recordings[0]
-	for _, recording := range recordings[1:] {
+	for _, recording := range recordings {
 		for _, entity := range recording.Entities.GetIndices() {
-			components, _ := recording.Entities.Get(entity)
-			finalRecording.Entities.Set(entity, components)
-		}
-	}
-	for _, entity := range finalRecording.Entities.GetIndices() {
-		components, ok := finalRecording.Entities.Get(entity)
-		if !ok {
-			continue
-		}
-		if components == nil {
-			s.World().RemoveEntity(entity)
-			continue
-		}
-		for i, component := range components {
-			array := arrays[i]
-			events.EmitAny(s.Events(), array.removeTransitionEvent.ApplyEntity(entity))
-			if component == nil {
-				array.Remove(entity)
+			components, ok := recording.Entities.Get(entity)
+			if !ok {
 				continue
 			}
-			array.SetAny(entity, component)
+			if components == nil {
+				s.World().RemoveEntity(entity)
+				continue
+			}
+			for i, component := range components {
+				array := arrays[i]
+				events.EmitAny(s.Events(), array.removeTransitionEvent.ApplyEntity(entity))
+				if !component.Modified {
+					continue
+				}
+				if component.Value == nil {
+					array.Remove(entity)
+					continue
+				}
+				array.SetAny(entity, component.Value)
+			}
 		}
 	}
+
 	for _, array := range arrays {
 		array.CommitBulk()
 	}
@@ -187,18 +189,16 @@ func (s *entityKeyedRecorder) getStateFor(config record.Config, entities []ecs.E
 		arrays = append(arrays, array)
 	}
 
-	recording := record.Recording{
-		Entities: datastructures.NewStableSparseArray[ecs.EntityID, []any](),
-	}
+	recording := record.NewEmptyRecording()
 
 	for _, entity := range entities {
-		components := make([]any, 0, len(arrays))
+		components := make(record.EntityComponents, 0, len(arrays))
 		for _, array := range arrays {
 			v, ok := array.GetAny(entity)
 			if !ok {
 				v = nil
 			}
-			components = append(components, v)
+			components = append(components, record.NewEntityComponent(v, true))
 		}
 		recording.Entities.Set(entity, components)
 	}
