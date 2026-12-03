@@ -11,11 +11,15 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
+		typeregistrypkg.PkgT[loop.LastTickComponent],
+
 		typeregistrypkg.PkgT[loop.EmitOnTickComponent],
 		typeregistrypkg.PkgT[loop.EmitOnTickEvent],
 
 		typeregistrypkg.PkgT[loop.FrameEvent],
 		typeregistrypkg.PkgT[loop.TickEvent],
+
+		netsyncpkg.ComponentPkg[loop.LastTickComponent],
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

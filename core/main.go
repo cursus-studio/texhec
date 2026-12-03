@@ -80,6 +80,7 @@ func main() {
 		world.Smooth().Start(),
 		world.NetSync().Start(),
 		// update {
+		world.Loop(),
 		world.Connection(),
 
 		// inputs
@@ -151,9 +152,8 @@ func main() {
 
 // TODO
 
-// 1. create a way to generate TEXHEC chunks instead of adding TEXHEC chunk as a noise
-//    TEXHEC chunks generate instead of a grass
-//    TEXHEC chunk can have different policies depending on choosen generation
-// 2. add proper way to run TEXHEC on windows
-// 3. add on itch io
-// 4. add AI
+// 1. health component isn't registered in netsync because of definitions
+// 2. fix pathfinding
+// 3. add texhec buildings
+// 4. add on itch io
+// 5. add AI

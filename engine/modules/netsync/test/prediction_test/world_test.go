@@ -8,6 +8,7 @@ import (
 	netsyncpkg "engine/modules/netsync/pkg"
 	"engine/modules/record"
 	enginepkg "engine/pkg"
+	"regexp"
 	"slices"
 	"testing"
 
@@ -18,26 +19,17 @@ import (
 var MaxPredictions uint8 = 5
 
 type ValueComponent struct {
-	Value int
+	Value Component
 }
-type IncreaseToNextEvenEvent struct{}
-type IncreaseToNextOddEvent struct{}
-type IncreaseByTenEvent struct{}
+type Op1Event struct{}
+type Op2Event struct{}
+type TickEvent struct{}
 
-func NewValue(value int) ValueComponent { return ValueComponent{value} }
+func NewValue(value Component) ValueComponent { return ValueComponent{value} }
 
-func (c ValueComponent) NextEven() ValueComponent {
-	c.Value += 2 - (c.Value & 1)
-	return c
-}
-func (c ValueComponent) NextOdd() ValueComponent {
-	c.Value += 1 + (c.Value & 1)
-	return c
-}
-func (c ValueComponent) IncrementByTen() ValueComponent {
-	c.Value += 10
-	return c
-}
+func (c ValueComponent) Op1() ValueComponent  { return NewValue(c.Value.Op1()) }
+func (c ValueComponent) Op2() ValueComponent  { return NewValue(c.Value.Op2()) }
+func (c ValueComponent) Tick() ValueComponent { return NewValue(c.Value.Tick()) }
 
 //
 
@@ -58,17 +50,22 @@ func (w World) AssertSuccess(err error) {
 	w.T.Fatalf("unexpected error: %v", err)
 }
 
-type Component int
+type Component string
 type Queued int
 type Flushed []prediction.Event
 
-func (c Component) NextEven() Component       { return c + 2 - (c & 1) }
-func (c Component) NextOdd() Component        { return c + 1 + (c & 1) }
-func (c Component) IncrementByTen() Component { return c + 10 }
+var componentSanitizeRegex = regexp.MustCompile(`[^1-3]+`)
+
+func (c Component) Sanitize() Component {
+	return Component(componentSanitizeRegex.ReplaceAllString(string(c), ""))
+}
+func (c Component) Op1() Component  { return c.Sanitize() + "1" }
+func (c Component) Op2() Component  { return c.Sanitize() + "2" }
+func (c Component) Tick() Component { return c.Sanitize() + "3" }
 
 func (w World) AssertWorldState(expectedValue Component, expectedQueued Queued, expectedFlushed Flushed) []prediction.ClientEventID {
 	w.T.Helper()
-	w.AssertState(NewValue(int(expectedValue)))
+	w.AssertState(NewValue(expectedValue))
 	w.AssertQueued(int(expectedQueued))
 	return w.AssertFlushed(expectedFlushed...)
 }
@@ -110,8 +107,7 @@ func (w World) GetEntity() ecs.EntityID {
 		w.componentArray.Remove(entity)
 	}
 	entity := w.World().NewEntity()
-	value := NewValue(0)
-	w.componentArray.Set(entity, value)
+	w.componentArray.Set(entity, NewValue(""))
 	return entity
 }
 func (w World) GetComp() ValueComponent {
@@ -123,9 +119,9 @@ func (w World) GetComp() ValueComponent {
 var Pkg = ioc.NewPkgT(func(b ioc.Builder, t *testing.T) {
 	ioc.Wrap(b, func(c ioc.Dic, config netsyncpkg.Config) {
 		record.AddToConfig[ValueComponent](config.RecordConfig())
-		netsyncpkg.AddEvent[IncreaseToNextEvenEvent](config)
-		netsyncpkg.AddEvent[IncreaseToNextOddEvent](config)
-		netsyncpkg.AddTickEvent[IncreaseByTenEvent](config)
+		netsyncpkg.AddEvent[Op1Event](config)
+		netsyncpkg.AddEvent[Op2Event](config)
+		netsyncpkg.AddTickEvent[TickEvent](config)
 		config.SetMaxPredictions(MaxPredictions)
 	})
 	ioc.Register(b, func(c ioc.Dic) World {
@@ -137,20 +133,20 @@ var Pkg = ioc.NewPkgT(func(b ioc.Builder, t *testing.T) {
 		w.NetSync().Server().Set(w.World().NewEntity(), netsync.ServerComponent{})
 
 		w.AssertSuccess(w.NetSync().Start().Register())
-		events.Listen(w.EventsBuilder(), func(IncreaseToNextEvenEvent) {
+		events.Listen(w.EventsBuilder(), func(Op1Event) {
 			entity := w.GetEntity()
 			comp, _ := w.componentArray.Get(entity)
-			w.componentArray.Set(entity, comp.NextEven())
+			w.componentArray.Set(entity, comp.Op1())
 		})
-		events.Listen(w.EventsBuilder(), func(IncreaseToNextOddEvent) {
+		events.Listen(w.EventsBuilder(), func(Op2Event) {
 			entity := w.GetEntity()
 			comp, _ := w.componentArray.Get(entity)
-			w.componentArray.Set(entity, comp.NextOdd())
+			w.componentArray.Set(entity, comp.Op2())
 		})
-		events.Listen(w.EventsBuilder(), func(IncreaseByTenEvent) {
+		events.Listen(w.EventsBuilder(), func(TickEvent) {
 			entity := w.GetEntity()
 			comp, _ := w.componentArray.Get(entity)
-			w.componentArray.Set(entity, comp.IncrementByTen())
+			w.componentArray.Set(entity, comp.Tick())
 		})
 		w.AssertSuccess(w.NetSync().Stop().Register())
 		return w

@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               4             40              9            246
+Go                               4             65             12            378
 Markdown                         1              3              0             13
 -------------------------------------------------------------------------------
-SUM:                             5             43              9            259
+SUM:                             5             68             12            391
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -27,6 +27,11 @@ SUM:                             5             43              9            259
   - `core/modules/definitions.SquareCollider`
 
 `core/modules/generation`:
+  - `core/modules/generation.ChunkGenerateService`
+  - `core/modules/generation.ChunkGenerator`
+  - `core/modules/generation.Generator`
+  - `core/modules/generation.GeneratorComponent`
+  - `core/modules/generation.IsSpecial`
   - `core/modules/generation.Service`
 
 `core/modules/tile`:
@@ -51,9 +56,12 @@ SUM:                             5             43              9            259
 
 `engine/modules/datastructures`:
   - `engine/modules/datastructures.NewSparseArray`
+  - `engine/modules/datastructures.SparseArray`
 
 `engine/modules/ecs`:
+  - `engine/modules/ecs.ComponentArray`
   - `engine/modules/ecs.EntityID`
+  - `engine/modules/ecs.GetComponentArray`
   - `engine/modules/ecs.SystemRegister`
 
 `engine/modules/entityregistry`:
@@ -63,6 +71,7 @@ SUM:                             5             43              9            259
 `engine/modules/grid`:
   - `engine/modules/grid.AbsoluteCoords`
   - `engine/modules/grid.Chunk`
+  - `engine/modules/grid.ChunkCoordsComponent`
   - `engine/modules/grid.ChunkSize`
   - `engine/modules/grid.Coord`
   - `engine/modules/grid.Coords`
@@ -84,6 +93,9 @@ SUM:                             5             43              9            259
   - `engine/modules/groups.Groups`
   - `engine/modules/groups.InheritGroups`
 
+`engine/modules/netsync/pkg`:
+  - `engine/modules/netsync/pkg.ComponentPkg`
+
 `engine/modules/noise`:
   - `engine/modules/noise.AddPerlin`
   - `engine/modules/noise.AddValue`
@@ -91,6 +103,9 @@ SUM:                             5             43              9            259
   - `engine/modules/noise.NewLayer`
   - `engine/modules/noise.NewNoise`
   - `engine/modules/noise.Read`
+
+`engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.PkgT`
 
 ### Third Party
 - `github.com/go-gl/mathgl/mgl64`

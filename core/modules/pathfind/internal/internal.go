@@ -30,6 +30,7 @@ func NewService(c ioc.Dic) pathfind.Service {
 	s.target = ecs.GetComponentArray[pathfind.TargetComponent](s.World())
 	s.speed = ecs.GetComponentArray[pathfind.SpeedComponent](s.World())
 	s.step = ecs.GetComponentArray[pathfind.StepComponent](s.World())
+
 	return s
 }
 

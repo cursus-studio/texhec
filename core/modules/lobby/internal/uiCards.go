@@ -97,8 +97,7 @@ func (s *service) renderPlayerCard(parent ecs.EntityID, playerEntity ecs.EntityI
 	if _, ok := s.Player().ActingPlayer().Get(playerEntity); ok {
 		s.newLobbyLabel(card, "YOU", lobbyControlWidth, 22, 16)
 	} else if actingConnection, ok := s.Player().ActingConnection().Get(playerEntity); ok {
-		uuid, _ := s.UUID().UUID().Get(actingConnection.Connection)
-		s.newLobbyLabel(card, fmt.Sprintf("CONNECTION: %v", uuid.ID.String()), lobbyControlWidth, 22, 16)
+		s.newLobbyLabel(card, fmt.Sprintf("CONNECTION: %v", actingConnection.Connection.String()), lobbyControlWidth, 22, 16)
 	}
 
 	s.newLobbyButton(card, "REMOVE", lobby.NewRemovePlayerEvent(playerUUID.ID), lobbyControlWidth, lobbyControlHeight)

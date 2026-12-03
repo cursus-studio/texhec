@@ -109,24 +109,6 @@ func (s *service) OnRemovePlayersUnitEvent(event lobby.RemovePlayersUnitEvent) {
 	s.PlayersInitials().Set(seedEntity, initials)
 }
 
-func (s *service) OnSetConnectionPlayer(event lobby.SetConnectionPlayerEvent) {
-	playerEntity, ok := s.UUID().Entity(event.Player)
-	if !ok {
-		return
-	}
-	connectionEntity, ok := s.UUID().Entity(event.Connection)
-	if !ok {
-		return
-	}
-
-	if _, isServer := s.Connection().Connection().Get(connectionEntity); isServer {
-		s.Player().ActingConnection().Set(playerEntity, player.NewActiongConnection(connectionEntity))
-		return
-	}
-
-	s.Player().ActingPlayer().Set(playerEntity, player.NewActingPlayer())
-}
-
 func (s *service) OnSetPlayersConnection(event lobby.SetPlayersConnectionEvent) {
 	entity, comp, ok := s.Player().PlayersConnection().GetSingleton()
 	if !ok {

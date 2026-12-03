@@ -3,15 +3,19 @@ package config
 import (
 	"engine/modules/ecs"
 	"engine/modules/netsync"
+	"fmt"
 	"reflect"
 )
 
 // can client emit event
 func (config *config) Auth(client ecs.EntityID, event any) (any, error) {
+	if event == nil {
+		return nil, fmt.Errorf("netsync: client sent an empty event")
+	}
 	eventValue := reflect.ValueOf(event)
 	eventType := eventValue.Type()
 	if _, ok := config.AllowedClientEvents[eventType]; !ok {
-		return event, nil
+		return nil, fmt.Errorf("netsync: client event %v is not registered", eventType)
 	}
 	eventPointerValue := reflect.New(eventType)
 	eventPointerValue.Elem().Set(eventValue)

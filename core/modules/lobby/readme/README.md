@@ -9,9 +9,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               7            141             50            758
+Go                               7            135             36            744
 -------------------------------------------------------------------------------
-SUM:                             7            141             50            758
+SUM:                             7            135             36            744
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -20,21 +20,37 @@ SUM:                             7            141             50            758
   - `core/game.Deploy`
   - `core/game.Economy`
   - `core/game.GameWorld`
+  - `core/game.Generation`
   - `core/game.Player`
   - `core/game.Tile`
   - `core/game.Ui`
+
+`core/modules/definitions`:
+  - `core/modules/definitions.Assets`
+  - `core/modules/definitions.Blank`
+  - `core/modules/definitions.Btn`
+  - `core/modules/definitions.CenterChunkGenerator`
+  - `core/modules/definitions.Farm`
+  - `core/modules/definitions.Hud`
+  - `core/modules/definitions.Input`
+  - `core/modules/definitions.Objects`
+  - `core/modules/definitions.SquareMesh`
+  - `core/modules/definitions.Tank`
 
 `core/modules/economy`:
   - `core/modules/economy.NewWallet`
   - `core/modules/economy.Wallet`
   - `core/modules/economy.WalletComponent`
 
+`core/modules/generation`:
+  - `core/modules/generation.Generator`
+  - `core/modules/generation.NewGenerator`
+
 `core/modules/lobby`:
   - `core/modules/lobby.AcceptNewConnections`
   - `core/modules/lobby.AddPlayerEvent`
   - `core/modules/lobby.AddPlayersUnitEvent`
   - `core/modules/lobby.Color`
-  - `core/modules/lobby.Connection`
   - `core/modules/lobby.GameCameraComponent`
   - `core/modules/lobby.GenerateEvent`
   - `core/modules/lobby.InputAddPlayerEvent`
@@ -56,7 +72,6 @@ SUM:                             7            141             50            758
   - `core/modules/lobby.NewSetPlayersConnectionEvent`
   - `core/modules/lobby.NewSetSeed`
   - `core/modules/lobby.PasteSeedEvent`
-  - `core/modules/lobby.Player`
   - `core/modules/lobby.PlayerUUID`
   - `core/modules/lobby.PlayersInitialsComponent`
   - `core/modules/lobby.ReRollSeedEvent`
@@ -65,7 +80,6 @@ SUM:                             7            141             50            758
   - `core/modules/lobby.RemovePlayersUnitEvent`
   - `core/modules/lobby.Seed`
   - `core/modules/lobby.Service`
-  - `core/modules/lobby.SetConnectionPlayerEvent`
   - `core/modules/lobby.SetPlayerColorEvent`
   - `core/modules/lobby.SetPlayerNameEvent`
   - `core/modules/lobby.SetPlayersConnectionEvent`
@@ -85,7 +99,6 @@ SUM:                             7            141             50            758
   - `core/modules/player.Name`
   - `core/modules/player.NameRelation`
   - `core/modules/player.NewActingPlayer`
-  - `core/modules/player.NewActiongConnection`
   - `core/modules/player.NewColor`
   - `core/modules/player.NewName`
   - `core/modules/player.NewPlayersConnection`

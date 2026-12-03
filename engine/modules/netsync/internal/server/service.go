@@ -2,8 +2,6 @@ package server
 
 import (
 	"engine"
-	"engine/modules/datastructures"
-	"engine/modules/ecs"
 	"engine/modules/loop"
 	"engine/modules/netsync/internal/clienttypes"
 	"engine/modules/netsync/internal/config"
@@ -32,9 +30,7 @@ func NewService(c ioc.Dic) *Service {
 
 	s.recordingID = s.Record().StartRecording(s.Config().RecordConfig)
 
-	s.state = record.Recording{
-		Entities: datastructures.NewSparseArray[ecs.EntityID, []any](),
-	}
+	s.state = record.NewEmptyRecording()
 
 	return s
 }
@@ -75,14 +71,7 @@ func (s *Service) AfterTick(loop.TickEvent) {
 	if !ok {
 		return
 	}
-	for _, entity := range recording.Entities.GetIndices() {
-		components, _ := recording.Entities.Get(entity)
-		if len(components) == 0 {
-			s.state.Entities.Remove(entity)
-			continue
-		}
-		s.state.Entities.Set(entity, components)
-	}
+	s.state = recording
 	s.postTickEvents = s.postTickEvents[:0]
 }
 

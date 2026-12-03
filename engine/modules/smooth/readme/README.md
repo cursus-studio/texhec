@@ -8,27 +8,21 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               4             37             13            230
+Go                               4             27              8            138
 -------------------------------------------------------------------------------
-SUM:                             4             37             13            230
+SUM:                             4             27              8            138
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
 `engine`:
-  - `engine.Delay`
   - `engine.EngineWorld`
   - `engine.Events`
   - `engine.EventsBuilder`
   - `engine.Record`
   - `engine.World`
 
-`engine/modules/delay`:
-  - `engine/modules/delay.Delay`
-  - `engine/modules/delay.NewDelayedEvent`
-
 `engine/modules/ecs`:
   - `engine/modules/ecs.ComponentArray`
-  - `engine/modules/ecs.EntityID`
   - `engine/modules/ecs.GetComponentArray`
   - `engine/modules/ecs.NewSystemRegister`
   - `engine/modules/ecs.SystemRegister`
@@ -45,18 +39,17 @@ SUM:                             4             37             13            230
   - `engine/modules/record.RecordingID`
   - `engine/modules/record.StartBackwardsRecording`
   - `engine/modules/record.Stop`
+  - `engine/modules/record.Value`
 
 `engine/modules/smooth`:
-  - `engine/modules/smooth.AddWaypointEvent`
-  - `engine/modules/smooth.Entity`
   - `engine/modules/smooth.Service`
   - `engine/modules/smooth.ServiceT`
   - `engine/modules/smooth.SmoothConstraint`
-  - `engine/modules/smooth.State`
 
 `engine/modules/transition`:
   - `engine/modules/transition.LerpConstraint`
   - `engine/modules/transition.NewTransition`
+  - `engine/modules/transition.To`
   - `engine/modules/transition.TransitionComponent`
 
 ### Third Party

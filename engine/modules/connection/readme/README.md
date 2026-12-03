@@ -6,7 +6,7 @@ defines connection and stores it in component
 ```
 $ go test ./... -bench=.
 PASS
-ok  	engine/modules/connection/test	0.034s
+ok  	engine/modules/connection/test	0.035s
 ```
 ## Lines of code
 ```
@@ -14,9 +14,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               8            125             29            565
+Go                               9            141             40            638
 -------------------------------------------------------------------------------
-SUM:                             8            125             29            565
+SUM:                             9            141             40            638
 -------------------------------------------------------------------------------
 ```
 ## Dependencies

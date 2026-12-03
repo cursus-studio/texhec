@@ -79,12 +79,6 @@ func NewRemovePlayersUnitEvent(uuid uuid.UUID) RemovePlayersUnitEvent {
 	return RemovePlayersUnitEvent{uuid}
 }
 
-type SetConnectionPlayerEvent struct{ Player, Connection uuid.UUID }
-
-func NewSetConnectionPlayerEvent(player, connection uuid.UUID) SetConnectionPlayerEvent {
-	return SetConnectionPlayerEvent{player, connection}
-}
-
 type SetPlayersConnectionEvent struct{ AcceptNewConnections bool }
 
 func NewSetPlayersConnectionEvent(acceptNewConnection bool) SetPlayersConnectionEvent {

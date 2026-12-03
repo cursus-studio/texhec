@@ -46,7 +46,7 @@ func ComponentComparator[Component any]() func(c1, c2 Component) bool {
 		}
 	}
 
-	return func(c1, c2 Component) bool { return false }
+	return func(c1, c2 Component) bool { return reflect.DeepEqual(c1, c2) }
 }
 
 func newComponentArray[Component any](entities entitiesImpl) *componentArray[Component] {
@@ -54,7 +54,7 @@ func newComponentArray[Component any](entities entitiesImpl) *componentArray[Com
 		entities: entities,
 		equal:    ComponentComparator[Component](),
 		// empty: default,
-		components: datastructures.NewSparseArray[ecstypes.EntityID, Component](),
+		components: datastructures.NewStableSparseArray[ecstypes.EntityID, Component](),
 
 		dependencies: nil,
 		dirtySets:    datastructures.NewSet[ecstypes.DirtySet](),
@@ -143,6 +143,13 @@ func (c *componentArray[Component]) GetSingleton() (ecstypes.EntityID, Component
 	comp, ok := c.Get(entities[0])
 	return entities[0], comp, ok
 }
+
+func (c *componentArray[Component]) AnyEqual(c1, c2 ecstypes.Component) bool {
+	c1Val, ok1 := c1.(Component)
+	c2Val, ok2 := c2.(Component)
+	return ok1 && ok2 && c.equal(c1Val, c2Val)
+}
+func (c *componentArray[Component]) Equal(c1, c2 Component) bool { return c.equal(c1, c2) }
 
 func (c *componentArray[Component]) GetEntities() []ecstypes.EntityID {
 	for _, beforeGet := range c.beforeGets {

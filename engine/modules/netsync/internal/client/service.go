@@ -91,7 +91,8 @@ func (s *Service) ListenReconcile(dto servertypes.ReconcileDTO) {
 		conn.Close()
 		return
 	}
-	s.Loop().SyncToUnixNano(dto.TickUnixNano)
+
+	s.Loop().SyncToUnixNano(dto.TickUnixNano - s.Loop().Stats().TickBudget().Nanoseconds())
 	s.Record().ApplyUUIDState(s.Config().RecordConfig, dto.TickState)
 	for _, event := range dto.PostTickEvents {
 		s.PredictionID.QueueID(prediction.IgnoreEventID)
