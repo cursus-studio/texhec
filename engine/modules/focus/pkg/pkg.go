@@ -9,6 +9,7 @@ import (
 
 	"github.com/ogiusek/events"
 	"github.com/ogiusek/ioc/v2"
+	"github.com/veandco/go-sdl2/sdl"
 )
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
@@ -32,6 +33,9 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	ioc.Wrap(b, func(c ioc.Dic, b events.Builder) {
 		world := ioc.Get[engine.EngineWorld](c)
 		world.Scene() // ensure scene events are loaded before current event
+		events.Listen(b, func(e sdl.MouseButtonEvent) {
+			events.Emit(world.Events(), focus.NewUnfocusEvent())
+		})
 		events.Listen(b, func(e scene.ChangeSceneEvent) {
 			events.Emit(world.Events(), focus.NewDefaultFocusEvent(world.Scene().Scene()))
 		})
