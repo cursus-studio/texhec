@@ -17,6 +17,9 @@ type Health uint32
 type TargetComponent struct {
 	Entity ecs.EntityID
 }
+type MaxHealthComponent struct {
+	Health Health
+}
 type HealthComponent struct {
 	Health Health
 }
@@ -26,6 +29,9 @@ type DamageComponent struct {
 
 func NewTarget(target ecs.EntityID) TargetComponent {
 	return TargetComponent{target}
+}
+func NewMaxHealth(health Health) MaxHealthComponent {
+	return MaxHealthComponent{health}
 }
 func NewHealth(health Health) HealthComponent {
 	return HealthComponent{health}
@@ -57,10 +63,11 @@ type Service interface {
 	Reach() reach.ServiceT[TargetComponent]
 
 	Target() ecs.ComponentArray[TargetComponent]
+	MaxHealth() ecs.ComponentArray[MaxHealthComponent]
 	Health() ecs.ComponentArray[HealthComponent]
 	Damage() ecs.ComponentArray[DamageComponent]
 
-	FullHealth(ecs.EntityID) (HealthComponent, bool)
+	GetHealth(ecs.EntityID) (Health, bool)
 
 	CanAttack(actions.Entity) error
 	CanBeAttacked(attacker, attacked actions.Entity) error

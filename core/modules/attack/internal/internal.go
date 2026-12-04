@@ -15,16 +15,17 @@ type service struct {
 	game.GameWorld `inject:""`
 	ReachService   reach.ServiceT[attack.TargetComponent] `inject:""`
 	target         ecs.ComponentArray[attack.TargetComponent]
+	maxHealth      ecs.ComponentArray[attack.MaxHealthComponent]
 	health         ecs.ComponentArray[attack.HealthComponent]
 	damage         ecs.ComponentArray[attack.DamageComponent]
 
 	dirtyHealth ecs.DirtySet
-	zeroHealth  attack.HealthComponent
 }
 
 func NewService(c ioc.Dic) attack.Service {
 	s := ioc.GetServices[*service](c)
 	s.target = ecs.GetComponentArray[attack.TargetComponent](s.World())
+	s.maxHealth = ecs.GetComponentArray[attack.MaxHealthComponent](s.World())
 	s.health = ecs.GetComponentArray[attack.HealthComponent](s.World())
 	s.damage = ecs.GetComponentArray[attack.DamageComponent](s.World())
 
@@ -35,15 +36,19 @@ func NewService(c ioc.Dic) attack.Service {
 
 func (s *service) Reach() reach.ServiceT[attack.TargetComponent] { return s.ReachService }
 
-func (s *service) Target() ecs.ComponentArray[attack.TargetComponent] { return s.target }
-func (s *service) Health() ecs.ComponentArray[attack.HealthComponent] { return s.health }
-func (s *service) Damage() ecs.ComponentArray[attack.DamageComponent] { return s.damage }
+func (s *service) Target() ecs.ComponentArray[attack.TargetComponent]       { return s.target }
+func (s *service) MaxHealth() ecs.ComponentArray[attack.MaxHealthComponent] { return s.maxHealth }
+func (s *service) Health() ecs.ComponentArray[attack.HealthComponent]       { return s.health }
+func (s *service) Damage() ecs.ComponentArray[attack.DamageComponent]       { return s.damage }
 
-func (s *service) FullHealth(entity ecs.EntityID) (attack.HealthComponent, bool) {
-	if linkEntity, ok := s.Tile().Blueprint().Get(entity); ok {
-		return s.health.Get(linkEntity)
+func (s *service) GetHealth(entity ecs.EntityID) (attack.Health, bool) {
+	if targetHealth, ok := s.Attack().Health().Get(entity); ok {
+		return targetHealth.Health, true
 	}
-	return s.zeroHealth, false
+	if maxHealth, ok := s.Attack().MaxHealth().Get(entity); ok {
+		return maxHealth.Health, true
+	}
+	return 0, false
 }
 
 func (s *service) CanAttack(entityUUID actions.Entity) error {

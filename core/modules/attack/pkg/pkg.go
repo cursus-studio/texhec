@@ -23,6 +23,7 @@ import (
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
 		typeregistrypkg.PkgT[attack.TargetComponent],
+		typeregistrypkg.PkgT[attack.MaxHealthComponent],
 		typeregistrypkg.PkgT[attack.HealthComponent],
 		typeregistrypkg.PkgT[attack.DamageComponent],
 
@@ -72,8 +73,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 				))
 				return
 			}
-			comp := attack.NewHealth(attack.Health(val))
-			world.Attack().Health().Set(entity, comp)
+			comp := attack.NewMaxHealth(attack.Health(val))
+			world.Attack().MaxHealth().Set(entity, comp)
 		})
 		b.Register("damage", func(entity ecs.EntityID, structTagValue string) {
 			val, err := strconv.Atoi(structTagValue)

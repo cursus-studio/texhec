@@ -155,6 +155,5 @@ func main() {
 // 1. winning condition
 // 2. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned)
 // 3. cicd security fix, itch io
-// 4. health component isn't registered in netsync because of definitions
-// 5. add texhec buildings
-// 6. add AI
+// 4. add texhec buildings
+// 5. add AI

@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               4             38              3            291
+Go                               4             38              3            305
 Markdown                         1              0              0              1
 -------------------------------------------------------------------------------
-SUM:                             5             38              3            292
+SUM:                             5             38              3            306
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -40,10 +40,14 @@ SUM:                             5             38              3            292
   - `core/modules/attack.DamageComponent`
   - `core/modules/attack.Entity`
   - `core/modules/attack.ErrCannotAttackEnemyOutOfReach`
+  - `core/modules/attack.GetHealth`
   - `core/modules/attack.Health`
   - `core/modules/attack.HealthComponent`
+  - `core/modules/attack.MaxHealth`
+  - `core/modules/attack.MaxHealthComponent`
   - `core/modules/attack.NewDamage`
   - `core/modules/attack.NewHealth`
+  - `core/modules/attack.NewMaxHealth`
   - `core/modules/attack.NewTarget`
   - `core/modules/attack.PlayerContext`
   - `core/modules/attack.Reach`
@@ -74,7 +78,6 @@ SUM:                             5             38              3            292
   - `core/modules/reach/pkg.PkgT`
 
 `core/modules/tile`:
-  - `core/modules/tile.Blueprint`
   - `core/modules/tile.NewPos`
   - `core/modules/tile.Pos`
   - `core/modules/tile.Size`

@@ -42,14 +42,14 @@ func (s *service) OnTick(event loop.TickEvent) {
 		if !ok {
 			continue
 		}
-		targetHealth, ok := s.Attack().Health().Get(target.Entity)
+		targetHealth, ok := s.Attack().GetHealth(target.Entity)
 		if !ok {
 			continue
 		}
 		if s.Reach().Reaches(entity, target.Entity) {
-			targetHealth.Health -= min(targetHealth.Health, damage.Damage)
-			s.Attack().Health().Set(target.Entity, targetHealth)
-			if targetHealth.Health != 0 {
+			targetHealth -= min(targetHealth, damage.Damage)
+			s.Attack().Health().Set(target.Entity, attack.NewHealth(targetHealth))
+			if targetHealth != 0 {
 				continue
 			}
 			s.Pathfind().Target().Remove(entity)
