@@ -44,7 +44,7 @@ Specialized component for rendering rules for preview field
 ```
 $ go test ./... -bench=.
 PASS
-ok  	engine/modules/feature/test	0.015s
+ok  	engine/modules/feature/test	0.016s
 ```
 ## Lines of code
 ```
@@ -52,10 +52,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              13            200            109           1298
+Go                              13            206            114           1335
 Markdown                         1              6              0             33
 -------------------------------------------------------------------------------
-SUM:                            14            206            109           1331
+SUM:                            14            212            114           1368
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -75,6 +75,7 @@ SUM:                            14            206            109           1331
   - `engine/modules/ecs.GetComponentArray`
   - `engine/modules/ecs.Register`
   - `engine/modules/ecs.SystemRegister`
+  - `engine/modules/ecs.World`
 
 `engine/modules/feature`:
   - `engine/modules/feature.AllFields`
@@ -85,7 +86,10 @@ SUM:                            14            206            109           1331
   - `engine/modules/feature.Equal`
   - `engine/modules/feature.ErrInvalidType`
   - `engine/modules/feature.Feature`
+  - `engine/modules/feature.FeatureComponent`
+  - `engine/modules/feature.FeatureComponentKey`
   - `engine/modules/feature.FeatureKey`
+  - `engine/modules/feature.FeatureType`
   - `engine/modules/feature.Features`
   - `engine/modules/feature.FieldGetter`
   - `engine/modules/feature.FieldKey`
@@ -104,6 +108,7 @@ SUM:                            14            206            109           1331
   - `engine/modules/feature.LockFeatureEvent`
   - `engine/modules/feature.LockedFeature`
   - `engine/modules/feature.NewAnyRenderComponent`
+  - `engine/modules/feature.NewFeature`
   - `engine/modules/feature.NewFieldGetter`
   - `engine/modules/feature.NewFieldRender`
   - `engine/modules/feature.NewInteractions`

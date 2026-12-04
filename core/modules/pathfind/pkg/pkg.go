@@ -26,6 +26,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 
 		typeregistrypkg.PkgT[pathfind.FindPathEvent],
 
+		featurepkg.FeatureComponentPkg[pathfind.TargetComponent],
+
 		netsyncpkg.ComponentPkg[pathfind.TargetComponent],
 		netsyncpkg.ComponentPkg[pathfind.StepComponent],
 		netsyncpkg.EventPkg[pathfind.FindPathEvent],

@@ -1,6 +1,7 @@
 package featurepkg
 
 import (
+	"engine/modules/ecs"
 	"engine/modules/feature"
 	"engine/modules/feature/internal"
 	typeregistrypkg "engine/modules/typeregistry/pkg"
@@ -35,10 +36,19 @@ func RulePkg[RuleType feature.Rule](
 	})
 }
 
+func FeatureComponentPkg[FeatureComponent any](b ioc.Builder) {
+	ioc.Wrap(b, func(c ioc.Dic, service internal.Service) {
+		service.RegisterFeatureArray(func(w ecs.World) ecs.AnyComponentArray {
+			return ecs.GetComponentArray[FeatureComponent](w)
+		})
+	})
+}
+
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
 		typeregistrypkg.PkgT[feature.RenderComponent],
 		typeregistrypkg.PkgT[feature.InteractionsComponent],
+		typeregistrypkg.PkgT[feature.FeatureComponent],
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

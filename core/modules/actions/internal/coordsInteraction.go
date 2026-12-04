@@ -78,9 +78,9 @@ render:
 	s.Tile().Pos().Set(entity, pos)
 
 	if ruleRender == feature.RuleRenderPreviewRulesFail {
-		s.Render().Color().Set(entity, render.NewColor(color.Color.Vec4(1)))
+		s.Render().Color().Set(entity, render.NewColor(mgl32.Vec4{1, 0, 0, 1}))
 	} else {
-		s.Render().Color().Set(entity, render.NewColor(mgl32.Vec4{0, 1, 0, 1}))
+		s.Render().Color().Set(entity, render.NewColor(color.Color.Vec4(1)))
 	}
 
 	blueprintObstruction, _ := s.Obstruction().Obstrucion().Get(blueprint)

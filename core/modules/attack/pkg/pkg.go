@@ -28,6 +28,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 
 		typeregistrypkg.PkgT[attack.AttackEvent],
 
+		featurepkg.FeatureComponentPkg[attack.TargetComponent],
+
 		netsyncpkg.ComponentPkg[attack.TargetComponent],
 		netsyncpkg.EventPkg[attack.AttackEvent],
 

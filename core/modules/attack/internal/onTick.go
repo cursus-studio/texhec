@@ -27,7 +27,8 @@ func (s *service) OnAttack(event attack.AttackEvent) {
 	if !ok {
 		return
 	}
-	s.target.Set(attacker, attack.NewTarget(target))
+	s.Feature().SetFeature(attacker, s.Target())
+	s.Target().Set(attacker, attack.NewTarget(target))
 }
 
 func (s *service) OnTick(event loop.TickEvent) {

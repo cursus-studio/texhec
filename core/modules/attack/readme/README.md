@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               4             37              3            289
+Go                               4             38              3            291
 Markdown                         1              0              0              1
 -------------------------------------------------------------------------------
-SUM:                             5             37              3            290
+SUM:                             5             38              3            292
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -93,6 +93,7 @@ SUM:                             5             37              3            290
 
 `engine/modules/feature/pkg`:
   - `engine/modules/feature/pkg.Config`
+  - `engine/modules/feature/pkg.FeatureComponentPkg`
   - `engine/modules/feature/pkg.RegisterFeature`
   - `engine/modules/feature/pkg.RegisterRuleToField`
 
