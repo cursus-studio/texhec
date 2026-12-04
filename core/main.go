@@ -153,10 +153,11 @@ func main() {
 // TODO
 
 // 1. winning condition
-// 2. cicd security fix, itch io
-// 3. features, on pathfind unset target
+// 2. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned)
+// 3. cicd security fix, itch io
+// 4. features, on pathfind unset target
 
-// 4. health component isn't registered in netsync because of definitions
-// 5. fix pathfinding
-// 6. add texhec buildings
-// 7. add AI
+// 5. health component isn't registered in netsync because of definitions
+// 6. fix pathfinding
+// 7. add texhec buildings
+// 8. add AI
