@@ -12,19 +12,27 @@ import (
 	"github.com/ogiusek/ioc/v2"
 )
 
+type RenderedInteractionsComponent feature.InteractionsComponent
+
+func (comp RenderedInteractionsComponent) AlreadyRendered(rendered feature.InteractionsComponent) bool {
+	return rendered.Equal(feature.InteractionsComponent(comp))
+}
+
 type interactionsService struct {
 	World   engine.EngineWorld `inject:""`
 	Service ioc.Lazy[Service]  `inject:""`
 	Config  Config             `inject:""`
 
-	render       ecs.ComponentArray[feature.RenderComponent]
-	interactions ecs.ComponentArray[feature.InteractionsComponent]
+	render               ecs.ComponentArray[feature.RenderComponent]
+	renderedInteractions ecs.ComponentArray[RenderedInteractionsComponent]
+	interactions         ecs.ComponentArray[feature.InteractionsComponent]
 }
 
 func NewInteractionsService(c ioc.Dic) feature.InteractionsService {
 	s := ioc.GetServices[*interactionsService](c)
 
 	s.render = ecs.GetComponentArray[feature.RenderComponent](s.World.World())
+	s.renderedInteractions = ecs.GetComponentArray[RenderedInteractionsComponent](s.World.World())
 	s.interactions = ecs.GetComponentArray[feature.InteractionsComponent](s.World.World())
 
 	events.Listen(s.World.EventsBuilder(), func(event feature.LockFeatureEvent) {
