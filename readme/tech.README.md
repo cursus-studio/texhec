@@ -6,10 +6,10 @@
 
 ## Projects
 Pick readme for your niche:
-- ### Devops [CI/CD](/cicd/readme/README.md)
+- ### DevOps [CI/CD](/cicd/readme/README.md)
 Contains:
-1. `testing/patching pipeline` which runs locally using `git hooks` (paching for e.g. docs) and in cloud using jenkins (only testing).
-2. `release pipeline` which generates `zip` files to download project on windows or linux using `gh actions`
+1. `testing/patching pipeline` which runs locally using `git hooks` (patching for e.g. docs) and in cloud using Jenkins (only testing).
+2. `release pipeline` which generates `zip` files to download project on Windows or Linux using `GitHub Actions`
 
 - ### Low-Level [TEXHEC Engine](/engine/readme/README.md)
 Defines data structures to store whole game state in continuous chunks and game engine foundations.
@@ -22,7 +22,7 @@ Implements more efficient structures to store and access services while providin
 abstractions reducing **LOC**.
 
 - ### Events [Event bus](https://github.com/ogiusek/events)
-**DI container** and **event bus** was made to have full control over this project.
+**DI container** and **event bus** were made to have full control over this project.
 In comparison to whole project scope these were like single features to implement so cost
 of writing and maintaining them is well worth it.
 
@@ -42,12 +42,12 @@ Data oriented ECS framework implemented in Go completely avoids **GC**.
 #### Performance showcase
 [Tile benchmark](/core/modules/tile/readme/README.md#benchmarks)
 
-A 36.000.000 tile map rendered in less than **8.6ms** using:
+A 36,000,000 tile map rendered in less than **8.6ms** using:
 - CPU: `Intel(R) Core(TM) i7-14700KF`
 - GPU: `NVIDIA GeForce RTX 4080 SUPER`
 
-A 1.000.000 tile map is generated in seconds and rendered in less than **5.1ms** using:
-- CPU: 5-year-old `Intel® Core™ i5-8350U × 8 Intel®`
+A 1,000,000 tile map is generated in seconds and rendered in less than **5.1ms** using:
+- CPU: 5-year-old `Intel® Core™ i5-8350U × 8`
 - GPU: `UHD Graphics 620 (KBL GT2)`
 
 ![Map scroll](map_scroll.mp4)
@@ -63,21 +63,21 @@ to perform client GUI and input updates creates environment which is easy to deb
 ### Client side prediction
 Deterministic architecture (based on **DOD** and **EDD**) enabled easy introduction of
 [netsync module](/engine/modules/netsync/readme/README.md) with [prediction domain tests](/engine/modules/netsync/test/prediction_test/prediction_test.go).
-During gameplay only events are exchanged to avoid growing domain complexity, preformance costs and delay for the client.
+During gameplay only events are exchanged to avoid growing domain complexity, performance costs and delay for the client.
 In case anti-cheat would be needed it would be implemented separately to avoid all issues not only state preview.
 
 ![Client server connection](server_client.mp4)
 
 ### Feature domain R&D
-Adding features with interactions took by default few events each openning its own UI.
+Adding features with interactions took by default few events each opening its own UI.
 There is not much wizard pattern materials on internet so this module involved **R&D** and introduces
-**field**, **rule**, **feature** keywords. Look on [feature module](/engine/modules/feature/readme/README.md).
+**field**, **rule**, **feature** keywords. Look at [feature module](/engine/modules/feature/readme/README.md).
 
 Now we can re-use code for rendering and selection and have one event per feature.
 New feature now involves only a single event and its wiring.
 If we need a new dedicated renderer when selecting specific field we can add additional rule and attach it to render when field is selected.
 
-This domain has non-trivial rendering rules therefor there are [robust tests](/engine/modules/feature/test)
+This domain has non-trivial rendering rules therefore there are [robust tests](/engine/modules/feature/test)
 
 ### Golang
 Golang despite having **GC** is a perfect choice for a game engine.
@@ -95,7 +95,7 @@ Why:
 
 ### Implicit dependency injection graph
 Implicit dependency injection graph in code is single struct with all services.
-The point is to automate dependency management and to expose s single facade.
+The point is to automate dependency management and to expose a single facade.
 ```go
 type EngineWorld struct {
 	World         ioc.Lazy[ecs.World]      `inject:""`
@@ -110,7 +110,7 @@ type EngineWorld struct {
 
 #### Pros
 - DX. Unified structure with all services in project
-- Loc reduction. Less imports and repeating service properties
+- LOC reduction. Less imports and repeating service properties
 - Less maintenance on adding or removing unused services injected
 
 #### Cons
@@ -136,13 +136,13 @@ Own documentation format allows for additional sections like:
 ```
 modules/
 └─ `$module_name`/
-    ├── internal/          # Defines implementation for `Service` and `System` (if exist in module)
+    ├── internal/          # Defines implementation for `Service` and `System` (if they exist in the module)
     │
     ├── pkg/               # This exposes `Package` function to register `Service` implementation.
     │                      # `pkg`, `internal` and `test` separation allows `modules`
     │                      # Decouples the interface definition from the construction logic to allow for flexible dependency wiring
     │
-    ├── test/              # Defines test
+    ├── test/              # Defines tests
     │                      # Benchmarks here are automatically used in generated readme
     │
     ├── readme/            # Defines readme
@@ -150,11 +150,11 @@ modules/
     │   ├─ ARCHITECTURE.md # Overwrites package comments as automatic readme architecture section
     │   ├─ BENCH.md        # Overwrites automatic benchmarks
     │   ├─ CHALLENGES.md   # Challenges section in generated readme
-    │   ├─ TODO.md         # TODO  section in generated readme
+    │   ├─ TODO.md         # TODO section in generated readme
     │   └─ README.md       # generated readme
     │
-    └── `service.go`       # There is no strict file rule naming. This defines what module exposes
-                           # Expects interface name `Service` so module name and service purpose were related
+    └── `service.go`       # There is no strict file naming rule. This defines what module exposes
+                           # Expects interface name `Service` so module name and service purpose are related
 ```
 
 ## Cherry picked readmes
@@ -170,7 +170,7 @@ modules/
 - [record](/engine/modules/record/readme/README.md)
 - [transform](/engine/modules/transform/readme/README.md)
 
-## How to run ?
+## How to run?
 ### Clone repository
 ```
 git clone https://github.com/cursus-studio/texhec.git

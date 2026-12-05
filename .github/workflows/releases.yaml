@@ -52,6 +52,7 @@ jobs:
           TYPE: ${{ github.event.inputs.release_type }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
           docker run --rm \
             -u "$(id -u):$(id -g)" \
@@ -61,6 +62,7 @@ jobs:
             -e GOLANGCI_LINT_CACHE=/cache/golangci-lint \
             -e GH_TOKEN \
             -e GH_REPO \
+            -e BUTLER_API_KEY \
             -v "$(pwd)/.cache:/cache" \
             -v "$(pwd):/app" \
             -w /app \
