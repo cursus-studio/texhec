@@ -20,7 +20,6 @@ type Service interface {
 	Fix() error
 	Cloud(commitHash string) error
 	Verify(commitHash string) error
+	// can take argument "itch-io" which skips gh release
 	Release(version string) error
-	// fast release to itch io without creating separate version on github
-	ItchIo() error
 }

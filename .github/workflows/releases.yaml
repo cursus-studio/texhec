@@ -1,4 +1,4 @@
-name: Trigger Release
+name: Release
 
 on:
   workflow_dispatch:
@@ -8,6 +8,7 @@ on:
         required: true
         type: choice
         options:
+          - itch-io
           - patch
           - minor
           - major

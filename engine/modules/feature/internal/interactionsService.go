@@ -12,11 +12,16 @@ import (
 	"github.com/ogiusek/ioc/v2"
 )
 
-type RenderedInteractionsComponent feature.InteractionsComponent
-
-func (comp RenderedInteractionsComponent) AlreadyRendered(rendered feature.InteractionsComponent) bool {
-	return rendered.Equal(feature.InteractionsComponent(comp))
+type RenderedInteractionsComponent struct {
+	Comp      feature.InteractionsComponent
+	RulesPass bool
 }
+
+func NewRenderedInteractions(comp feature.InteractionsComponent, rulesPass bool) RenderedInteractionsComponent {
+	return RenderedInteractionsComponent{comp, rulesPass}
+}
+
+//
 
 type interactionsService struct {
 	World   engine.EngineWorld `inject:""`

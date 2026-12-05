@@ -39,16 +39,8 @@ func (s *interactionsService) getFieldFeatures(field any) []feature.FeatureKey {
 	return features
 }
 
-func (s *interactionsService) RenderState(entity ecs.EntityID) {
-	interactionsComp, ok := s.interactions.Get(entity)
-	if !ok {
-		return
-	}
-	if renderedInteractionsComp, ok := s.renderedInteractions.Get(entity); ok &&
-		renderedInteractionsComp.AlreadyRendered(interactionsComp) {
-		return
-	}
-	s.renderedInteractions.Set(entity, RenderedInteractionsComponent(interactionsComp))
+// should be called first because it unsets also previous elements
+func (s *interactionsService) renderFields(interactionsComp feature.InteractionsComponent) {
 	for _, entity := range slices.Clone(s.render.GetEntities()) {
 		s.World.World().RemoveEntity(entity)
 	}
@@ -63,10 +55,27 @@ func (s *interactionsService) RenderState(entity ecs.EntityID) {
 		interactionEntity := s.World.World().NewEntity()
 		fieldService.RenderAny().SetAny(interactionEntity, comp)
 	}
+}
 
-	if !interactionsComp.LockedFeature {
+func (s *interactionsService) RenderState(entity ecs.EntityID) {
+	interactionsComp, ok := s.interactions.Get(entity)
+	if !ok {
 		return
 	}
+
+	renderedInteractionsComp, ok := s.renderedInteractions.Get(entity)
+	cachedRenderInteractions := ok && interactionsComp.Equal(renderedInteractionsComp.Comp)
+
+	if !interactionsComp.LockedFeature && cachedRenderInteractions {
+		return
+	}
+	if !interactionsComp.LockedFeature {
+		s.renderFields(interactionsComp)
+		newRenderedInteractionsComp := NewRenderedInteractions(interactionsComp, true)
+		s.renderedInteractions.Set(entity, newRenderedInteractionsComp)
+		return
+	}
+
 	featureKey := interactionsComp.Features[0]
 	featureConfig := s.Config.featureConfigs[featureKey]
 
@@ -90,6 +99,20 @@ func (s *interactionsService) RenderState(entity ecs.EntityID) {
 		interactionsComp.PreviewInteraction = nil
 	}
 
+	rulesPass := interactionsComp.PreviewInteraction != nil
+	for _, rule := range previewFieldConfig.Rules {
+		if !rulesPass {
+			break
+		}
+		ruleService := s.Service().GetRuleService(rule)
+		rulesPass = rulesPass && ruleService.AppliesAny(rule.Rule, allFields) == nil
+	}
+
+	if cachedRenderInteractions && rulesPass == renderedInteractionsComp.RulesPass {
+		return
+	}
+	s.renderFields(interactionsComp)
+
 	// for Interaction in [feature.InteractionsComponent.Interactions] render:
 	// [feature.RuleRenderComponent] with [feature.RuleRenderCompletePreview]
 	for i := range previewFieldIndex {
@@ -101,15 +124,6 @@ func (s *interactionsService) RenderState(entity ecs.EntityID) {
 			previewRuleEntity := s.World.World().NewEntity()
 			ruleService.RenderAny().SetAny(previewRuleEntity, renderComp)
 		}
-	}
-
-	rulesPass := interactionsComp.PreviewInteraction != nil
-	for _, rule := range previewFieldConfig.Rules {
-		if !rulesPass {
-			break
-		}
-		ruleService := s.Service().GetRuleService(rule)
-		rulesPass = rulesPass && ruleService.AppliesAny(rule.Rule, allFields) == nil
 	}
 
 	// for Rule in [feature.InteractionsComponent.PreviewInteraction] use:
@@ -140,6 +154,10 @@ func (s *interactionsService) RenderState(entity ecs.EntityID) {
 		comp = previewFieldService.NewAnyRenderComponent(
 			interactionsComp.PreviewInteraction, feature.FieldRenderPreviewRulesFail)
 	}
+
+	newRenderedInteractionsComp := NewRenderedInteractions(interactionsComp, rulesPass)
+	s.renderedInteractions.Set(entity, newRenderedInteractionsComp)
+
 	previewInteractionEntity := s.World.World().NewEntity()
 	previewFieldService.RenderAny().SetAny(previewInteractionEntity, comp)
 }
