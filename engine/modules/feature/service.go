@@ -14,6 +14,7 @@ var (
 type FieldKey = reflect.Type
 type RuleKey = reflect.Type
 type FeatureKey = reflect.Type
+type FeatureComponentKey = reflect.Type
 
 //
 // field
@@ -157,10 +158,26 @@ type InteractionsService interface {
 	SubmitPreviewInteraction(fieldType FieldKey)
 }
 
+//
+// feature component
+// it stores current feature choosen for an entity
+// upon selecting new feature for an entity previous one is unselected
+
+type FeatureComponent struct {
+	FeatureType FeatureComponentKey
+}
+
+func NewFeature(featureType FeatureComponentKey) FeatureComponent {
+	return FeatureComponent{featureType}
+}
+
+//
+
 type Service interface {
 	InteractionsService
 
 	ecs.SystemRegister
+	SetFeature(ecs.EntityID, ecs.AnyComponentArray)
 	Features() []FeatureKey
 	Validate(feature any) error
 }

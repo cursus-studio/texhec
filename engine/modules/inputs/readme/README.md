@@ -16,10 +16,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              12            177             27            823
+Go                              12            177             27            827
 Markdown                         1              0              0              1
 -------------------------------------------------------------------------------
-SUM:                            13            177             27            824
+SUM:                            13            177             27            828
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -58,6 +58,9 @@ Implement a proper input cursor and improve focusing and unfocusing on input
   - `engine/modules/ecs.NewSystemRegister`
   - `engine/modules/ecs.RegisterSystems`
   - `engine/modules/ecs.SystemRegister`
+
+`engine/modules/focus`:
+  - `engine/modules/focus.NewUnfocusEvent`
 
 `engine/modules/focus/pkg`:
   - `engine/modules/focus/pkg.BubblePkgT`

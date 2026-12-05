@@ -152,8 +152,8 @@ func main() {
 
 // TODO
 
-// 1. health component isn't registered in netsync because of definitions
-// 2. fix pathfinding
-// 3. add texhec buildings
-// 4. add on itch io
+// 1. winning condition
+// 2. while running on random windows app failed and thrown in console "glGetnTexImage"
+// 3. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned)
+// 4. add texhec buildings
 // 5. add AI

@@ -39,8 +39,8 @@ func (s *objectsSystem) AddHealthBar(entity ecs.EntityID) {
 	if !ok {
 		return
 	}
-	fullHealth, ok := s.Attack().FullHealth(entity)
-	if !ok || health == fullHealth {
+	fullHealth, ok := s.Attack().MaxHealth().Get(entity)
+	if !ok || health.Health == fullHealth.Health {
 		return
 	}
 	healthBarSize := float32(health.Health) / float32(fullHealth.Health)

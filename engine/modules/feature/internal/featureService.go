@@ -2,6 +2,7 @@ package internal
 
 import (
 	"engine"
+	"engine/modules/ecs"
 	"engine/modules/feature"
 	"reflect"
 	"slices"
@@ -12,6 +13,7 @@ import (
 type Service interface {
 	feature.Service
 
+	RegisterFeatureArray(func(ecs.World) ecs.AnyComponentArray)
 	RegisterRuleService(feature.RuleKey, feature.AnyRuleService)
 	GetRuleService(RuleConfig) feature.AnyRuleService
 	RegisterFieldService(feature.FieldKey, feature.AnyFieldService)
@@ -19,18 +21,22 @@ type Service interface {
 }
 
 type service struct {
-	World  engine.EngineWorld `inject:""`
-	Config Config             `inject:""`
+	engine.EngineWorld `inject:""`
+	Config             Config `inject:""`
 	feature.InteractionsService
+	FeatureArr ecs.ComponentArray[feature.FeatureComponent]
 
-	rules  map[feature.RuleKey]feature.AnyRuleService
-	fields map[feature.FieldKey]feature.AnyFieldService
+	features map[feature.FeatureComponentKey]ecs.AnyComponentArray
+	rules    map[feature.RuleKey]feature.AnyRuleService
+	fields   map[feature.FieldKey]feature.AnyFieldService
 }
 
 func NewService(c ioc.Dic) Service {
 	s := ioc.GetServices[*service](c)
 	s.InteractionsService = NewInteractionsService(c)
+	s.FeatureArr = ecs.GetComponentArray[feature.FeatureComponent](s.World())
 
+	s.features = make(map[feature.FeatureComponentKey]ecs.AnyComponentArray)
 	s.rules = make(map[feature.RuleKey]feature.AnyRuleService)
 	s.fields = make(map[feature.FieldKey]feature.AnyFieldService)
 	return s
@@ -38,6 +44,11 @@ func NewService(c ioc.Dic) Service {
 
 //
 
+func (s *service) RegisterFeatureArray(arrGetter func(ecs.World) ecs.AnyComponentArray) {
+	arr := arrGetter(s.World())
+	key := arr.ComponentType()
+	s.features[key] = arr
+}
 func (s *service) RegisterFieldService(key feature.FieldKey, anyFieldService feature.AnyFieldService) {
 	s.fields[key] = anyFieldService
 }
@@ -63,6 +74,16 @@ func (s *service) Register() error {
 		}
 	}
 	return nil
+}
+
+func (s *service) SetFeature(entity ecs.EntityID, arrNew ecs.AnyComponentArray) {
+	defer s.FeatureArr.Set(entity, feature.NewFeature(arrNew.ComponentType()))
+	featureComp, ok := s.FeatureArr.Get(entity)
+	if !ok {
+		return
+	}
+	arr := s.features[featureComp.FeatureType]
+	arr.Remove(entity)
 }
 
 func (s *service) Features() []feature.FeatureKey {

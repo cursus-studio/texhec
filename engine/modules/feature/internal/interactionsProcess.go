@@ -44,6 +44,11 @@ func (s *interactionsService) RenderState(entity ecs.EntityID) {
 	if !ok {
 		return
 	}
+	if renderedInteractionsComp, ok := s.renderedInteractions.Get(entity); ok &&
+		renderedInteractionsComp.AlreadyRendered(interactionsComp) {
+		return
+	}
+	s.renderedInteractions.Set(entity, RenderedInteractionsComponent(interactionsComp))
 	for _, entity := range slices.Clone(s.render.GetEntities()) {
 		s.World.World().RemoveEntity(entity)
 	}

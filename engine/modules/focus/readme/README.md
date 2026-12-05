@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               5             45             22            199
+Go                               5             45             22            203
 Markdown                         1              0              0              1
 -------------------------------------------------------------------------------
-SUM:                             6             45             22            200
+SUM:                             6             45             22            204
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -55,6 +55,7 @@ SUM:                             6             45             22            200
   - `engine/modules/focus.NewDefaultFocused`
   - `engine/modules/focus.NewFocused`
   - `engine/modules/focus.NewFocusedBubbleEvent`
+  - `engine/modules/focus.NewUnfocusEvent`
   - `engine/modules/focus.Service`
   - `engine/modules/focus.UnfocusEvent`
 
@@ -68,3 +69,4 @@ SUM:                             6             45             22            200
 ### Third Party
 - `github.com/ogiusek/events`
 - `github.com/ogiusek/ioc/v2`
+- `github.com/veandco/go-sdl2/sdl`

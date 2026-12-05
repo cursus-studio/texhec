@@ -43,6 +43,7 @@ func NewService(c ioc.Dic) player.Service {
 	s.PlayerUUID().OnUpsert(s.OnPlayerUUIDUpsert)
 	s.PlayerUUID().OnUpsert(s.OnPlayerUUIDUpsert)
 	s.ActingConnection().OnUpsert(s.OnActingConnectionUpsert)
+	s.PlayerConnection().OnRemove(s.OnPlayerConnectionRemove)
 
 	events.Listen(s.EventsBuilder(), s.OnAssignPlayerActingConnection)
 
@@ -130,6 +131,24 @@ func (s *service) OnAssignPlayerActingConnection(event player.AssignPlayerActing
 		return
 	}
 	s.Player().ActingConnection().Set(playerEntity, player.NewActiongConnection(event.Connection))
+}
+
+func (s *service) OnPlayerConnectionRemove(connectionEntity ecs.EntityID) {
+	var playersToDisconnect []ecs.EntityID
+	for _, playerEntity := range s.ActingConnection().GetEntities() {
+		actingConnection, ok := s.ActingConnection().Get(playerEntity)
+		if !ok {
+			continue
+		}
+		connection, ok := s.UUID().Entity(actingConnection.Connection)
+		if ok && connection != connectionEntity {
+			continue
+		}
+		playersToDisconnect = append(playersToDisconnect, playerEntity)
+	}
+	for _, playerEntity := range playersToDisconnect {
+		s.ActingConnection().Remove(playerEntity)
+	}
 }
 
 func (s *service) OnActingConnectionUpsert(actingConnectionPlayer ecs.EntityID) {

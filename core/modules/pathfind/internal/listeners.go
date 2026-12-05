@@ -27,5 +27,6 @@ func (s *service) FindPath(e pathfind.FindPathEvent) {
 		s.Logger().Log(pathfind.ErrInvalidPath)
 		return
 	}
+	s.Feature().SetFeature(entity, s.Target())
 	s.Target().Set(entity, pathfind.NewTarget(coords))
 }

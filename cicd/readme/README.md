@@ -47,6 +47,7 @@ To see implementation details of documentation or pipeline go to its module read
 ## Modules
 - [docs](/cicd/modules/docs/readme/README.md)
 - [git](/cicd/modules/git/readme/README.md)
+- [itch.io](/cicd/modules/itch.io/readme/README.md)
 - [pipe](/cicd/modules/pipe/readme/README.md)
 - [projectfs](/cicd/modules/projectfs/readme/README.md)
 
@@ -56,12 +57,12 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              25            303            141           2172
+Go                              28            327            147           2282
 Dockerfile                       1             11             11             77
-Groovy                           1              5              1             76
+Groovy                           1              5              1             77
 Markdown                         4             11              0             39
 -------------------------------------------------------------------------------
-SUM:                            31            330            153           2364
+SUM:                            34            354            159           2475
 -------------------------------------------------------------------------------
 ```
 ## TODO

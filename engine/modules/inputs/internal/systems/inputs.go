@@ -3,6 +3,7 @@ package systems
 import (
 	"engine"
 	"engine/modules/ecs"
+	"engine/modules/focus"
 	"engine/modules/inputs"
 	"engine/modules/text"
 	"errors"
@@ -58,6 +59,9 @@ func (s *inputsSystem) OnTextInputEvent(event inputs.TextInputEvent) {
 	input.CursorRow = min(len(input.Lines)-1, max(0, input.CursorRow))
 	input.CursorCol = min(len(input.Lines[input.CursorRow]), max(0, input.CursorCol))
 	switch event.Keysym.Sym {
+	case sdl.K_ESCAPE:
+		events.Emit(s.Events(), focus.NewUnfocusEvent())
+		return
 	case sdl.K_LEFT:
 		if input.CursorCol > 0 {
 			input.CursorCol--
