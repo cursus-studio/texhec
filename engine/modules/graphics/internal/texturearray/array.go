@@ -1,6 +1,6 @@
 package texturearray
 
-import "github.com/go-gl/gl/v4.5-core/gl"
+import "github.com/go-gl/gl/v4.3-core/gl"
 
 type textureArray struct {
 	texture     uint32

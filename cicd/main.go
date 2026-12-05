@@ -87,6 +87,14 @@ func main() {
 		},
 	}
 
+	var itchIoCmd = &cobra.Command{
+		Use:   "itch-io",
+		Short: "Run itch-io",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			return w.Pipe().ItchIo()
+		},
+	}
+
 	// var compileCmd = &cobra.Command{
 	// 	Use:   "compile",
 	// 	Short: "Run release",
@@ -99,7 +107,7 @@ func main() {
 	// 	},
 	// }
 
-	rootCmd.AddCommand(setupCmd, syncCmd, fixCmd, cloudCmd, verifyCmd, releaseCmd)
+	rootCmd.AddCommand(setupCmd, syncCmd, fixCmd, cloudCmd, verifyCmd, releaseCmd, itchIoCmd)
 
 	if err := rootCmd.Execute(); err != nil {
 		fmt.Printf("%v\n\nFAILED\n", err)

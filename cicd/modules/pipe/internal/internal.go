@@ -553,13 +553,27 @@ func (s *service) Release(version string) error {
 	}
 	fileNames := make([]string, 0, len(files))
 	for _, file := range files {
-		if err := s.ItchIo().Push(file.Name, file.Env); err != nil {
+		if err := s.CICDWorld.ItchIo().Push(file.Name, file.Env); err != nil {
 			return err
 		}
 		fileNames = append(fileNames, file.Name)
 	}
 	if err := s.Git().Release(version, title, fileNames); err != nil {
 		return err
+	}
+	return nil
+}
+
+func (s *service) ItchIo() error {
+	files, cleanUp, err := s.ProjectFS().Compile()
+	defer cleanUp()
+	if err != nil {
+		return err
+	}
+	for _, file := range files {
+		if err := s.CICDWorld.ItchIo().Push(file.Name, file.Env); err != nil {
+			return err
+		}
 	}
 	return nil
 }

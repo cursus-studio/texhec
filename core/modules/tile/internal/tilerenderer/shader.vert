@@ -1,4 +1,4 @@
-#version 450 core
+#version 430 core
 
 out GS { flat int vertexID; }
 vs_out;

@@ -6,7 +6,7 @@ import (
 	"engine/modules/loop"
 	"engine/modules/render"
 
-	"github.com/go-gl/gl/v4.5-core/gl"
+	"github.com/go-gl/gl/v4.3-core/gl"
 	"github.com/ogiusek/events"
 	"github.com/ogiusek/ioc/v2"
 )
