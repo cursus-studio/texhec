@@ -153,7 +153,7 @@ func main() {
 // TODO
 
 // 1. winning condition
-// 2. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned)
-// 3. cicd security fix, itch io
+// 2. while running on random windows app failed and thrown in console "glGetnTexImage"
+// 3. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned)
 // 4. add texhec buildings
 // 5. add AI

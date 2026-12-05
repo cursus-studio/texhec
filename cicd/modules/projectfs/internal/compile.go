@@ -1,12 +1,13 @@
 package internal
 
 import (
+	"cicd/modules/projectfs"
 	"fmt"
 	"os"
 	"os/exec"
 )
 
-func (s *service) Compile() (files []string, cleanUp func(), err error) {
+func (s *service) Compile() (files []projectfs.File, cleanUp func(), err error) {
 	addedFiles := []string{}
 	cleanUp = func() {
 		for _, file := range addedFiles {
@@ -31,7 +32,7 @@ func (s *service) Compile() (files []string, cleanUp func(), err error) {
 			return nil, cleanUp, err
 		}
 		addedFiles = append(addedFiles, "windows.zip")
-		files = append(files, zip)
+		files = append(files, projectfs.NewFile(zip, projectfs.Windows))
 	}
 	{ // linux
 		linuxCmd := exec.Command("go", "-C", "core", "build", "-tags", "release", "-o", "texhec", ".")
@@ -52,7 +53,7 @@ func (s *service) Compile() (files []string, cleanUp func(), err error) {
 		if err := zipFiles(zip, "core/assets", "core/texhec"); err != nil {
 			return nil, cleanUp, err
 		}
-		files = append(files, zip)
+		files = append(files, projectfs.NewFile(zip, projectfs.Linux))
 		addedFiles = append(addedFiles, "linux.zip")
 	}
 	return files, cleanUp, err

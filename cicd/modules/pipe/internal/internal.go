@@ -551,7 +551,14 @@ func (s *service) Release(version string) error {
 	if err != nil {
 		return err
 	}
-	if err := s.Git().Release(version, title, files); err != nil {
+	fileNames := make([]string, 0, len(files))
+	for _, file := range files {
+		if err := s.ItchIo().Push(file.Name, file.Env); err != nil {
+			return err
+		}
+		fileNames = append(fileNames, file.Name)
+	}
+	if err := s.Git().Release(version, title, fileNames); err != nil {
 		return err
 	}
 	return nil

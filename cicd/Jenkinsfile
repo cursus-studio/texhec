@@ -11,6 +11,7 @@ pipeline {
         overrideIndexTriggers(false)
     }
     environment {
+        BUTLER_API_KEY = credentials('BUTLER_API_KEY')
         CONTEXT = 'jenkins/cicd'
         OWNER = 'cursus-studio'
         REPO = 'texhec'
