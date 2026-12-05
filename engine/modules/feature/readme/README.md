@@ -44,7 +44,7 @@ Specialized component for rendering rules for preview field
 ```
 $ go test ./... -bench=.
 PASS
-ok  	engine/modules/feature/test	0.016s
+ok  	engine/modules/feature/test	0.018s
 ```
 ## Lines of code
 ```
@@ -52,10 +52,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              13            208            114           1346
+Go                              13            215            116           1360
 Markdown                         1              6              0             33
 -------------------------------------------------------------------------------
-SUM:                            14            214            114           1379
+SUM:                            14            221            116           1393
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
