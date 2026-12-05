@@ -21,4 +21,6 @@ type Service interface {
 	Cloud(commitHash string) error
 	Verify(commitHash string) error
 	Release(version string) error
+	// fast release to itch io without creating separate version on github
+	ItchIo() error
 }

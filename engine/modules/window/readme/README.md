@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             23              5            133
+Go                               3             23              5            134
 -------------------------------------------------------------------------------
-SUM:                             3             23              5            133
+SUM:                             3             23              5            134
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -25,7 +25,7 @@ SUM:                             3             23              5            133
   - `engine/modules/window.Service`
 
 ### Third Party
-- `github.com/go-gl/gl/v4.5-core/gl`
+- `github.com/go-gl/gl/v4.3-core/gl`
 - `github.com/go-gl/mathgl/mgl32`
 - `github.com/ogiusek/ioc/v2`
 - `github.com/veandco/go-sdl2/mix`

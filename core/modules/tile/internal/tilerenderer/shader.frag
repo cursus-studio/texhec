@@ -1,4 +1,4 @@
-#version 450 core
+#version 430 core
 
 in FS {
   vec2 uv;

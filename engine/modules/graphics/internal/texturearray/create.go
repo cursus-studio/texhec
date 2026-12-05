@@ -7,7 +7,7 @@ import (
 	"image/draw"
 	"math"
 
-	"github.com/go-gl/gl/v4.5-core/gl"
+	"github.com/go-gl/gl/v4.3-core/gl"
 )
 
 func createTexs(w, h int, imgs datastructures.SparseArray[uint32, image.Image]) (uint32, error) {

@@ -49,6 +49,6 @@ Check `vulcan` and `wasm` as opengl alternatives
   - `engine/modules/graphics.Value`
 
 ### Third Party
-- `github.com/go-gl/gl/v4.5-core/gl`
+- `github.com/go-gl/gl/v4.3-core/gl`
 - `github.com/ogiusek/ioc/v2`
 - `golang.org/x/image/draw`

@@ -3,9 +3,10 @@ package internal
 import (
 	"engine"
 	"engine/modules/window"
+	"fmt"
 	"sync"
 
-	"github.com/go-gl/gl/v4.5-core/gl"
+	"github.com/go-gl/gl/v4.3-core/gl"
 	"github.com/go-gl/mathgl/mgl32"
 	"github.com/ogiusek/ioc/v2"
 	"github.com/veandco/go-sdl2/mix"
@@ -28,19 +29,19 @@ func (s *service) init() {
 	s.once.Do(func() {
 		var err error
 		if err := sdl.Init(sdl.INIT_EVERYTHING); err != nil {
-			s.Logger().Fatal(err)
+			s.Logger().Fatal(fmt.Errorf("failed to initialize SDL: %w", err))
 			return
 		}
 
 		_ = sdl.GLSetAttribute(sdl.GL_CONTEXT_MAJOR_VERSION, 4)
-		_ = sdl.GLSetAttribute(sdl.GL_CONTEXT_MINOR_VERSION, 5)
+		_ = sdl.GLSetAttribute(sdl.GL_CONTEXT_MINOR_VERSION, 3)
 		_ = sdl.GLSetAttribute(sdl.GL_CONTEXT_PROFILE_MASK, sdl.GL_CONTEXT_PROFILE_CORE)
 		_ = sdl.GLSetAttribute(sdl.GL_DOUBLEBUFFER, 1) // Essential for GLSwap
 		_ = sdl.GLSetAttribute(sdl.GL_DEPTH_SIZE, 24)  // Good practice for depth testing
 
 		// audio
 		if err := mix.OpenAudio(48000, sdl.AUDIO_F32SYS, 2, 1024); err != nil {
-			s.Logger().Fatal(err)
+			s.Logger().Fatal(fmt.Errorf("failed to open audio device: %w", err))
 			return
 		}
 
@@ -52,21 +53,21 @@ func (s *service) init() {
 			sdl.WINDOW_SHOWN|sdl.WINDOW_OPENGL,
 		)
 		if err != nil {
-			s.Logger().Fatal(err)
+			s.Logger().Fatal(fmt.Errorf("failed to create window: %w", err))
 			return
 		}
 
 		s.context, err = s.window.GLCreateContext()
 		if err != nil {
-			s.Logger().Fatal(err)
+			s.Logger().Fatal(fmt.Errorf("failed to create OpenGL 4.3 core context: %w", err))
 			return
 		}
 		if err := gl.Init(); err != nil {
-			s.Logger().Fatal(err)
+			s.Logger().Fatal(fmt.Errorf("failed to initialize OpenGL bindings: %w", err))
 			return
 		}
 		if err := s.window.GLMakeCurrent(s.context); err != nil {
-			s.Logger().Fatal(err)
+			s.Logger().Fatal(fmt.Errorf("failed to make OpenGL context current: %w", err))
 			return
 		}
 		_ = sdl.GLSetSwapInterval(0)

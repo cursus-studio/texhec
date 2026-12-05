@@ -49,7 +49,7 @@ SUM:                           113           1282            358           7678
 ```
 ## Dependencies
 ### Third Party
-- `github.com/go-gl/gl/v4.5-core/gl`
+- `github.com/go-gl/gl/v4.3-core/gl`
 - `github.com/go-gl/mathgl/mgl32`
 - `github.com/go-gl/mathgl/mgl64`
 - `github.com/ogiusek/events`

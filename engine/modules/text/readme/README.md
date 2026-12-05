@@ -121,7 +121,7 @@ SUM:                            15            177             53            835
   - `engine/modules/typeregistry/pkg.PkgT`
 
 ### Third Party
-- `github.com/go-gl/gl/v4.5-core/gl`
+- `github.com/go-gl/gl/v4.3-core/gl`
 - `github.com/go-gl/mathgl/mgl32`
 - `github.com/ogiusek/events`
 - `github.com/ogiusek/ioc/v2`
