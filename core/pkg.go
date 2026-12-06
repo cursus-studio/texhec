@@ -5,6 +5,7 @@ import (
 	"core/modules/definitions"
 	corepkg "core/pkg"
 	colliderpkg "engine/modules/collider/pkg"
+	"engine/modules/console"
 	"engine/modules/graphics"
 	gridpkg "engine/modules/grid/pkg"
 	"engine/modules/logger"
@@ -67,6 +68,11 @@ func getDic() ioc.Dic {
 			ioc.Wrap(b, func(c ioc.Dic, s text.Service) {
 				world := ioc.Get[game.GameWorld](c)
 				s.FontFamily().SetEmpty(text.NewFontFamily(world.Definitions().Assets().FontAsset))
+			})
+			ioc.Wrap(b, func(c ioc.Dic, console console.Service) {
+				if IsRelease {
+					console.Disable()
+				}
 			})
 			ioc.Wrap(b, func(c ioc.Dic, config loggerpkg.Config) {
 				world := ioc.Get[game.GameWorld](c)
