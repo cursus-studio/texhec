@@ -15,7 +15,7 @@ func (s *service) Compile() (files []projectfs.File, cleanUp func(), err error) 
 		}
 	}
 	{ // windows
-		windowsCmd := exec.Command("go", "-C", "core", "build", "-tags", "release", `-ldflags=-s -w -extldflags '-static'`, "-o", "texhec.exe", ".")
+		windowsCmd := exec.Command("go", "-C", "core", "build", "-tags", "release", `-ldflags=-s -w -H=windowsgui -extldflags '-static'`, "-o", "texhec.exe", ".")
 		windowsCmd.Env = append(os.Environ(),
 			"CGO_ENABLED=1",
 			"GOOS=windows",
