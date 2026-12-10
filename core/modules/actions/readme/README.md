@@ -10,10 +10,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               7             83             17            598
+Go                               7             83             17            603
 Markdown                         1              0              0              3
 -------------------------------------------------------------------------------
-SUM:                             8             83             17            601
+SUM:                             8             83             17            606
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -21,6 +21,7 @@ SUM:                             8             83             17            601
   - `core/game.Attack`
   - `core/game.Definitions`
   - `core/game.Deploy`
+  - `core/game.Economy`
   - `core/game.EngineWorld`
   - `core/game.GameWorld`
   - `core/game.Obstruction`

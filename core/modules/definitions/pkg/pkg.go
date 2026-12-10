@@ -2,12 +2,16 @@ package definitionspkg
 
 import (
 	"core/game"
+	"core/modules/attack"
 	"core/modules/definitions"
 	"core/modules/definitions/internal"
+	"core/modules/deploy"
 	generationpkg "core/modules/generation/pkg"
 	"core/modules/obstruction"
+	"core/modules/pathfind"
 	"engine/modules/grid"
 	"engine/modules/seed"
+	"engine/modules/translation"
 	_ "image/png"
 
 	"github.com/ogiusek/ioc/v2"
@@ -30,6 +34,22 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 				return (s.Seed*seed.Seed(g.X)*seed.Seed(g.Y))%100 == 0
 			}
 		}),
+		func(b ioc.Builder) {
+			ioc.Wrap(b, func(c ioc.Dic, s translation.Service) {
+				s.RegisterLanguage(definitions.EngLang, []translation.Translation{
+					translation.Newtranslation(translation.TypeTWord[deploy.DeployEvent](), "deploy"),
+					translation.Newtranslation(translation.TypeTWord[deploy.DestroyEvent](), "self destruct"),
+					translation.Newtranslation(translation.TypeTWord[pathfind.FindPathEvent](), "move"),
+					translation.Newtranslation(translation.TypeTWord[attack.AttackEvent](), "attack"),
+				})
+				s.RegisterLanguage(definitions.PlLang, []translation.Translation{
+					translation.Newtranslation(translation.TypeTWord[deploy.DeployEvent](), "zbuduj"),
+					translation.Newtranslation(translation.TypeTWord[deploy.DestroyEvent](), "zniszcz się"),
+					translation.Newtranslation(translation.TypeTWord[pathfind.FindPathEvent](), "znajdź ścieżkę"),
+					translation.Newtranslation(translation.TypeTWord[attack.AttackEvent](), "zaatakuj"),
+				})
+			})
+		},
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

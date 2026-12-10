@@ -155,6 +155,8 @@ func main() {
 // TODO
 
 // 1. winning condition
-// 2. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned)
-// 3. add texhec buildings
-// 4. add AI
+// 2. render prices, proper blueprints titles, wallet in proer place
+// 2. add tests to feature module for rerender
+// 3. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned, min 2 people game should be required)
+// 4. add texhec buildings
+// 5. add AI

@@ -36,6 +36,7 @@ import (
 	textpkg "engine/modules/text/pkg"
 	transformpkg "engine/modules/transform/pkg"
 	transitionpkg "engine/modules/transition/pkg"
+	translationpkg "engine/modules/translation/pkg"
 	uuidpkg "engine/modules/uuid/pkg"
 	warmuppkg "engine/modules/warmup/pkg"
 	windowpkg "engine/modules/window/pkg"
@@ -80,6 +81,7 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 		textpkg.Pkg,
 		transformpkg.Pkg,
 		transitionpkg.Pkg,
+		translationpkg.Pkg,
 		uuidpkg.Pkg,
 		warmuppkg.Pkg,
 		windowpkg.Pkg,

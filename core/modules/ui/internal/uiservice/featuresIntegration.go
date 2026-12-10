@@ -5,6 +5,7 @@ import (
 	"engine/modules/feature"
 	"engine/modules/inputs"
 	"engine/modules/text"
+	"engine/modules/translation"
 )
 
 func (s *service) onAvailableFeaturesRemove(entity ecs.EntityID) {
@@ -22,7 +23,13 @@ func (s *service) onAvailableFeaturesUpsert(entity ecs.EntityID) {
 	btns := []Button{}
 
 	for _, feat := range availableFeatures.Features {
-		btns = append(btns, Button{feat.Name(), feature.NewLockFeatureEvent(feat)})
+		wordKey, ok := s.Translation().GetWordKey(translation.TypeWord(feat))
+		msg, err := s.Translation().GetTranslation(wordKey)
+		if !ok || err != nil {
+			msg = feat.String()
+		}
+
+		btns = append(btns, Button{msg, feature.NewLockFeatureEvent(feat)})
 	}
 
 	for _, p := range s.Ui().ShowMenu() {

@@ -44,6 +44,7 @@ It follows **DOD** (data oriented design) and stores all game objects using **EC
 - [text](/engine/modules/text/readme/README.md)
 - [transform](/engine/modules/transform/readme/README.md)
 - [transition](/engine/modules/transition/readme/README.md)
+- [translation](/engine/modules/translation/readme/README.md)
 - [typeregistry](/engine/modules/typeregistry/readme/README.md)
 - [uuid](/engine/modules/uuid/readme/README.md)
 - [warmup](/engine/modules/warmup/readme/README.md)
@@ -59,11 +60,11 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                             291           3335            970          15949
+Go                             294           3366            975          16094
 Markdown                        20             56              0            267
 GLSL                             5             35              4             99
 -------------------------------------------------------------------------------
-SUM:                           316           3426            974          16315
+SUM:                           319           3457            979          16460
 -------------------------------------------------------------------------------
 ```
 ## Dependencies

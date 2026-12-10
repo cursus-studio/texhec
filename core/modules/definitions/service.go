@@ -9,6 +9,7 @@ import (
 	"engine/modules/ecs"
 	"engine/modules/groups"
 	"engine/modules/scene"
+	"engine/modules/translation"
 )
 
 // In DI container
@@ -41,6 +42,11 @@ var (
 	PlayConnectID  = scene.NewSceneId("play-connect")
 	PlayGenerateID = scene.NewSceneId("play-generate")
 	// PlayLoadID     = scene.NewSceneId("play-load")
+)
+
+var (
+	EngLang translation.Language = "Eng"
+	PlLang  translation.Language = "Pl"
 )
 
 const (

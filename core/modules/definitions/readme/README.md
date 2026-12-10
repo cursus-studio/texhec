@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             46             10            367
+Go                               3             47             10            392
 Markdown                         1              1              0              3
 -------------------------------------------------------------------------------
-SUM:                             4             47             10            370
+SUM:                             4             48             10            395
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -27,6 +27,9 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/game.GameWorld`
   - `core/game.Lobby`
 
+`core/modules/attack`:
+  - `core/modules/attack.AttackEvent`
+
 `core/modules/definitions`:
   - `core/modules/definitions.AirspaceObstruction`
   - `core/modules/definitions.Assets`
@@ -35,6 +38,7 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/modules/definitions.Btn`
   - `core/modules/definitions.CenterChunkGenerator`
   - `core/modules/definitions.EaseOutElastic`
+  - `core/modules/definitions.EngLang`
   - `core/modules/definitions.Farm`
   - `core/modules/definitions.HouseT1`
   - `core/modules/definitions.HouseT2`
@@ -46,6 +50,7 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/modules/definitions.LowlandObstruction`
   - `core/modules/definitions.MyEasing`
   - `core/modules/definitions.Objects`
+  - `core/modules/definitions.PlLang`
   - `core/modules/definitions.RandomChunkGenerator`
   - `core/modules/definitions.Service`
   - `core/modules/definitions.SquareCollider`
@@ -58,6 +63,8 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
 
 `core/modules/deploy`:
   - `core/modules/deploy.DeployComp`
+  - `core/modules/deploy.DeployEvent`
+  - `core/modules/deploy.DestroyEvent`
   - `core/modules/deploy.NewDeploy`
 
 `core/modules/generation`:
@@ -71,6 +78,9 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/modules/obstruction.Obstruction`
   - `core/modules/obstruction.Obstructions`
   - `core/modules/obstruction.Service`
+
+`core/modules/pathfind`:
+  - `core/modules/pathfind.FindPathEvent`
 
 `core/modules/tile`:
   - `core/modules/tile.Coord`
@@ -170,6 +180,14 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `engine/modules/transition.EasingFunction`
   - `engine/modules/transition.NewEasingFunction`
   - `engine/modules/transition.Progress`
+
+`engine/modules/translation`:
+  - `engine/modules/translation.Language`
+  - `engine/modules/translation.Newtranslation`
+  - `engine/modules/translation.RegisterLanguage`
+  - `engine/modules/translation.Service`
+  - `engine/modules/translation.Translation`
+  - `engine/modules/translation.TypeTWord`
 
 ### Third Party
 - `github.com/go-gl/mathgl/mgl32`
