@@ -1,77 +1,71 @@
 package player
 
 import (
-	"engine/modules/connection"
+	"core/modules/actions"
 	"engine/modules/ecs"
+	"engine/modules/relation"
 	"engine/modules/uuid"
 	"errors"
+
+	"github.com/go-gl/mathgl/mgl32"
 )
 
 var (
-	ErrRequiresOwner     error = errors.New("player:requires owner")
-	ErrRequiresControl   error = errors.New("player:requires control over player")
-	ErrRequiresToBeEnemy error = errors.New("player:requires to be enemy")
+	ErrNameCollision = errors.New("player:name collision")
 )
 
-//
-
-// event context
-type PlayerContextGetter interface {
-	Context() PlayerContext
-}
-type PlayerContext struct {
-	PlayerUUID uuid.UUID
-}
-
-func (ctx PlayerContext) Context() PlayerContext { return ctx }
-
 // marks that player is performing a move
-type PlayerComponent struct {
-	Name string
-}
+type NameComponent struct{ Name string }
+type ColorComponent struct{ Color mgl32.Vec3 }
 type PlayerUUIDComponent struct {
 	UUID uuid.UUID
 }
 type ActingPlayerComponent struct{}
-type ActingConnectionComponent struct{ Connection ecs.EntityID }
+type ActingConnectionComponent struct{ Connection uuid.UUID }
 
-func NewPlayer(name string) PlayerComponent            { return PlayerComponent{name} }
+func NewName(name string) NameComponent                { return NameComponent{name} }
+func NewColor(color mgl32.Vec3) ColorComponent         { return ColorComponent{color} }
 func NewPlayerUUID(uuid uuid.UUID) PlayerUUIDComponent { return PlayerUUIDComponent{uuid} }
 func NewActingPlayer() ActingPlayerComponent           { return ActingPlayerComponent{} }
-func NewActiongConnection(entity ecs.EntityID) ActingConnectionComponent {
-	return ActingConnectionComponent{entity}
+func NewActiongConnection(uuid uuid.UUID) ActingConnectionComponent {
+	return ActingConnectionComponent{uuid}
 }
 
 type OwnerLink struct{}
 
 //
 
-type AssignActingPlayerDTO struct {
-	connection.MsgCtx
-	PlayerUUID uuid.UUID
+type PlayersConnectionComponent struct {
+	AcceptNewConnections bool
 }
-
-func NewAssignActingPlayerDTO(playerUUID uuid.UUID) AssignActingPlayerDTO {
-	return AssignActingPlayerDTO{PlayerUUID: playerUUID}
-}
-
-//
-
-type PlayersConnectionComponent struct{}
 type PlayerConnectionComponent struct {
 	Player uuid.UUID
 }
 
-func NewPlayersConnection() PlayersConnectionComponent { return PlayersConnectionComponent{} }
+func NewPlayersConnection(acceptnewConnections bool) PlayersConnectionComponent {
+	return PlayersConnectionComponent{acceptnewConnections}
+}
 func NewPlayerConnection(player uuid.UUID) PlayerConnectionComponent {
 	return PlayerConnectionComponent{player}
 }
 
 //
 
+type AssignPlayerActingConnectionEvent struct {
+	Player, Connection uuid.UUID
+}
+
+func NewAssignPlayerActingConnectionEvent(player, connection uuid.UUID) AssignPlayerActingConnectionEvent {
+	return AssignPlayerActingConnectionEvent{player, connection}
+}
+
+//
+
 type Service interface {
+	NameRelation() relation.Service[NameComponent]
 	// attached to player
-	Player() ecs.ComponentArray[PlayerComponent]
+	Name() ecs.ComponentArray[NameComponent]
+	Color() ecs.ComponentArray[ColorComponent]
 	PlayerUUID() ecs.ComponentArray[PlayerUUIDComponent]
 	ActingPlayer() ecs.ComponentArray[ActingPlayerComponent]
 	ActingConnection() ecs.ComponentArray[ActingConnectionComponent]
@@ -84,11 +78,8 @@ type Service interface {
 	Owner() uuid.LinkService[OwnerLink]
 
 	// returns nil if object is controled
-	ControlsEntity(ecs.EntityID) error
-	ControlsUUID(uuid.UUID) error
+	Own(player actions.PlayerContext, entity actions.Entity) error
+	IsEnemy(player actions.PlayerContext, entity actions.Entity) error
 
-	PlayerControlsEntity(player uuid.UUID, object ecs.EntityID) error
-	PlayerControlsUUID(player, object uuid.UUID) error
-
-	GetContext() PlayerContext
+	GetContext() actions.PlayerContext
 }

@@ -5,7 +5,7 @@ import (
 	"math"
 	"unsafe"
 
-	"github.com/go-gl/gl/v4.5-core/gl"
+	"github.com/go-gl/gl/v4.3-core/gl"
 )
 
 type vbo[Vertex any] struct {

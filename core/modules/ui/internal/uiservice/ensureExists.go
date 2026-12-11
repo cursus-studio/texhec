@@ -3,8 +3,8 @@ package uiservice
 import (
 	"core/modules/ui"
 	"engine/modules/collider"
+	"engine/modules/feature"
 	"engine/modules/inputs"
-	"engine/modules/interactions"
 	"engine/modules/layout"
 	"engine/modules/render"
 	"engine/modules/text"
@@ -34,7 +34,7 @@ mainLoop:
 		s.AnimatedBackground().Set(menu, ui.AnimatedBackgroundComponent{})
 
 		s.Groups().InheritGroups(menu)
-		s.Collider().Component().Set(menu, collider.NewCollider(s.Definitions().Assets().SquareCollider))
+		s.Collider().Collider().Set(menu, collider.NewCollider(s.Definitions().Assets().SquareCollider))
 		s.Inputs().KeepSelected().Set(menu, inputs.KeepSelectedComponent{})
 		s.menuArray.Set(menu, menuComponent{})
 
@@ -58,9 +58,9 @@ mainLoop:
 		s.Render().Mesh().Set(quit, render.NewMesh(s.Definitions().Assets().SquareMesh))
 		s.Render().Texture().Set(quit, render.NewTexture(s.Definitions().Assets().Blank))
 
-		s.Inputs().LeftClick().Set(quit, inputs.NewLeftClick(interactions.NewDeselectFeatureEvent()))
+		s.Inputs().LeftClick().Set(quit, inputs.NewLeftClick(feature.NewUnlockFeatureEvent()))
 		s.Inputs().KeepSelected().Set(quit, inputs.KeepSelectedComponent{})
-		s.Collider().Component().Set(quit, collider.NewCollider(s.Definitions().Assets().SquareCollider))
+		s.Collider().Collider().Set(quit, collider.NewCollider(s.Definitions().Assets().SquareCollider))
 
 		// child wrapper
 		childWrapper := s.World().NewEntity()

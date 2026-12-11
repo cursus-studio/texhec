@@ -3,6 +3,7 @@ package systems
 import (
 	"engine"
 	"engine/modules/ecs"
+	"engine/modules/focus"
 	"engine/modules/inputs"
 	"engine/modules/text"
 	"errors"
@@ -24,10 +25,7 @@ type inputsSystem struct {
 func NewInputsSystem(c ioc.Dic) ecs.SystemRegister {
 	return ecs.NewSystemRegister(func() error {
 		s := ioc.GetServices[*inputsSystem](c)
-		s.Inputs().TextInput().OnMod(func(ei ecs.EntityID) {
-			if !s.World().EntityExists(ei) {
-				return
-			}
+		s.Inputs().TextInput().OnUpsert(func(ei ecs.EntityID) {
 			input, _ := s.Inputs().TextInput().Get(ei)
 
 			res := make([]string, len(input.Lines))
@@ -54,12 +52,16 @@ func (s *inputsSystem) OnTextInputEvent(event inputs.TextInputEvent) {
 		return
 	}
 	input, _ := s.Inputs().TextInput().Get(event.Entity)
+	original := input.Text()
 	if len(input.Lines) == 0 {
 		input.Lines = append(input.Lines, "")
 	}
 	input.CursorRow = min(len(input.Lines)-1, max(0, input.CursorRow))
 	input.CursorCol = min(len(input.Lines[input.CursorRow]), max(0, input.CursorCol))
 	switch event.Keysym.Sym {
+	case sdl.K_ESCAPE:
+		events.Emit(s.Events(), focus.NewUnfocusEvent())
+		return
 	case sdl.K_LEFT:
 		if input.CursorCol > 0 {
 			input.CursorCol--
@@ -125,4 +127,7 @@ func (s *inputsSystem) OnTextInputEvent(event inputs.TextInputEvent) {
 	}
 
 	s.Inputs().TextInput().Set(event.Entity, input)
+	if input.OnUpdate != nil && original != input.Text() {
+		events.EmitAny(s.Events(), input.OnUpdate)
+	}
 }

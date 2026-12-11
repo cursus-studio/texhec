@@ -8,46 +8,39 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             41             12            268
+Go                               4             65             12            378
 Markdown                         1              3              0             13
 -------------------------------------------------------------------------------
-SUM:                             4             44             12            281
+SUM:                             5             68             12            391
 -------------------------------------------------------------------------------
 ```
-## Types
-### type Service
-Type: `core/modules/generation.Service`
-
-#### method Service Register
-Type: `func() error`
-
-
 ## Dependencies
 `core/game`:
   - `core/game.Definitions`
-  - `core/game.Deploy`
   - `core/game.GameWorld`
   - `core/game.Obstruction`
-  - `core/game.Player`
   - `core/game.Tile`
 
+`core/modules/definitions`:
+  - `core/modules/definitions.Assets`
+  - `core/modules/definitions.GameGroup`
+  - `core/modules/definitions.SquareCollider`
+
 `core/modules/generation`:
+  - `core/modules/generation.ChunkGenerateService`
+  - `core/modules/generation.ChunkGenerator`
+  - `core/modules/generation.Generator`
+  - `core/modules/generation.GeneratorComponent`
+  - `core/modules/generation.IsSpecial`
   - `core/modules/generation.Service`
 
-`core/modules/player`:
-  - `core/modules/player.ActingPlayer`
-  - `core/modules/player.Name`
-  - `core/modules/player.NewActingPlayer`
-  - `core/modules/player.NewPlayer`
-  - `core/modules/player.Player`
-
 `core/modules/tile`:
-  - `core/modules/tile.Component`
   - `core/modules/tile.Coords`
   - `core/modules/tile.GetTile`
   - `core/modules/tile.Grid`
   - `core/modules/tile.ID`
   - `core/modules/tile.MissingChunkEvent`
+  - `core/modules/tile.Tile`
 
 `engine/modules/batcher`:
   - `engine/modules/batcher.AddConcurrentBatch`
@@ -57,11 +50,18 @@ Type: `func() error`
   - `engine/modules/batcher.NewTask`
   - `engine/modules/batcher.Queue`
 
+`engine/modules/collider`:
+  - `engine/modules/collider.Collider`
+  - `engine/modules/collider.NewCollider`
+
 `engine/modules/datastructures`:
   - `engine/modules/datastructures.NewSparseArray`
+  - `engine/modules/datastructures.SparseArray`
 
 `engine/modules/ecs`:
+  - `engine/modules/ecs.ComponentArray`
   - `engine/modules/ecs.EntityID`
+  - `engine/modules/ecs.GetComponentArray`
   - `engine/modules/ecs.SystemRegister`
 
 `engine/modules/entityregistry`:
@@ -71,6 +71,7 @@ Type: `func() error`
 `engine/modules/grid`:
   - `engine/modules/grid.AbsoluteCoords`
   - `engine/modules/grid.Chunk`
+  - `engine/modules/grid.ChunkCoordsComponent`
   - `engine/modules/grid.ChunkSize`
   - `engine/modules/grid.Coord`
   - `engine/modules/grid.Coords`
@@ -86,6 +87,15 @@ Type: `func() error`
   - `engine/modules/grid.X`
   - `engine/modules/grid.Y`
 
+`engine/modules/groups`:
+  - `engine/modules/groups.EmptyGroups`
+  - `engine/modules/groups.Enable`
+  - `engine/modules/groups.Groups`
+  - `engine/modules/groups.InheritGroups`
+
+`engine/modules/netsync/pkg`:
+  - `engine/modules/netsync/pkg.ComponentPkg`
+
 `engine/modules/noise`:
   - `engine/modules/noise.AddPerlin`
   - `engine/modules/noise.AddValue`
@@ -93,6 +103,9 @@ Type: `func() error`
   - `engine/modules/noise.NewLayer`
   - `engine/modules/noise.NewNoise`
   - `engine/modules/noise.Read`
+
+`engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.PkgT`
 
 ### Third Party
 - `github.com/go-gl/mathgl/mgl64`

@@ -8,43 +8,18 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             22              4            168
+Go                               5             45             11            307
 -------------------------------------------------------------------------------
-SUM:                             3             22              4            168
+SUM:                             5             45             11            307
 -------------------------------------------------------------------------------
 ```
-## Types
-### type Service
-Type: `cicd/modules/projectfs.Service`
-
-#### method Service AllModules
-Type: `func() ([]string, error)`
-
-#### method Service AllProjects
-Type: `func() ([]string, error)`
-
-#### method Service FilesModules
-Type: `func(files []string) []string`
-
-#### method Service FilesProjects
-Type: `func(files []string) []string`
-
-#### method Service ProjectModules
-Type: `func(project string) []string`
-
-#### method Service ProjectServices
-Type: `func(project string) []string`
-
-#### method Service PxoFiles
-Type: `func() ([]string, error)`
-
-#### method Service Save
-Type: `func(file string, content string) error`
-
-
 ## Dependencies
 `cicd/modules/projectfs`:
+  - `cicd/modules/projectfs.File`
+  - `cicd/modules/projectfs.Linux`
+  - `cicd/modules/projectfs.NewFile`
   - `cicd/modules/projectfs.Service`
+  - `cicd/modules/projectfs.Windows`
 
 `cicd/world`:
   - `cicd/world.CICDWorld`

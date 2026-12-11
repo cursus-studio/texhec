@@ -538,3 +538,41 @@ func (s *service) Verify(commitHash string) error {
 	}
 	return nil
 }
+
+func (s *service) Release(version string) error {
+	if version == "itch-io" {
+		files, cleanUp, err := s.ProjectFS().Compile()
+		defer cleanUp()
+		if err != nil {
+			return err
+		}
+		for _, file := range files {
+			if err := s.CICDWorld.ItchIo().Push(file.Name, file.Env); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+	version, err := s.Git().Version(version)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("Releasing %v\n", version)
+	title := fmt.Sprintf("%v release", version)
+	files, cleanUp, err := s.ProjectFS().Compile()
+	defer cleanUp()
+	if err != nil {
+		return err
+	}
+	fileNames := make([]string, 0, len(files))
+	for _, file := range files {
+		if err := s.CICDWorld.ItchIo().Push(file.Name, file.Env); err != nil {
+			return err
+		}
+		fileNames = append(fileNames, file.Name)
+	}
+	if err := s.Git().Release(version, title, fileNames); err != nil {
+		return err
+	}
+	return nil
+}

@@ -23,6 +23,9 @@ func NewConsole() console.Service {
 func clearCurrentLine() string { return "\033[2K" }
 func goToPreviousLine() string { return "\033[1A" }
 
+func (console *service) Disable() {
+	console.print = func(s string) {}
+}
 func (console *service) PrintPermanent(text string) {
 	console.permanent += text + "\n"
 }

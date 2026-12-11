@@ -28,7 +28,7 @@ type MsgCtxSetter interface {
 // singular connection interface
 type Conn interface {
 	Close()
-	// messages received are emited as event
+	// messages received are emitted as event
 
 	// send has block behavior
 	Send(message any) error
@@ -77,7 +77,7 @@ func NewSetConnUUIDDTO(uuid uuid.UUID) SetConnUUIDDTO {
 
 type Service interface {
 	ecs.SystemRegister
-	Component() ecs.ComponentArray[ConnectionComponent]
+	Connection() ecs.ComponentArray[ConnectionComponent]
 	Listener() ecs.ComponentArray[ListenerComponent]
 
 	Host(entity ecs.EntityID, addr string) error

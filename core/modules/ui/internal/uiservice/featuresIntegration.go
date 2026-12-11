@@ -2,15 +2,17 @@ package uiservice
 
 import (
 	"engine/modules/ecs"
+	"engine/modules/feature"
 	"engine/modules/inputs"
-	"engine/modules/interactions"
 	"engine/modules/text"
 )
 
-func (s *service) onAvailableFeaturesMod(entity ecs.EntityID) {
-	availableFeatures, _ := s.Interactions().AvailableFeatures().Get(entity)
+func (s *service) onAvailableFeaturesRemove(entity ecs.EntityID) {
+	s.HideMenu()
+}
+func (s *service) onAvailableFeaturesUpsert(entity ecs.EntityID) {
+	availableFeatures := s.Feature().Interactions()
 	if len(availableFeatures.Features) == 0 {
-		s.HideMenu()
 		return
 	}
 	type Button struct {
@@ -19,8 +21,8 @@ func (s *service) onAvailableFeaturesMod(entity ecs.EntityID) {
 	}
 	btns := []Button{}
 
-	for _, feature := range availableFeatures.Features {
-		btns = append(btns, Button{feature.Name(), interactions.NewSelectFeatureEvent(feature)})
+	for _, feat := range availableFeatures.Features {
+		btns = append(btns, Button{feat.Name(), feature.NewLockFeatureEvent(feat)})
 	}
 
 	for _, p := range s.Ui().ShowMenu() {
@@ -38,5 +40,4 @@ func (s *service) onAvailableFeaturesMod(entity ecs.EntityID) {
 			s.Text().Content().Set(btnEntity, text.NewText(btn.text))
 		}
 	}
-
 }

@@ -9,77 +9,48 @@ import (
 	reachpkg "core/modules/reach/pkg"
 	"engine/modules/ecs"
 	"engine/modules/entityregistry"
+	featurepkg "engine/modules/feature/pkg"
 	"engine/modules/grid"
-	interactionspkg "engine/modules/interactions/pkg"
 	netsyncpkg "engine/modules/netsync/pkg"
 	typeregistrypkg "engine/modules/typeregistry/pkg"
 	"errors"
 	"fmt"
 	"strconv"
-	"unsafe"
 
-	"github.com/ogiusek/events"
 	"github.com/ogiusek/ioc/v2"
 )
-
-type DeployFeature struct {
-	By        actions.FriendlyBuilderEntityStep
-	Blueprint actions.BlueprintStep
-	Coords    actions.CoordsStep
-}
-
-type DestroyFeature struct {
-	Entity actions.FriendlyEntityStep
-}
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
 		typeregistrypkg.PkgT[deploy.DeployEvent],
 		typeregistrypkg.PkgT[deploy.DestroyEvent],
+		typeregistrypkg.PkgT[deploy.DeployCounterComponent],
 		typeregistrypkg.PkgT[internal.BoughtComponent],
 
-		reachpkg.PkgT[deploy.Component],
-		interactionspkg.FeaturePkg[DeployFeature](
-			interactionspkg.NewCopyRelation[actions.CanDeployComponent](
-				unsafe.Offsetof(DeployFeature{}.By), unsafe.Offsetof(DeployFeature{}.Blueprint)),
-			interactionspkg.NewCopyRelation[actions.CoordsCursorComponent](
-				unsafe.Offsetof(DeployFeature{}.Blueprint), unsafe.Offsetof(DeployFeature{}.Coords)),
-			interactionspkg.NewCopyRelation[actions.AnchorComponent](
-				unsafe.Offsetof(DeployFeature{}.By), unsafe.Offsetof(DeployFeature{}.Coords)),
-		),
-		interactionspkg.FeaturePkg[DestroyFeature](),
+		netsyncpkg.ComponentPkg[deploy.DeployCounterComponent],
+		netsyncpkg.EventPkg[deploy.DeployEvent],
+		netsyncpkg.EventPkg[deploy.DestroyEvent],
+
+		reachpkg.PkgT[deploy.DeployComponent],
 	}
 	for _, pkg := range pkgs {
 		pkg(b)
 	}
-	ioc.Wrap(b, func(c ioc.Dic, b events.Builder) {
-		world := ioc.Get[game.GameWorld](c)
-		events.Listen(b, func(f DeployFeature) {
-			events.Emit(world.Events(), deploy.NewDeployEvent(
-				world.Player().GetContext(),
-				f.By.State().UUID,
-				f.Blueprint.State().UUID,
-				f.Coords.State().Coords,
-			))
-		})
-		events.Listen(b, func(f DestroyFeature) {
-			events.Emit(world.Events(), deploy.NewDestroyEvent(
-				world.Player().GetContext(),
-				f.Entity.State().UUID,
-			))
-		})
-	})
 	ioc.Register(b, func(c ioc.Dic) deploy.Service {
 		return internal.NewService(c)
 	})
-	ioc.Wrap(b, func(c ioc.Dic, config netsyncpkg.Config) {
-		world := ioc.GetServices[game.GameWorld](c)
-		netsyncpkg.AddEventValidation(config, func(event deploy.DeployEvent) error {
-			return world.Player().PlayerControlsUUID(event.PlayerUUID, event.By)
-		})
-		netsyncpkg.AddEventValidation(config, func(event deploy.DestroyEvent) error {
-			return world.Player().PlayerControlsUUID(event.PlayerUUID, event.UUID)
-		})
+	ioc.Wrap(b, func(c ioc.Dic, config featurepkg.Config) {
+		{
+			f := featurepkg.RegisterFeature[deploy.DeployEvent](config)
+			featurepkg.RegisterRuleToField(config, f, actions.NewOwnRule(&f, &f.PlayerContext, &f.By))
+			featurepkg.RegisterRuleToField(config, f, actions.NewCanDeployRule(&f, &f.By))
+			featurepkg.RegisterRuleToField(config, f, actions.NewCanDeployBlueprintRule(&f, &f.By, &f.Blueprint))
+			featurepkg.RegisterRuleToField(config, f, actions.NewCanDeployAtRule(&f, &f.By, &f.Blueprint, &f.Coords))
+		}
+		{
+			f := featurepkg.RegisterFeature[deploy.DestroyEvent](config)
+			featurepkg.RegisterRuleToField(config, f, actions.NewOwnRule(&f, &f.PlayerContext, &f.Entity))
+		}
 	})
 
 	ioc.Wrap(b, func(c ioc.Dic, b entityregistry.Service) {
@@ -94,8 +65,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 				return
 			}
 			reachVal *= reachVal
-			reachComp := reach.NewReach[deploy.Component](grid.Coord(reachVal))
-			world.Deploy().Reach().Component().Set(entity, reachComp)
+			reachComp := reach.NewReach[deploy.DeployComponent](grid.Coord(reachVal))
+			world.Deploy().Reach().Reach().Set(entity, reachComp)
 		})
 	})
 })

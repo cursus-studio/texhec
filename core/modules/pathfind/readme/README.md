@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               7            107             34            778
+Go                               7            112             36            808
 Markdown                         1              1              0              5
 -------------------------------------------------------------------------------
-SUM:                             8            108             34            783
+SUM:                             8            113             36            813
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -22,134 +22,44 @@ Research materials:
 - `supreme commander`
 - `multi agent pathfinding`
 
-## Types
-### type Service
-Type: `core/modules/pathfind.Service`
-
-#### method Service CanStep
-Type: `func(engine/modules/grid.Coords, core/modules/tile.SizeComponent, core/modules/obstruction.Component, core/modules/pathfind.StepComponent) bool`
-
-#### method Service CoordsRegion
-Type: `func(engine/modules/grid.Coords, core/modules/obstruction.Obstruction) (core/modules/pathfind.Region, bool)`
-
-#### method Service EntityRegion
-Type: `func(engine/modules/ecs.EntityID) (core/modules/pathfind.Region, bool)`
-
-#### method Service FindPath
-Type: `func(core/modules/pathfind.FindPathEvent)`
-
-#### method Service RegionObstruction
-Type: `func(core/modules/pathfind.Region) (core/modules/obstruction.Obstruction, bool)`
-region
-
-#### method Service Register
-Type: `func() error`
-
-#### method Service ShareRegion
-Type: `func(engine/modules/ecs.EntityID, engine/modules/grid.Coords) bool`
-
-#### method Service Speed
-Type: `func() engine/modules/ecs.ComponentArray[core/modules/pathfind.SpeedComponent]`
-
-#### method Service Step
-Type: `func() engine/modules/ecs.ComponentArray[core/modules/pathfind.StepComponent]`
-
-#### method Service Target
-Type: `func() engine/modules/ecs.ComponentArray[core/modules/pathfind.TargetComponent]`
-
-### type TargetComponent
-Type: `core/modules/pathfind.TargetComponent`
-all entities without [tile.StepComponent] get one on tick which will move them towards target
-
-#### property TargetComponent Coords
-Type: `engine/modules/grid.Coords`
-
-### type SpeedComponent
-Type: `core/modules/pathfind.SpeedComponent`
-
-#### property SpeedComponent InvSpeed
-Type: `int8`
-ticks to move one tile
-
-### type StepComponent
-Type: `core/modules/pathfind.StepComponent`
-Step coords should be +/- 1 x or y from current target position.
-Otherwise step will be removed and warning will be logged.
-
-#### property StepComponent Coords
-Type: `engine/modules/grid.Coords`
-
-### type Region
-Type: `core/modules/pathfind.Region`
-this variable contains region index and is used for region connectivity
-
-### type FindPathEvent
-Type: `core/modules/pathfind.FindPathEvent`
-
-#### property FindPathEvent PlayerContext
-Type: `core/modules/player.PlayerContext`
-
-#### property FindPathEvent UUID
-Type: `engine/modules/uuid.UUID`
-
-#### property FindPathEvent Coords
-Type: `engine/modules/grid.Coords`
-
-## Variables
-### var ErrInvalidPath
-Type: `error`
-
-### var NotARegion
-Type: `core/modules/pathfind.Region`
-
-## Functions
-### func NewTarget
-Type: `func(coords engine/modules/grid.Coords) core/modules/pathfind.TargetComponent`
-
-### func NewSpeed
-Type: `func[Number golang.org/x/exp/constraints.Integer](invSpeed Number) core/modules/pathfind.SpeedComponent`
-
-### func NewStep
-Type: `func(x engine/modules/grid.Coord, y engine/modules/grid.Coord) core/modules/pathfind.StepComponent`
-
-### func NewFindPathEvent
-Type: `func(ctx core/modules/player.PlayerContext, entity engine/modules/uuid.UUID, coords engine/modules/grid.Coords) core/modules/pathfind.FindPathEvent`
-
-
 ## Dependencies
 `core/game`:
+  - `core/game.Actions`
   - `core/game.GameWorld`
   - `core/game.Obstruction`
   - `core/game.Pathfind`
-  - `core/game.Player`
   - `core/game.Tile`
 
 `core/modules/actions`:
+  - `core/modules/actions.CanMove`
+  - `core/modules/actions.CanMoveTo`
   - `core/modules/actions.Coords`
-  - `core/modules/actions.CoordsCursorComponent`
-  - `core/modules/actions.CoordsStep`
-  - `core/modules/actions.FriendlyMobileEntityStep`
-  - `core/modules/actions.RegionAnchorComponent`
-  - `core/modules/actions.UUID`
+  - `core/modules/actions.Entity`
+  - `core/modules/actions.NewCanMoveRule`
+  - `core/modules/actions.NewCanMoveToRule`
+  - `core/modules/actions.NewOwnRule`
+  - `core/modules/actions.PlayerContext`
 
 `core/modules/obstruction`:
   - `core/modules/obstruction.Collisions`
-  - `core/modules/obstruction.Component`
   - `core/modules/obstruction.Grid`
   - `core/modules/obstruction.NewAABB`
+  - `core/modules/obstruction.Obstrucion`
   - `core/modules/obstruction.Obstruction`
+  - `core/modules/obstruction.ObstructionComponent`
   - `core/modules/obstruction.Obstructions`
 
 `core/modules/pathfind`:
   - `core/modules/pathfind.CanStep`
   - `core/modules/pathfind.Coords`
+  - `core/modules/pathfind.Entity`
   - `core/modules/pathfind.ErrInvalidPath`
   - `core/modules/pathfind.FindPathEvent`
   - `core/modules/pathfind.InvSpeed`
-  - `core/modules/pathfind.NewFindPathEvent`
   - `core/modules/pathfind.NewSpeed`
   - `core/modules/pathfind.NewStep`
   - `core/modules/pathfind.NewTarget`
+  - `core/modules/pathfind.PlayerContext`
   - `core/modules/pathfind.Region`
   - `core/modules/pathfind.Service`
   - `core/modules/pathfind.Speed`
@@ -158,16 +68,10 @@ Type: `func(ctx core/modules/player.PlayerContext, entity engine/modules/uuid.UU
   - `core/modules/pathfind.StepComponent`
   - `core/modules/pathfind.Target`
   - `core/modules/pathfind.TargetComponent`
-  - `core/modules/pathfind.UUID`
-
-`core/modules/player`:
-  - `core/modules/player.GetContext`
-  - `core/modules/player.PlayerContext`
-  - `core/modules/player.PlayerControlsUUID`
-  - `core/modules/player.PlayerUUID`
 
 `core/modules/tile`:
   - `core/modules/tile.Aligned`
+  - `core/modules/tile.Blueprint`
   - `core/modules/tile.Coord`
   - `core/modules/tile.Coords`
   - `core/modules/tile.ErrInvalidPosition`
@@ -207,6 +111,12 @@ Type: `func(ctx core/modules/player.PlayerContext, entity engine/modules/uuid.UU
   - `engine/modules/entityregistry.Register`
   - `engine/modules/entityregistry.Service`
 
+`engine/modules/feature/pkg`:
+  - `engine/modules/feature/pkg.Config`
+  - `engine/modules/feature/pkg.FeatureComponentPkg`
+  - `engine/modules/feature/pkg.RegisterFeature`
+  - `engine/modules/feature/pkg.RegisterRuleToField`
+
 `engine/modules/grid`:
   - `engine/modules/grid.AbsoluteCoords`
   - `engine/modules/grid.Chunk`
@@ -232,16 +142,12 @@ Type: `func(ctx core/modules/player.PlayerContext, entity engine/modules/uuid.UU
 `engine/modules/grid/pkg`:
   - `engine/modules/grid/pkg.PkgT`
 
-`engine/modules/interactions/pkg`:
-  - `engine/modules/interactions/pkg.FeaturePkg`
-  - `engine/modules/interactions/pkg.NewCopyRelation`
-
 `engine/modules/loop`:
   - `engine/modules/loop.TickEvent`
 
 `engine/modules/netsync/pkg`:
-  - `engine/modules/netsync/pkg.AddEventValidation`
-  - `engine/modules/netsync/pkg.Config`
+  - `engine/modules/netsync/pkg.ComponentPkg`
+  - `engine/modules/netsync/pkg.EventPkg`
 
 `engine/modules/relation`:
   - `engine/modules/relation.Get`
@@ -255,6 +161,7 @@ Type: `func(ctx core/modules/player.PlayerContext, entity engine/modules/uuid.UU
 
 `engine/modules/uuid`:
   - `engine/modules/uuid.Entity`
+  - `engine/modules/uuid.Get`
   - `engine/modules/uuid.UUID`
 
 ### Third Party

@@ -7,6 +7,7 @@ import "reflect"
 type DirtySet interface {
 	// get also clears
 	Get() []EntityID
+	GetWithoutClear() []EntityID
 	Dirty(EntityID)
 	Clear()
 
@@ -47,6 +48,13 @@ type Component = any
 type BeforeGet = func()
 type OnMod = func(EntityID)
 
+type ComponentArrayListeners interface {
+	OnUpsert(OnMod)
+	OnRemove(OnMod)
+	// is called OnUpsert and OnRemove
+	OnMod(OnMod)
+}
+
 type AnyComponentArray interface {
 	GetAny(entity EntityID) (Component, bool)
 	GetEntities() []EntityID
@@ -66,16 +74,15 @@ type AnyComponentArray interface {
 	// releases immediate listeners
 	CommitBulk()
 
-	OnUpsert(OnMod)
-	OnRemove(OnMod)
-	// is called OnUpsert and OnRemove
-	OnMod(OnMod)
+	ComponentArrayListeners
 
 	ComponentType() reflect.Type
+	AnyEqual(c1, c2 Component) bool
 }
 type ComponentArray[Component any] interface {
 	AnyComponentArray
 	Get(entity EntityID) (Component, bool)
+	GetSingleton() (EntityID, Component, bool)
 
 	Set(EntityID, Component)
 
@@ -83,14 +90,6 @@ type ComponentArray[Component any] interface {
 	SetEmpty(Component)
 	// it gets called imidiately with current empty
 	GetEmpty() Component
-}
 
-//
-
-func ComponentComparator[Component any]() func(c1, c2 Component) bool {
-	equal := func(Component, Component) bool { return false }
-	if reflect.TypeFor[Component]().Comparable() {
-		equal = func(c1, c2 Component) bool { return any(c1) == any(c2) }
-	}
-	return equal
+	Equal(c1, c2 Component) bool
 }

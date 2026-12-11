@@ -4,6 +4,7 @@ import (
 	"engine"
 	"engine/modules/ecs"
 	"engine/modules/loop"
+	"engine/modules/uuid"
 	"slices"
 	"time"
 
@@ -15,15 +16,13 @@ type service struct {
 	engine.EngineWorld `inject:""`
 	emitOnFrameArray   ecs.ComponentArray[loop.EmitOnFrameComponent]
 	emitOnTickArray    ecs.ComponentArray[loop.EmitOnTickComponent]
+	lastTick           ecs.ComponentArray[loop.LastTickComponent]
 	Running            bool
 
 	TickDuration,
 	FrameDuration time.Duration
 
 	LastFrameTime time.Time
-	TickProgress  time.Duration
-
-	lastTickUnixNano int64
 
 	Ticker *time.Ticker
 }
@@ -32,22 +31,33 @@ func NewService(c ioc.Dic) loop.Service {
 	s := ioc.GetServices[*service](c)
 	s.emitOnFrameArray = ecs.GetComponentArray[loop.EmitOnFrameComponent](s.World())
 	s.emitOnTickArray = ecs.GetComponentArray[loop.EmitOnTickComponent](s.World())
+	s.lastTick = ecs.GetComponentArray[loop.LastTickComponent](s.World())
 	s.Running = false
 
 	// TickDuration is initialized lazily
 	// FrameDuration is initalized lazily
 
 	// LastFrameTime is initialized lazily
-	s.TickProgress = 0
 
 	s.Ticker = nil
 
+	return s
+}
+
+func (s *service) Register() error {
 	events.Listen(s.EventsBuilder(), func(loop.StopEvent) {
 		s.Running = false
 	})
 
+	uuid := uuid.NewUUID(s.UUID().NewDeterministicUUID([]byte("loop.LastTickComponent")))
 	events.Listen(s.EventsBuilder(), func(loop.TickEvent) {
-		s.lastTickUnixNano = time.Unix(0, s.lastTickUnixNano).Add(s.TickDuration).UnixNano()
+		entity, lastTick, ok := s.lastTick.GetSingleton()
+		if !ok {
+			entity = s.World().NewEntity()
+		}
+		lastTick.UnixNano = time.Unix(0, lastTick.UnixNano).Add(s.TickDuration).UnixNano()
+		s.UUID().UUID().Set(entity, uuid)
+		s.lastTick.Set(entity, lastTick)
 	})
 
 	//
@@ -78,7 +88,12 @@ func NewService(c ioc.Dic) loop.Service {
 
 	events.Listen(s.EventsBuilder(), s.Configure)
 
-	return s
+	return nil
+}
+
+func (s *service) LastTick() loop.LastTickComponent {
+	_, comp, _ := s.lastTick.GetSingleton()
+	return comp
 }
 
 func (s *service) Run(e loop.ConfigureEvent) {
@@ -98,9 +113,7 @@ func (s *service) Run(e loop.ConfigureEvent) {
 		s.LastFrameTime = currentTime
 
 		frameEvent := loop.FrameEvent{Delta: delta}
-		s.TickProgress += delta
-		for s.TickProgress > s.TickDuration {
-			s.TickProgress -= s.TickDuration
+		for _, lastTick, _ := s.lastTick.GetSingleton(); lastTick.UnixNano <= s.Clock().Now().Add(-s.TickDuration).UnixNano(); _, lastTick, _ = s.lastTick.GetSingleton() {
 			events.Emit(s.Events(), loop.TickEvent{Delta: s.TickDuration})
 		}
 		events.Emit(s.Events(), frameEvent)
@@ -113,10 +126,14 @@ func (s *service) Configure(e loop.ConfigureEvent) {
 	s.FrameDuration = time.Second / time.Duration(e.FPS)
 
 	now := s.Clock().Now()
-	s.TickProgress = now.Sub(now.Truncate(s.TickDuration))
 
-	tickTime := now.Add(-s.TickProgress)
-	s.lastTickUnixNano = tickTime.UnixNano()
+	tickTime := now.Add(-now.Sub(now.Truncate(s.TickDuration)))
+	entity, lastTick, ok := s.lastTick.GetSingleton()
+	if !ok {
+		entity = s.World().NewEntity()
+	}
+	lastTick.UnixNano = tickTime.UnixNano()
+	s.lastTick.Set(entity, lastTick)
 
 	prev := s.Ticker
 	s.Ticker = time.NewTicker(s.FrameDuration)
@@ -126,12 +143,14 @@ func (s *service) Configure(e loop.ConfigureEvent) {
 }
 
 func (s *service) SyncToUnixNano(lastTickUnix int64) {
-	s.lastTickUnixNano = time.Unix(0, s.lastTickUnixNano).Add(-s.TickDuration).UnixNano()
-	for s.lastTickUnixNano-lastTickUnix != 0 {
-		events.Emit(s.Events(), loop.TickEvent{Delta: s.TickDuration})
+	entity, lastTick, ok := s.lastTick.GetSingleton()
+	if !ok {
+		entity = s.World().NewEntity()
 	}
+
+	lastTick.UnixNano = min(lastTick.UnixNano, lastTickUnix)
+	s.lastTick.Set(entity, lastTick)
 }
-func (s *service) LastTickUnixNano() int64 { return s.lastTickUnixNano }
 
 func (s *service) Stats() loop.Stats { return s }
 
@@ -142,6 +161,8 @@ func (s *service) FrameBudget() time.Duration {
 func (s *service) FrameBudgetLeft() time.Duration {
 	return max(0, s.LastFrameTime.Add(s.FrameDuration).Sub(s.Clock().Now()))
 }
+
+func (s *service) TickBudget() time.Duration { return s.TickDuration }
 
 func (s *service) EmitOnFrame(event any) {
 	entity := s.World().NewEntity()

@@ -21,6 +21,7 @@ Map scale preview:
 - [fpslogger](/core/modules/fpslogger/readme/README.md)
 - [generation](/core/modules/generation/readme/README.md)
 - [loading](/core/modules/loading/readme/README.md)
+- [lobby](/core/modules/lobby/readme/README.md)
 - [obstruction](/core/modules/obstruction/readme/README.md)
 - [pathfind](/core/modules/pathfind/readme/README.md)
 - [player](/core/modules/player/readme/README.md)
@@ -39,16 +40,16 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              79            970            290           6009
-Markdown                        17             25              0            152
+Go                              93           1226            355           7420
+Markdown                        17             25              0            154
 GLSL                             3             31              2            112
 -------------------------------------------------------------------------------
-SUM:                            99           1026            292           6273
+SUM:                           113           1282            357           7686
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
 ### Third Party
-- `github.com/go-gl/gl/v4.5-core/gl`
+- `github.com/go-gl/gl/v4.3-core/gl`
 - `github.com/go-gl/mathgl/mgl32`
 - `github.com/go-gl/mathgl/mgl64`
 - `github.com/ogiusek/events`

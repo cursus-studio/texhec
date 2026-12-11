@@ -20,38 +20,20 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               4             63             39            568
+Go                               4             64             40            606
 -------------------------------------------------------------------------------
-SUM:                             4             63             39            568
+SUM:                             4             64             40            606
 -------------------------------------------------------------------------------
 ```
-## Types
-### type Service
-Type: `cicd/modules/pipe.Service`
-
-#### method Service Cloud
-Type: `func(commitHash string) error`
-
-#### method Service Fix
-Type: `func() error`
-
-#### method Service Setup
-Type: `func() error`
-
-#### method Service Sync
-Type: `func() error`
-
-#### method Service Verify
-Type: `func(commitHash string) error`
-
-
 ## Dependencies
 `cicd/modules/git`:
   - `cicd/modules/git.DiffCompare`
   - `cicd/modules/git.DiffNotCommited`
   - `cicd/modules/git.Pending`
+  - `cicd/modules/git.Release`
   - `cicd/modules/git.SetStatus`
   - `cicd/modules/git.Stage`
+  - `cicd/modules/git.Version`
 
 `cicd/modules/pipe`:
   - `cicd/modules/pipe.Service`
@@ -60,6 +42,7 @@ Type: `func(commitHash string) error`
   - `cicd/world.CICDWorld`
   - `cicd/world.Docs`
   - `cicd/world.Git`
+  - `cicd/world.ItchIo`
   - `cicd/world.ProjectFS`
 
 ### Third Party

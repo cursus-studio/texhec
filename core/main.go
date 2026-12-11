@@ -3,9 +3,7 @@ package main
 import (
 	"core/game"
 	"core/modules/definitions"
-	"engine/modules/collider"
 	"engine/modules/ecs"
-	"engine/modules/groups"
 	"engine/modules/inputs"
 	"engine/modules/loop"
 	"engine/modules/scene"
@@ -21,11 +19,12 @@ import (
 	"github.com/veandco/go-sdl2/sdl"
 )
 
-// golangci-lint run --fix
-func main() {
-	print("started main\n")
+var IsRelease = false
 
-	{ // go tool pprof -http=:8080 ignore.cpu.pprof
+func init() {
+	runtime.LockOSThread()
+
+	if !IsRelease { // go tool pprof -http=:8080 ignore.cpu.pprof
 		name := ""
 		if len(os.Args) > 1 {
 			name = os.Args[1]
@@ -38,6 +37,13 @@ func main() {
 			panic(err)
 		}
 		defer pprof.StopCPUProfile()
+	}
+}
+
+// golangci-lint run --fix
+func main() {
+	if !IsRelease {
+		print("started main\n")
 	}
 
 	c := getDic()
@@ -69,21 +75,6 @@ func main() {
 			}
 		})
 
-		world.Seed().Seed().OnUpsert(func(entity ecs.EntityID) {
-			world.Hierarchy().SetParent(entity, world.Scene().Scene())
-			world.Groups().Component().Set(entity, groups.EmptyGroups().Enable(definitions.GameGroup))
-		})
-		world.Grid().Coords().OnUpsert(func(entity ecs.EntityID) {
-			worldGenerationEntity, ok := world.Seed().WorldSeed()
-			if !ok {
-				return
-			}
-			world.Hierarchy().SetParent(entity, worldGenerationEntity)
-			world.Groups().InheritGroups(entity)
-
-			world.Collider().Component().Set(entity, collider.NewCollider(world.Definitions().Assets().SquareCollider))
-		})
-
 		return nil
 	})
 
@@ -91,6 +82,7 @@ func main() {
 		world.Smooth().Start(),
 		world.NetSync().Start(),
 		// update {
+		world.Loop(),
 		world.Connection(),
 
 		// inputs
@@ -133,17 +125,17 @@ func main() {
 		world.Logger().Log(err)
 	}
 
-	loadSceneEvent := scene.NewChangeSceneEvent(definitions.MenuID)
+	loadSceneEvent := scene.NewChangeSceneEvent(definitions.MainMenuID)
 	if len(os.Args) > 1 {
 		arg := os.Args[1]
 		switch arg {
-		case definitions.MenuID.ID:
+		case definitions.MainMenuID.ID:
 			fallthrough
-		case definitions.GameID.ID:
+		case definitions.PlayID.ID:
 			fallthrough
-		case definitions.GameServerID.ID:
+		case definitions.PlayGenerateID.ID:
 			fallthrough
-		case definitions.GameClientID.ID:
+		case definitions.PlayConnectID.ID:
 			fallthrough
 		case definitions.SettingsID.ID:
 			fallthrough
@@ -159,3 +151,10 @@ func main() {
 	runtime.LockOSThread()
 	world.Loop().Run(loop.NewConfigureEvent(60, 1))
 }
+
+// TODO
+
+// 1. winning condition
+// 2. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned)
+// 3. add texhec buildings
+// 4. add AI

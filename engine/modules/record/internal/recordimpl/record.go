@@ -9,15 +9,16 @@ import (
 	"reflect"
 	"sync"
 
+	"github.com/ogiusek/events"
 	"github.com/ogiusek/ioc/v2"
 )
 
 type entityArray struct {
-	dirtySet ecs.DirtySet
+	removeTransitionEvent ecs.ApplyEntityEvent
+	dirtySet              ecs.DirtySet
 
 	// backwards dependencies
-	dependencies     datastructures.Set[*BackwardRecording]
-	uuidDependencies datastructures.Set[*UUIDBackwardRecording]
+	dependencies datastructures.Set[*BackwardRecording]
 
 	ecs.AnyComponentArray
 }
@@ -27,12 +28,11 @@ type service struct {
 	worldArrays        map[string]entityArray
 
 	worldCopy       ecs.World
-	worldCopyUUID   ecs.ComponentArray[uuid.Component]
+	worldCopyUUID   ecs.ComponentArray[uuid.UUIDComponent]
 	worldCopyArrays map[string]ecs.AnyComponentArray
 
-	mutex  *sync.Mutex
-	entity *entityKeyedRecorder
-	uuid   *uuidKeyedRecorder
+	mutex *sync.Mutex
+	*entityKeyedRecorder
 }
 
 func NewService(c ioc.Dic) record.Service {
@@ -40,24 +40,73 @@ func NewService(c ioc.Dic) record.Service {
 	s.worldArrays = make(map[string]entityArray)
 
 	s.worldCopy = ecs.NewWorld()
-	s.worldCopyUUID = ecs.GetComponentArray[uuid.Component](s.worldCopy)
+	s.worldCopyUUID = ecs.GetComponentArray[uuid.UUIDComponent](s.worldCopy)
 	s.worldCopyArrays = make(map[string]ecs.AnyComponentArray)
 
 	s.mutex = &sync.Mutex{}
 
-	s.entity = newEntityKeyedRecorder(s)
-	s.uuid = newUUIDKeyedRecorder(s)
+	s.entityKeyedRecorder = newEntityKeyedRecorder(s)
 
 	return s
 }
 
-//
+func (s *service) UUIDState(recording record.Recording) record.UUIDState {
+	state := record.UUIDState{
+		Keys:   make([]uuid.UUID, 0, len(recording.Entities.GetIndices())),
+		Values: make([]record.EntityComponents, 0, len(recording.Entities.GetIndices())),
+	}
 
-func (s *service) Entity() record.EntityKeyedRecorder {
-	return s.entity
+	for i, entity := range recording.Entities.GetIndices() {
+		// we do not record removed entities
+		if len(recording.Entities.GetValues()[i]) == 0 {
+			continue
+		}
+		state.Keys = append(state.Keys, s.UUID().CreateGetUUID(entity))
+		state.Values = append(state.Values, recording.Entities.GetValues()[i])
+	}
+
+	return state
 }
-func (s *service) UUID() record.UUIDKeyedRecorder {
-	return s.uuid
+func (s *service) ApplyUUIDState(config record.Config, state record.UUIDState) {
+	arrays := make([]entityArray, 0, len(*config.ComponentsOrder))
+	for _, arrayType := range *config.ComponentsOrder {
+		array := s.GetWorldArray(arrayType, config)
+		array.PrepareBulk()
+		arrays = append(arrays, array)
+	}
+	for _, array := range arrays {
+		for _, entity := range array.GetEntities() {
+			s.World().RemoveEntity(entity)
+		}
+	}
+	for _, array := range arrays {
+		array.CommitBulk()
+	}
+
+	for _, arrayType := range *config.ComponentsOrder {
+		array := s.GetWorldArray(arrayType, config)
+		array.PrepareBulk()
+		arrays = append(arrays, array)
+	}
+	for i, uuid := range state.Keys {
+		entity := s.UUID().CreateGetEntity(uuid)
+		components := state.Values[i]
+		for i, component := range components {
+			array := arrays[i]
+			events.EmitAny(s.Events(), array.removeTransitionEvent.ApplyEntity(entity))
+			if !component.Modified {
+				continue
+			}
+			if component.Value == nil {
+				array.Remove(entity)
+				continue
+			}
+			array.SetAny(entity, component.Value)
+		}
+	}
+	for _, array := range arrays {
+		array.CommitBulk()
+	}
 }
 
 //
@@ -81,58 +130,28 @@ func (s *service) synchronizeArrayState(
 	}
 
 	// apply in Entity arrays
-	for _, recording := range s.entity.backwardsRecordings.GetValues() {
+	for _, recording := range s.backwardsRecordings.GetValues() {
 		for _, entity := range entities {
 			if _, ok := recording.Entities.Get(entity); ok {
 				continue
 			}
-			var components []any
+			var components record.EntityComponents
 			if !s.worldCopy.EntityExists(entity) {
 				goto saveEntity
 			}
-			components = make([]any, 0, len(recording.WorldCopyArrays))
-			for _, array := range recording.WorldCopyArrays {
-				component, ok := array.GetAny(entity)
+			components = make(record.EntityComponents, 0, len(recording.WorldCopyArrays))
+			for i, worldCopyArray := range recording.WorldCopyArrays {
+				worldArray := recording.WorldArrays[i]
+				originalComponent, originalComponentOk := worldArray.GetAny(entity)
+				component, ok := worldCopyArray.GetAny(entity)
+				modified := originalComponentOk != ok || !worldArray.AnyEqual(originalComponent, component)
 				if !ok {
 					component = nil
 				}
-				components = append(components, component)
+				components = append(components, record.NewEntityComponent(component, modified))
 			}
 		saveEntity:
 			recording.Entities.Set(entity, components)
-		}
-	}
-
-	// apply in UUID arrays
-	for _, recording := range s.uuid.backwardsRecordings.GetValues() {
-		for _, entity := range entities {
-			uuid, ok := s.worldCopyUUID.Get(entity)
-			if !ok {
-				uuid, ok = s.EngineWorld.UUID().Component().Get(entity)
-				if !ok {
-					uuid.ID = s.EngineWorld.UUID().NewUUID()
-					s.EngineWorld.UUID().Component().Set(entity, uuid)
-				}
-				s.worldCopyUUID.Set(entity, uuid)
-			}
-			if _, ok := recording.Entities[uuid.ID]; ok {
-				continue
-			}
-			var components []any
-			if !s.worldCopy.EntityExists(entity) {
-				goto saveUUID
-			}
-			components = make([]any, 0, len(recording.WorldCopyArrays))
-			for _, array := range recording.WorldCopyArrays {
-				component, ok := array.GetAny(entity)
-				if !ok {
-					component = nil
-				}
-				components = append(components, component)
-			}
-		saveUUID:
-			recording.EntitiesOrder = append(recording.EntitiesOrder, uuid.ID)
-			recording.Entities[uuid.ID] = components
 		}
 	}
 
@@ -156,28 +175,8 @@ func (s *service) GetWorldArray(arrayType reflect.Type, config record.Config) en
 	if array, ok := s.worldArrays[arrayKey]; ok {
 		return array
 	}
-	arrayCtor := config.RecordedComponents[arrayType]
-	inheritCtor := config.InheritZero[arrayType]
-	entityArray := entityArray{
-		dirtySet:          ecs.NewDirtySet(),
-		dependencies:      datastructures.NewSet[*BackwardRecording](),
-		uuidDependencies:  datastructures.NewSet[*UUIDBackwardRecording](),
-		AnyComponentArray: arrayCtor(s.World()),
-	}
-	entityArray.AddDirtySet(entityArray.dirtySet)
-	s.worldArrays[arrayKey] = entityArray
-	entityArray.dirtySet.Clear()
-
-	inheritCtor(s.World())
-	array := arrayCtor(s.worldCopy)
-	s.worldCopyArrays[arrayKey] = array
-
-	for _, entity := range entityArray.GetEntities() {
-		component, _ := entityArray.GetAny(entity)
-		array.SetAny(entity, component)
-	}
-
-	return entityArray
+	worldArray, _ := s.createWorldArrays(arrayType, config)
+	return worldArray
 }
 
 func (s *service) GetWorldCopyArray(arrayType reflect.Type, config record.Config) ecs.AnyComponentArray {
@@ -185,20 +184,27 @@ func (s *service) GetWorldCopyArray(arrayType reflect.Type, config record.Config
 	if array, ok := s.worldCopyArrays[arrayKey]; ok {
 		return array
 	}
+	_, worldCopyArray := s.createWorldArrays(arrayType, config)
+	return worldCopyArray
+}
+
+func (s *service) createWorldArrays(arrayType reflect.Type, config record.Config) (entityArray, ecs.AnyComponentArray) {
+	arrayKey := arrayType.String()
 	arrayCtor := config.RecordedComponents[arrayType]
+	worldArray, removeTransitionEvent := arrayCtor(s.World())
 	inheritCtor := config.InheritZero[arrayType]
 	entityArray := entityArray{
-		dirtySet:          ecs.NewDirtySet(),
-		dependencies:      datastructures.NewSet[*BackwardRecording](),
-		uuidDependencies:  datastructures.NewSet[*UUIDBackwardRecording](),
-		AnyComponentArray: arrayCtor(s.World()),
+		removeTransitionEvent: removeTransitionEvent,
+		dirtySet:              ecs.NewDirtySet(),
+		dependencies:          datastructures.NewSet[*BackwardRecording](),
+		AnyComponentArray:     worldArray,
 	}
 	entityArray.AddDirtySet(entityArray.dirtySet)
 	s.worldArrays[arrayKey] = entityArray
 	entityArray.dirtySet.Clear()
 
 	inheritCtor(s.World())
-	array := arrayCtor(s.worldCopy)
+	array, _ := arrayCtor(s.worldCopy)
 	s.worldCopyArrays[arrayKey] = array
 
 	for _, entity := range entityArray.GetEntities() {
@@ -206,5 +212,5 @@ func (s *service) GetWorldCopyArray(arrayType reflect.Type, config record.Config
 		array.SetAny(entity, component)
 	}
 
-	return array
+	return entityArray, array
 }

@@ -2,15 +2,19 @@ package internal
 
 import (
 	"core/game"
+	"core/modules/actions"
 	"core/modules/deploy"
 	"core/modules/economy"
 	"core/modules/obstruction"
-	"core/modules/player"
 	"core/modules/reach"
 	"core/modules/tile"
+	"encoding/binary"
 	"engine/modules/ecs"
 	"engine/modules/grid"
 	"engine/modules/loop"
+	"engine/modules/seed"
+	"engine/modules/uuid"
+	"slices"
 
 	"github.com/ogiusek/events"
 	"github.com/ogiusek/ioc/v2"
@@ -24,18 +28,20 @@ func NewBought(event deploy.DeployEvent) BoughtComponent { return BoughtComponen
 
 type service struct {
 	game.GameWorld `inject:""`
-	ReachT         reach.ServiceT[deploy.Component] `inject:""`
+	ReachT         reach.ServiceT[deploy.DeployComponent] `inject:""`
 
-	boughtComponent ecs.ComponentArray[BoughtComponent]
-	component       ecs.ComponentArray[deploy.Component]
+	boughtComponent        ecs.ComponentArray[BoughtComponent]
+	deployCounterComponent ecs.ComponentArray[deploy.DeployCounterComponent]
+	component              ecs.ComponentArray[deploy.DeployComponent]
 }
 
 func NewService(c ioc.Dic) deploy.Service {
 	s := ioc.GetServices[*service](c)
-	s.ReachT.Component().SetEmpty(reach.NewReach[deploy.Component](1))
+	s.ReachT.Reach().SetEmpty(reach.NewReach[deploy.DeployComponent](1))
 
 	s.boughtComponent = ecs.GetComponentArray[BoughtComponent](s.World())
-	s.component = ecs.GetComponentArray[deploy.Component](s.World())
+	s.deployCounterComponent = ecs.GetComponentArray[deploy.DeployCounterComponent](s.World())
+	s.component = ecs.GetComponentArray[deploy.DeployComponent](s.World())
 
 	events.Listen(s.EventsBuilder(), s.DeployEvent)
 	events.Listen(s.EventsBuilder(), s.DestroyEvent)
@@ -48,8 +54,89 @@ func (s *service) Register() error {
 	return nil
 }
 
-func (s *service) Component() ecs.ComponentArray[deploy.Component] { return s.component }
-func (s *service) Reach() reach.ServiceT[deploy.Component]         { return s.ReachT }
+func (s *service) DeployCounter() ecs.ComponentArray[deploy.DeployCounterComponent] {
+	return s.deployCounterComponent
+}
+func (s *service) DeployComp() ecs.ComponentArray[deploy.DeployComponent] { return s.component }
+func (s *service) Reach() reach.ServiceT[deploy.DeployComponent]          { return s.ReachT }
+
+//
+
+func (s *service) CanDeploy(entityUUID actions.Entity) error {
+	entity, ok := s.UUID().Entity(uuid.UUID(entityUUID))
+	if !ok {
+		return s.Actions().CanDeploy().Error()
+	}
+	entityBlueprint, ok := s.Tile().Blueprint().Get(entity)
+	if !ok {
+		return s.Actions().CanDeploy().Error()
+	}
+	comp, _ := s.DeployComp().Get(entityBlueprint)
+	if len(comp.Deployable) == 0 {
+		return s.Actions().CanDeploy().Error()
+	}
+	return nil
+}
+func (s *service) CanDeployBlueprint(entityUUID actions.Entity, blueprint actions.Blueprint) error {
+	blueprintEntity, ok := s.UUID().Entity(uuid.UUID(blueprint))
+	if !ok {
+		return s.Actions().CanDeployBlueprint().Error()
+	}
+	entity, ok := s.UUID().Entity(uuid.UUID(entityUUID))
+	if !ok {
+		return s.Actions().CanDeployBlueprint().Error()
+	}
+	entityBlueprint, ok := s.Tile().Blueprint().Get(entity)
+	if !ok {
+		return s.Actions().CanDeploy().Error()
+	}
+	comp, _ := s.DeployComp().Get(entityBlueprint)
+	if !slices.Contains(comp.Deployable, blueprintEntity) {
+		return s.Actions().CanDeployBlueprint().Error()
+	}
+	return nil
+}
+func (s *service) CanDeployAt(by actions.Entity, blueprint actions.Blueprint, coordsField actions.Coords) error {
+	entity, ok := s.UUID().Entity(uuid.UUID(by))
+	if !ok {
+		return s.Actions().CanDeployAt().Error()
+	}
+	blueprintEntity, ok := s.UUID().Entity(uuid.UUID(blueprint))
+	if !ok {
+		return s.Actions().CanDeployAt().Error()
+	}
+
+	coords := grid.Coords(coordsField)
+	pos := tile.NewPos(coords.Coords())
+	size, _ := s.Tile().Size().Get(blueprintEntity)
+	if ok := s.Reach().ReachesCoords(entity, pos, size); !ok {
+		return s.Actions().CanDeployAt().Error()
+	}
+
+	blueprintObstruction, _ := s.Obstruction().Obstrucion().Get(blueprintEntity)
+
+	aabb := obstruction.NewAABB(pos, size)
+	collisions := s.Obstruction().Collisions(aabb, blueprintObstruction.Obstruction)
+
+	if len(collisions) != 0 {
+		return s.Actions().CanDeployAt().Error()
+	}
+	return nil
+}
+
+//
+
+func (s *service) incCounter() (deploy.DeployCounterComponent, bool) {
+	entity, _, ok := s.Seed().Seed().GetSingleton()
+	if !ok {
+		return deploy.DeployCounterComponent{}, false
+	}
+	comp, _ := s.deployCounterComponent.Get(entity)
+	s.deployCounterComponent.Set(entity, comp.Inc())
+	return comp, true
+}
+
+//
 
 func (s *service) Deploy(
 	blueprint,
@@ -61,25 +148,34 @@ func (s *service) Deploy(
 	// - is position occuped
 	pos := tile.NewPos(coords.Coords())
 	size, _ := s.Tile().Size().Get(blueprint)
-	obstructionComp, _ := s.Obstruction().Component().Get(blueprint)
+	obstructionComp, _ := s.Obstruction().Obstrucion().Get(blueprint)
 	aabb := obstruction.NewAABB(pos, size)
 	if collisions := s.Obstruction().Collisions(aabb, obstructionComp.Obstruction); len(collisions) != 0 {
 		return 0, obstruction.ErrPositionIsOccupied
 	}
 
-	blueprintUUID, ok := s.UUID().Component().Get(blueprint)
+	blueprintUUID, ok := s.UUID().UUID().Get(blueprint)
 	if !ok {
 		s.Logger().Fatal(tile.ErrBlueprintIsMissingUUID)
 	}
-	ownerUUID, ok := s.UUID().Component().Get(owner)
+	ownerUUID, ok := s.UUID().UUID().Get(owner)
 	if !ok {
-		s.Logger().Fatal(player.ErrRequiresOwner)
+		s.Logger().Fatal(s.Actions().Own().Error())
+	}
+	inc, ok := s.incCounter()
+	if !ok {
+		s.Logger().Fatal(seed.ErrWorldShouldHaveOneSeed)
 	}
 
 	// place
 	deployed := s.World().NewEntity()
 	s.Player().Owner().SetUUID(deployed, ownerUUID.ID)
-	s.Obstruction().Deployed().Set(deployed, obstruction.NewDeployed(s.UUID().NewUUID()))
+
+	uuidBuf := make([]byte, 0, len("deploy:")+4)
+	uuidBuf = append(uuidBuf, "deploy:"...)
+	uuidBuf = binary.LittleEndian.AppendUint32(uuidBuf, inc.I)
+
+	s.Obstruction().Deployed().Set(deployed, obstruction.NewDeployed(s.UUID().NewDeterministicUUID(uuidBuf)))
 	s.Tile().Blueprint().SetUUID(deployed, blueprintUUID.ID)
 	s.Tile().Pos().Set(deployed, pos)
 	return deployed, nil
@@ -90,7 +186,7 @@ func (s *service) DeployEvent(e deploy.DeployEvent) {
 	s.boughtComponent.Set(entity, NewBought(e))
 }
 func (s *service) DestroyEvent(e deploy.DestroyEvent) {
-	entity, ok := s.UUID().Entity(e.UUID)
+	entity, ok := s.UUID().Entity(uuid.UUID(e.Entity))
 	if !ok {
 		return
 	}
@@ -104,11 +200,11 @@ func (s *service) OnTick(loop.TickEvent) {
 		if !ok {
 			continue
 		}
-		byEntity, ok := s.UUID().Entity(event.By)
+		byEntity, ok := s.UUID().Entity(uuid.UUID(event.By))
 		if !ok {
 			continue
 		}
-		blueprintEntity, ok := s.UUID().Entity(event.Blueprint)
+		blueprintEntity, ok := s.UUID().Entity(uuid.UUID(event.Blueprint))
 		if !ok {
 			continue
 		}
@@ -121,10 +217,11 @@ func (s *service) OnTick(loop.TickEvent) {
 			continue
 		}
 		bySize, _ := s.Tile().Size().Get(byEntity)
-		reachComp, _ := s.GameWorld.Deploy().Reach().Component().Get(byEntity)
+		reachComp, _ := s.GameWorld.Deploy().Reach().Reach().Get(byEntity)
 
 		// target
-		pos := tile.NewPos(event.Coords.Coords())
+		coords := grid.Coords(event.Coords)
+		pos := tile.NewPos(coords.Coords())
 		size, _ := s.Tile().Size().Get(blueprintEntity)
 
 		// check can place
@@ -137,7 +234,7 @@ func (s *service) OnTick(loop.TickEvent) {
 			}
 		}
 		{ // obstruction
-			blueprintObstruction, _ := s.Obstruction().Component().Get(blueprintEntity)
+			blueprintObstruction, _ := s.Obstruction().Obstrucion().Get(blueprintEntity)
 
 			aabb := obstruction.NewAABB(pos, size)
 			collisions := s.Obstruction().Collisions(aabb, blueprintObstruction.Obstruction)
@@ -150,7 +247,7 @@ func (s *service) OnTick(loop.TickEvent) {
 
 		owner, ok := s.Player().Owner().Get(byEntity)
 		if !ok {
-			s.Logger().Log(player.ErrRequiresOwner)
+			s.Logger().Log(s.Actions().Own().Error())
 			continue
 		}
 
@@ -164,13 +261,13 @@ func (s *service) OnTick(loop.TickEvent) {
 			s.Economy().Wallet().Set(owner, wallet.Pay(cost))
 		}
 
-		blueprintUUID, ok := s.UUID().Component().Get(blueprintEntity)
+		blueprintUUID, ok := s.UUID().UUID().Get(blueprintEntity)
 		if !ok {
 			s.Logger().Fatal(tile.ErrBlueprintIsMissingUUID)
 		}
-		ownerUUID, ok := s.UUID().Component().Get(owner)
+		ownerUUID, ok := s.UUID().UUID().Get(owner)
 		if !ok {
-			s.Logger().Fatal(player.ErrRequiresOwner)
+			s.Logger().Fatal(s.Actions().Own().Error())
 		}
 
 		// place
@@ -178,6 +275,6 @@ func (s *service) OnTick(loop.TickEvent) {
 		s.Player().Owner().SetUUID(deployed, ownerUUID.ID)
 		s.Obstruction().Deployed().Set(deployed, obstruction.NewDeployed(s.UUID().NewUUIDFromAny(event)))
 		s.Tile().Blueprint().SetUUID(deployed, blueprintUUID.ID)
-		s.Tile().Pos().Set(deployed, tile.NewPos(event.Coords.Coords()))
+		s.Tile().Pos().Set(deployed, pos)
 	}
 }

@@ -6,6 +6,7 @@ import (
 	"core/modules/pathfind"
 	"core/modules/tile"
 	"engine/modules/loop"
+	"engine/modules/uuid"
 
 	"github.com/ogiusek/events"
 )
@@ -18,15 +19,16 @@ func (s *service) Register() error {
 }
 
 func (s *service) OnAttack(event attack.AttackEvent) {
-	attacker, ok := s.UUID().Entity(event.Attacker)
+	attacker, ok := s.UUID().Entity(uuid.UUID(event.Attacker))
 	if !ok {
 		return
 	}
-	target, ok := s.UUID().Entity(event.Target)
+	target, ok := s.UUID().Entity(uuid.UUID(event.Target))
 	if !ok {
 		return
 	}
-	s.target.Set(attacker, attack.NewTarget(target))
+	s.Feature().SetFeature(attacker, s.Target())
+	s.Target().Set(attacker, attack.NewTarget(target))
 }
 
 func (s *service) OnTick(event loop.TickEvent) {
@@ -40,14 +42,14 @@ func (s *service) OnTick(event loop.TickEvent) {
 		if !ok {
 			continue
 		}
-		targetHealth, ok := s.Attack().Health().Get(target.Entity)
+		targetHealth, ok := s.Attack().GetHealth(target.Entity)
 		if !ok {
 			continue
 		}
 		if s.Reach().Reaches(entity, target.Entity) {
-			targetHealth.Health -= min(targetHealth.Health, damage.Damage)
-			s.Attack().Health().Set(target.Entity, targetHealth)
-			if targetHealth.Health != 0 {
+			targetHealth -= min(targetHealth, damage.Damage)
+			s.Attack().Health().Set(target.Entity, attack.NewHealth(targetHealth))
+			if targetHealth != 0 {
 				continue
 			}
 			s.Pathfind().Target().Remove(entity)
@@ -65,8 +67,8 @@ func (s *service) OnTick(event loop.TickEvent) {
 			continue
 		}
 		size, _ := s.Tile().Size().Get(target.Entity)
-		reach, _ := s.Reach().Component().Get(entity)
-		obstructionComp, _ := s.Obstruction().Component().Get(entity)
+		reach, _ := s.Reach().Reach().Get(entity)
+		obstructionComp, _ := s.Obstruction().Obstrucion().Get(entity)
 		coords := s.Attack().Reach().TilesFrom(pos, size, reach)
 		for _, coord := range coords {
 			aabb := obstruction.NewAABB(tile.NewPos(coord.Coords()), size)

@@ -4,6 +4,8 @@ import (
 	"engine/modules/datastructures"
 	"engine/modules/ecs"
 	"engine/modules/record"
+
+	"github.com/ogiusek/events"
 )
 
 type FowardRecording struct {
@@ -13,8 +15,9 @@ type FowardRecording struct {
 
 type BackwardRecording struct {
 	Config          record.Config
+	WorldArrays     []ecs.AnyComponentArray
 	WorldCopyArrays []ecs.AnyComponentArray
-	Entities        datastructures.SparseArray[ecs.EntityID, []any]
+	Entities        datastructures.SparseArray[ecs.EntityID, record.EntityComponents]
 }
 
 type entityKeyedRecorder struct {
@@ -62,13 +65,15 @@ func (s *entityKeyedRecorder) StartBackwardsRecording(config record.Config) reco
 	id := s.getID()
 	recording := &BackwardRecording{
 		Config:          config,
+		WorldArrays:     make([]ecs.AnyComponentArray, 0, len(*config.ComponentsOrder)),
 		WorldCopyArrays: make([]ecs.AnyComponentArray, 0, len(*config.ComponentsOrder)),
-		Entities:        datastructures.NewSparseArray[ecs.EntityID, []any](),
+		Entities:        datastructures.NewStableSparseArray[ecs.EntityID, record.EntityComponents](),
 	}
 	for _, arrayType := range *config.ComponentsOrder {
 		array := s.GetWorldArray(arrayType, config)
 		array.dependencies.Add(recording)
 		worldCopyArray := s.GetWorldCopyArray(arrayType, config)
+		recording.WorldArrays = append(recording.WorldArrays, array)
 		recording.WorldCopyArrays = append(recording.WorldCopyArrays, worldCopyArray)
 	}
 	s.backwardsRecordings.Set(id, recording)
@@ -117,12 +122,30 @@ func (s *entityKeyedRecorder) Stop(id record.RecordingID) (record.Recording, boo
 		s.backwardsRecordings.Remove(id)
 		s.holes.Add(id)
 
-		return record.Recording{Entities: recording.Entities}, true
+		return record.NewRecording(recording.Entities), true
 	}
 	return record.Recording{}, false
 }
+func (s *entityKeyedRecorder) Peek(id record.RecordingID) (r record.Recording, ok bool) {
+	s.WarmUp().WarmUp()
+	s.mutex.Lock()
+	defer s.mutex.Unlock()
+	if recording, ok := s.forwardRecordings.Get(id); ok {
+		return s.getStateFor(recording.Config, recording.DirtySet.GetWithoutClear()), true
+	}
+	if recording, ok := s.backwardsRecordings.Get(id); ok {
+		s.SyncBackwardsRecordingState()
+		return record.NewRecording(recording.Entities), true
+	}
+	return record.Recording{}, false
+}
+
 func (s *entityKeyedRecorder) Apply(config record.Config, recordings ...record.Recording) {
-	arrays := make([]ecs.AnyComponentArray, 0, len(*config.ComponentsOrder))
+	if len(recordings) == 0 {
+		return
+	}
+
+	arrays := make([]entityArray, 0, len(*config.ComponentsOrder))
 	for _, arrayType := range *config.ComponentsOrder {
 		array := s.GetWorldArray(arrayType, config)
 		array.PrepareBulk()
@@ -141,14 +164,19 @@ func (s *entityKeyedRecorder) Apply(config record.Config, recordings ...record.R
 			}
 			for i, component := range components {
 				array := arrays[i]
-				if component == nil {
+				events.EmitAny(s.Events(), array.removeTransitionEvent.ApplyEntity(entity))
+				if !component.Modified {
+					continue
+				}
+				if component.Value == nil {
 					array.Remove(entity)
 					continue
 				}
-				array.SetAny(entity, component)
+				array.SetAny(entity, component.Value)
 			}
 		}
 	}
+
 	for _, array := range arrays {
 		array.CommitBulk()
 	}
@@ -161,18 +189,16 @@ func (s *entityKeyedRecorder) getStateFor(config record.Config, entities []ecs.E
 		arrays = append(arrays, array)
 	}
 
-	recording := record.Recording{
-		Entities: datastructures.NewSparseArray[ecs.EntityID, []any](),
-	}
+	recording := record.NewEmptyRecording()
 
 	for _, entity := range entities {
-		components := make([]any, 0, len(arrays))
+		components := make(record.EntityComponents, 0, len(arrays))
 		for _, array := range arrays {
 			v, ok := array.GetAny(entity)
 			if !ok {
 				v = nil
 			}
-			components = append(components, v)
+			components = append(components, record.NewEntityComponent(v, true))
 		}
 		recording.Entities.Set(entity, components)
 	}

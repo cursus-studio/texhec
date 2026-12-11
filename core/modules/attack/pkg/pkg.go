@@ -9,54 +9,45 @@ import (
 	reachpkg "core/modules/reach/pkg"
 	"engine/modules/ecs"
 	"engine/modules/entityregistry"
+	featurepkg "engine/modules/feature/pkg"
 	"engine/modules/grid"
-	interactionspkg "engine/modules/interactions/pkg"
 	netsyncpkg "engine/modules/netsync/pkg"
 	typeregistrypkg "engine/modules/typeregistry/pkg"
 	"errors"
 	"fmt"
 	"strconv"
 
-	"github.com/ogiusek/events"
 	"github.com/ogiusek/ioc/v2"
 )
-
-type AttackFeature struct {
-	By     actions.FriendlyOffensiveEntityStep
-	Target actions.EnemyEntityStep
-}
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
 		typeregistrypkg.PkgT[attack.TargetComponent],
+		typeregistrypkg.PkgT[attack.MaxHealthComponent],
 		typeregistrypkg.PkgT[attack.HealthComponent],
 		typeregistrypkg.PkgT[attack.DamageComponent],
 
 		typeregistrypkg.PkgT[attack.AttackEvent],
 
+		featurepkg.FeatureComponentPkg[attack.TargetComponent],
+
+		netsyncpkg.ComponentPkg[attack.HealthComponent],
+		netsyncpkg.ComponentPkg[attack.TargetComponent],
+		netsyncpkg.EventPkg[attack.AttackEvent],
+
 		reachpkg.PkgT[attack.TargetComponent],
-		interactionspkg.FeaturePkg[AttackFeature](
-		// interactionspkg.NewCopyRelation[actions.AnchorComponent](
-		// 	unsafe.Offsetof(AttackFeature{}.By), unsafe.Offsetof(AttackFeature{}.Target)),
-		),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)
 	}
-	ioc.Wrap(b, func(c ioc.Dic, b events.Builder) {
-		world := ioc.Get[game.GameWorld](c)
-		events.Listen(b, func(f AttackFeature) {
-			events.Emit(world.Events(), attack.NewAttackEvent(world.Player().GetContext(), f.By.State().UUID, f.Target.State().UUID))
-		})
-	})
 	ioc.Register(b, func(c ioc.Dic) attack.Service {
 		return internal.NewService(c)
 	})
-	ioc.Wrap(b, func(c ioc.Dic, config netsyncpkg.Config) {
-		world := ioc.GetServices[game.GameWorld](c)
-		netsyncpkg.AddEventValidation(config, func(event attack.AttackEvent) error {
-			return world.Player().PlayerControlsUUID(event.PlayerUUID, event.Attacker)
-		})
+	ioc.Wrap(b, func(c ioc.Dic, config featurepkg.Config) {
+		f := featurepkg.RegisterFeature[attack.AttackEvent](config)
+		featurepkg.RegisterRuleToField(config, f, actions.NewOwnRule(&f, &f.PlayerContext, &f.Attacker))
+		featurepkg.RegisterRuleToField(config, f, actions.NewCanAttackRule(&f, &f.Attacker))
+		featurepkg.RegisterRuleToField(config, f, actions.NewCanBeAttackedRule(&f, &f.Attacker, &f.Target))
 	})
 
 	ioc.Wrap(b, func(c ioc.Dic, b entityregistry.Service) {
@@ -72,7 +63,7 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 			}
 			reachVal *= reachVal
 			reachComp := reach.NewReach[attack.TargetComponent](grid.Coord(reachVal))
-			world.Attack().Reach().Component().Set(entity, reachComp)
+			world.Attack().Reach().Reach().Set(entity, reachComp)
 		})
 		b.Register("health", func(entity ecs.EntityID, structTagValue string) {
 			val, err := strconv.Atoi(structTagValue)
@@ -83,8 +74,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 				))
 				return
 			}
-			comp := attack.NewHealth(attack.Health(val))
-			world.Attack().Health().Set(entity, comp)
+			comp := attack.NewMaxHealth(attack.Health(val))
+			world.Attack().MaxHealth().Set(entity, comp)
 		})
 		b.Register("damage", func(entity ecs.EntityID, structTagValue string) {
 			val, err := strconv.Atoi(structTagValue)

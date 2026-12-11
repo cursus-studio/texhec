@@ -4,7 +4,7 @@ import (
 	"engine/modules/graphics"
 	"image"
 
-	"github.com/go-gl/gl/v4.5-core/gl"
+	"github.com/go-gl/gl/v4.3-core/gl"
 )
 
 type texture struct {

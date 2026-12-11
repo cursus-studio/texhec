@@ -14,7 +14,7 @@ import (
 	"os"
 	"unsafe"
 
-	"github.com/go-gl/gl/v4.5-core/gl"
+	"github.com/go-gl/gl/v4.3-core/gl"
 	"github.com/ogiusek/ioc/v2"
 	"golang.org/x/image/font"
 	"golang.org/x/image/font/opentype"

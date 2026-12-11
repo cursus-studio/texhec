@@ -26,12 +26,12 @@ type ID uint8
 
 //
 
-type Component struct {
+type TileComponent struct {
 	ID ID
 }
 
-func NewTile(id ID) Component {
-	return Component{id}
+func NewTile(id ID) TileComponent {
+	return TileComponent{id}
 }
 
 //
@@ -136,12 +136,18 @@ type ApplyCoordsEvent interface {
 
 //
 
+type HoverEntityEvent struct{ Entity ecs.EntityID }
 type ClickEntityEvent struct{ Entity ecs.EntityID }
 type ClickBlueprintEvent struct{ Entity ecs.EntityID }
 
+func NewHoverEntityEvent() HoverEntityEvent { return HoverEntityEvent{} }
 func NewClickEntityEvent() ClickEntityEvent { return ClickEntityEvent{} }
 func NewClickBlueprintEvent(deployed ecs.EntityID) ClickBlueprintEvent {
 	return ClickBlueprintEvent{deployed}
+}
+func (e HoverEntityEvent) ApplyEntity(entity ecs.EntityID) any {
+	e.Entity = entity
+	return e
 }
 func (e ClickEntityEvent) ApplyEntity(entity ecs.EntityID) any {
 	e.Entity = entity
@@ -154,7 +160,7 @@ type Service interface {
 	ecs.SystemRegister
 	Renderer() ecs.SystemRegister
 
-	Component() ecs.ComponentArray[Component]
+	Tile() ecs.ComponentArray[TileComponent]
 	Grid() grid.ServiceT[ID]
 	GetTile(ID) (ecs.EntityID, bool)
 
@@ -176,4 +182,5 @@ type Service interface {
 	NewBiomeAsset(srcImages [6][]image.Image) (BiomeAsset, error)
 
 	GetPos(coords grid.Coords) transform.PosComponent
+	GetNthNeighbor(uN grid.Coord) grid.Coords
 }

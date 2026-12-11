@@ -2,11 +2,14 @@ package internal
 
 import (
 	"core/game"
+	"core/modules/actions"
 	"core/modules/economy"
+	"core/modules/lobby"
 	"core/modules/player"
 	"engine/modules/ecs"
-	"engine/modules/loop"
+	"engine/modules/relation"
 	"engine/modules/uuid"
+	"fmt"
 
 	"github.com/ogiusek/events"
 	"github.com/ogiusek/ioc/v2"
@@ -14,9 +17,11 @@ import (
 
 type service struct {
 	game.GameWorld `inject:""`
-	OwnerLink      uuid.LinkService[player.OwnerLink] `inject:""`
+	Relation       relation.Service[player.NameComponent] `inject:""`
+	OwnerLink      uuid.LinkService[player.OwnerLink]     `inject:""`
 
-	player            ecs.ComponentArray[player.PlayerComponent]
+	name              ecs.ComponentArray[player.NameComponent]
+	color             ecs.ComponentArray[player.ColorComponent]
 	playerUUID        ecs.ComponentArray[player.PlayerUUIDComponent]
 	actingPlayer      ecs.ComponentArray[player.ActingPlayerComponent]
 	actingConnection  ecs.ComponentArray[player.ActingConnectionComponent]
@@ -26,28 +31,29 @@ type service struct {
 
 func NewService(c ioc.Dic) player.Service {
 	s := ioc.GetServices[*service](c)
-	s.player = ecs.GetComponentArray[player.PlayerComponent](s.World())
+	s.name = ecs.GetComponentArray[player.NameComponent](s.World())
+	s.color = ecs.GetComponentArray[player.ColorComponent](s.World())
 	s.playerUUID = ecs.GetComponentArray[player.PlayerUUIDComponent](s.World())
 	s.actingPlayer = ecs.GetComponentArray[player.ActingPlayerComponent](s.World())
 	s.actingConnection = ecs.GetComponentArray[player.ActingConnectionComponent](s.World())
 	s.playersConnection = ecs.GetComponentArray[player.PlayersConnectionComponent](s.World())
 	s.playerConnection = ecs.GetComponentArray[player.PlayerConnectionComponent](s.World())
 
-	s.player.OnUpsert(s.OnPlayerUpsert)
-	s.Connection().Component().OnUpsert(s.OnConnectionUpsert)
-	s.playerUUID.OnUpsert(s.OnPlayerUUIDUpsert)
+	s.Name().OnUpsert(s.OnPlayerUpsert)
+	s.PlayerUUID().OnUpsert(s.OnPlayerUUIDUpsert)
+	s.PlayerUUID().OnUpsert(s.OnPlayerUUIDUpsert)
+	s.ActingConnection().OnUpsert(s.OnActingConnectionUpsert)
+	s.PlayerConnection().OnRemove(s.OnPlayerConnectionRemove)
 
-	events.Listen(s.EventsBuilder(), s.OnAssignActingPlayerDTO)
+	events.Listen(s.EventsBuilder(), s.OnAssignPlayerActingConnection)
 
 	return s
 }
 
-func (s *service) Player() ecs.ComponentArray[player.PlayerComponent] {
-	return s.player
-}
-func (s *service) PlayerUUID() ecs.ComponentArray[player.PlayerUUIDComponent] {
-	return s.playerUUID
-}
+func (s *service) NameRelation() relation.Service[player.NameComponent]       { return s.Relation }
+func (s *service) Name() ecs.ComponentArray[player.NameComponent]             { return s.name }
+func (s *service) Color() ecs.ComponentArray[player.ColorComponent]           { return s.color }
+func (s *service) PlayerUUID() ecs.ComponentArray[player.PlayerUUIDComponent] { return s.playerUUID }
 func (s *service) ActingPlayer() ecs.ComponentArray[player.ActingPlayerComponent] {
 	return s.actingPlayer
 }
@@ -66,53 +72,45 @@ func (s *service) Owner() uuid.LinkService[player.OwnerLink] {
 
 //
 
-func (s *service) ControlsEntity(entity ecs.EntityID) error {
+func (s *service) Own(ctx actions.PlayerContext, entityUUID actions.Entity) error {
+	entity, ok := s.UUID().Entity(uuid.UUID(entityUUID))
+	if !ok {
+		return s.Actions().Own().Error()
+	}
 	owner, ok := s.Owner().Get(entity)
 	if !ok {
-		return player.ErrRequiresOwner
+		return s.Actions().Own().Error()
 	}
-	if _, ok := s.ActingPlayer().Get(owner); !ok {
-		return player.ErrRequiresControl
+	ownerUUID, ok := s.UUID().UUID().Get(owner)
+	if !ok || ownerUUID.ID != uuid.UUID(ctx) {
+		return s.Actions().Own().Error()
 	}
 	return nil
 }
-func (s *service) ControlsUUID(uuidVal uuid.UUID) error {
-	if entity, ok := s.UUID().Entity(uuidVal); ok {
-		return s.ControlsEntity(entity)
+func (s *service) IsEnemy(ctx actions.PlayerContext, entityUUID actions.Entity) error {
+	entity, ok := s.UUID().Entity(uuid.UUID(entityUUID))
+	if !ok {
+		return s.Actions().IsEnemy().Error()
 	}
-	return uuid.ErrMissingUUID
-}
-
-func (s *service) PlayerControlsEntity(playerUUID uuid.UUID, entity ecs.EntityID) error {
 	owner, ok := s.Owner().Get(entity)
 	if !ok {
-		return player.ErrRequiresOwner
+		return nil
 	}
-	ownerUUID, ok := s.UUID().Component().Get(owner)
-	if !ok || ownerUUID.ID != playerUUID {
-		return player.ErrRequiresOwner
+	ownerUUID, _ := s.UUID().UUID().Get(owner)
+	if ownerUUID.ID == uuid.UUID(ctx) {
+		return s.Actions().IsEnemy().Error()
 	}
 	return nil
-}
-func (s *service) PlayerControlsUUID(playerUUID, uuidVal uuid.UUID) error {
-	if entity, ok := s.UUID().Entity(uuidVal); ok {
-		return s.PlayerControlsEntity(playerUUID, entity)
-	}
-	return uuid.ErrMissingUUID
 }
 
 //
 
 func (s *service) OnPlayerUpsert(playerEntity ecs.EntityID) {
-	worldGenerationEntity, ok := s.Seed().WorldSeed()
+	worldGenerationEntity, _, ok := s.Seed().Seed().GetSingleton()
 	if !ok {
 		return
 	}
 	s.Hierarchy().SetParent(playerEntity, worldGenerationEntity)
-	playerUUID := s.UUID().NewUUID()
-	if _, ok := s.PlayerUUID().Get(playerEntity); !ok {
-		s.PlayerUUID().Set(playerEntity, player.NewPlayerUUID(playerUUID))
-	}
 	if _, ok := s.Economy().Wallet().Get(playerEntity); !ok {
 		s.Economy().Wallet().Set(playerEntity, economy.NewWallet(0))
 	}
@@ -123,68 +121,61 @@ func (s *service) OnPlayerUUIDUpsert(playerEntity ecs.EntityID) {
 	if !ok {
 		return
 	}
-	s.UUID().Component().Set(playerEntity, uuid.New(playerUUID.UUID))
+	s.UUID().UUID().Set(playerEntity, uuid.NewUUID(playerUUID.UUID))
 }
 
-func (s *service) OnConnectionUpsert(connEntity ecs.EntityID) {
-	conn, ok := s.Connection().Component().Get(connEntity)
+func (s *service) OnAssignPlayerActingConnection(event player.AssignPlayerActingConnectionEvent) {
+	playerEntity, ok := s.UUID().Entity(event.Player)
 	if !ok {
+		s.Logger().Warn(fmt.Errorf("player:AssignPlayerActingConnection passed invalid uuid"))
 		return
 	}
-	parent, ok := s.Hierarchy().Parent(connEntity)
-	if !ok {
-		return
-	}
-	if _, ok := s.PlayersConnection().Get(parent); !ok {
-		return
-	}
-	var playerEntity ecs.EntityID
-	var playerUUID uuid.UUID
-	for _, playerEntity = range s.player.GetEntities() {
-		if _, ok := s.actingPlayer.Get(playerEntity); ok {
-			continue
-		}
-		if _, ok := s.actingConnection.Get(playerEntity); ok {
-			continue
-		}
-		uuid, ok := s.UUID().Component().Get(playerEntity)
+	s.Player().ActingConnection().Set(playerEntity, player.NewActiongConnection(event.Connection))
+}
+
+func (s *service) OnPlayerConnectionRemove(connectionEntity ecs.EntityID) {
+	var playersToDisconnect []ecs.EntityID
+	for _, playerEntity := range s.ActingConnection().GetEntities() {
+		actingConnection, ok := s.ActingConnection().Get(playerEntity)
 		if !ok {
 			continue
 		}
-		playerUUID = uuid.ID
-		break
+		connection, ok := s.UUID().Entity(actingConnection.Connection)
+		if ok && connection != connectionEntity {
+			continue
+		}
+		playersToDisconnect = append(playersToDisconnect, playerEntity)
 	}
-	var zeroUUID uuid.UUID
-	if playerUUID == zeroUUID {
-		return
-	}
-	s.PlayerConnection().Set(connEntity, player.NewPlayerConnection(playerUUID))
-	s.ActingConnection().Set(playerEntity, player.NewActiongConnection(connEntity))
-	if err := conn.Conn().Send(player.NewAssignActingPlayerDTO(playerUUID)); err != nil {
-		s.Logger().Warn(err)
+	for _, playerEntity := range playersToDisconnect {
+		s.ActingConnection().Remove(playerEntity)
 	}
 }
 
-func (s *service) OnAssignActingPlayerDTO(dto player.AssignActingPlayerDTO) {
-	if playerEntity, ok := s.UUID().Entity(dto.PlayerUUID); ok {
-		s.ActingPlayer().Set(playerEntity, player.NewActingPlayer())
+func (s *service) OnActingConnectionUpsert(actingConnectionPlayer ecs.EntityID) {
+	actingConnection, ok := s.ActingConnection().Get(actingConnectionPlayer)
+	if !ok {
 		return
 	}
-	if _, ok := s.Connection().Component().Get(dto.ConnEntity); !ok {
+	connection, ok := s.UUID().Entity(actingConnection.Connection)
+	if !ok {
 		return
 	}
-	events.Emit(s.Events(), loop.NewEmitOnFrameEvent(dto))
+	if _, ok := s.NetSync().Server().Get(connection); !ok {
+		return
+	}
+	s.ActingPlayer().Set(actingConnectionPlayer, player.NewActingPlayer())
+	events.Emit(s.Events(), lobby.NewReloadLobbyEvent())
 }
 
-func (s *service) GetContext() player.PlayerContext {
+func (s *service) GetContext() actions.PlayerContext {
 	entities := s.ActingPlayer().GetEntities()
 	if len(entities) != 1 {
-		return player.PlayerContext{}
+		return actions.PlayerContext{}
 	}
 	entity := entities[0]
-	uuid, ok := s.UUID().Component().Get(entity)
+	uuid, ok := s.UUID().UUID().Get(entity)
 	if !ok {
-		return player.PlayerContext{}
+		return actions.PlayerContext{}
 	}
-	return player.PlayerContext{PlayerUUID: uuid.ID}
+	return actions.PlayerContext(uuid.ID)
 }

@@ -48,7 +48,7 @@ func (s *service) StepOnTick(e loop.TickEvent) {
 			continue
 		}
 		size, _ := s.Tile().Size().Get(entity)
-		obstruction, _ := s.Obstruction().Component().Get(entity)
+		obstruction, _ := s.Obstruction().Obstrucion().Get(entity)
 		aligned, isFirstStep := pos.Aligned()
 		if isFirstStep && !s.Pathfind().CanStep(aligned, size, obstruction, step) {
 			s.Pathfind().Step().Remove(entity)
@@ -103,7 +103,7 @@ func (s *service) PathfindOnTick(e loop.TickEvent) {
 		from, ok := s.Tile().Pos().Get(entity)
 		if !ok {
 			s.Logger().Log(tile.ErrInvalidPosition)
-			return
+			continue
 		}
 		target, _ := s.Target().Get(entity)
 		fromAligned, _ := from.Aligned()
@@ -114,7 +114,7 @@ func (s *service) PathfindOnTick(e loop.TickEvent) {
 			continue
 		}
 		size, _ := s.Tile().Size().Get(entity)
-		obstruction, _ := s.Obstruction().Component().Get(entity)
+		obstruction, _ := s.Obstruction().Obstrucion().Get(entity)
 		fromCoords, _ := from.Aligned()
 		toCoords, _ := to.Aligned()
 		path, ok := s.findPath(fromCoords, toCoords, size, obstruction)
@@ -123,9 +123,9 @@ func (s *service) PathfindOnTick(e loop.TickEvent) {
 			continue
 		}
 		step := pathfind.NewStep(grid.Coord(path[0].X), grid.Coord(path[0].Y))
-		for !s.Pathfind().CanStep(fromCoords, size, obstruction, step) {
-			path, _ = s.findPath(fromCoords, toCoords, size, obstruction)
-			step = pathfind.NewStep(grid.Coord(path[0].X), grid.Coord(path[0].Y))
+		if !s.Pathfind().CanStep(fromCoords, size, obstruction, step) {
+			s.Logger().Log(pathfind.ErrInvalidPath)
+			continue
 		}
 		s.Pathfind().Step().Set(entity, step)
 	}

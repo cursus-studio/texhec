@@ -1,9 +1,5 @@
 package ecs
 
-import (
-	"engine/modules/ecs/internal/ecstypes"
-)
-
 // event wrappers
 type ApplyEntityEvent interface {
 	ApplyEntity(entityEmitting EntityID) (event any)
@@ -26,8 +22,4 @@ func RegisterSystems(systems ...SystemRegister) []error {
 		}
 	}
 	return errs
-}
-
-func ComponentComparator[Component any]() func(c1, c2 Component) bool {
-	return ecstypes.ComponentComparator[Component]()
 }

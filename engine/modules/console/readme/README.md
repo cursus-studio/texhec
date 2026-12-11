@@ -9,26 +9,12 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             11              0             53
+Go                               3             12              1             57
 Markdown                         1              0              0              2
 -------------------------------------------------------------------------------
-SUM:                             4             11              0             55
+SUM:                             4             12              1             59
 -------------------------------------------------------------------------------
 ```
-## Types
-### type Service
-Type: `engine/modules/console.Service`
-
-#### method Service Flush
-Type: `func()`
-
-#### method Service Print
-Type: `func(string)`
-
-#### method Service PrintPermanent
-Type: `func(string)`
-
-
 ## Dependencies
 `engine/modules/console`:
   - `engine/modules/console.Service`

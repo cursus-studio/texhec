@@ -3,6 +3,7 @@ package looppkg
 import (
 	"engine/modules/loop"
 	"engine/modules/loop/internal"
+	netsyncpkg "engine/modules/netsync/pkg"
 	typeregistrypkg "engine/modules/typeregistry/pkg"
 
 	"github.com/ogiusek/ioc/v2"
@@ -10,11 +11,15 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
+		typeregistrypkg.PkgT[loop.LastTickComponent],
+
 		typeregistrypkg.PkgT[loop.EmitOnTickComponent],
 		typeregistrypkg.PkgT[loop.EmitOnTickEvent],
 
 		typeregistrypkg.PkgT[loop.FrameEvent],
 		typeregistrypkg.PkgT[loop.TickEvent],
+
+		netsyncpkg.ComponentPkg[loop.LastTickComponent],
 	}
 	for _, pkg := range pkgs {
 		pkg(b)
@@ -22,5 +27,9 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 
 	ioc.Register(b, func(c ioc.Dic) loop.Service {
 		return internal.NewService(c)
+	})
+
+	ioc.Wrap(b, func(c ioc.Dic, config netsyncpkg.Config) {
+		netsyncpkg.AddTickEvent[loop.TickEvent](config)
 	})
 })

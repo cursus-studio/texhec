@@ -9,11 +9,11 @@ goos: linux
 goarch: amd64
 pkg: core/modules/reach/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkDist-8                 	124853566	         9.655 ns/op
-Benchmark4TilesWithinReach-8    	12420687	        96.86 ns/op
-Benchmark12TilesWithinReach-8   	 8930929	       136.4 ns/op
+BenchmarkDist-8                 	120405490	         9.943 ns/op
+Benchmark4TilesWithinReach-8    	12106434	        98.63 ns/op
+Benchmark12TilesWithinReach-8   	 8124784	       142.1 ns/op
 PASS
-ok  	core/modules/reach/test	3.647s
+ok  	core/modules/reach/test	3.575s
 ```
 ## Lines of code
 ```
@@ -21,54 +21,14 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               8             57             27            364
+Go                               8             60             27            382
 Markdown                         2              0              0              2
 -------------------------------------------------------------------------------
-SUM:                            10             57             27            366
+SUM:                            10             60             27            384
 -------------------------------------------------------------------------------
 ```
 ## TODO
 Define circle shader for reach
-
-## Types
-### type Service
-Type: `core/modules/reach.Service`
-
-#### method Service Distance
-Type: `func(from core/modules/tile.PosComponent, fromSize core/modules/tile.SizeComponent, to core/modules/tile.PosComponent, toSize core/modules/tile.SizeComponent) core/modules/tile.Coord`
-returns rounded up distance between nearest coordinates
-
-### type ServiceT
-Type: `core/modules/reach.ServiceT[FeatureComponent any]`
-
-#### method ServiceT Component
-Type: `func() engine/modules/ecs.ComponentArray[core/modules/reach.Component[FeatureComponent]]`
-
-#### method ServiceT Reaches
-Type: `func(fromEntity engine/modules/ecs.EntityID, toEntity engine/modules/ecs.EntityID) bool`
-
-#### method ServiceT TilesFrom
-Type: `func(core/modules/tile.PosComponent, core/modules/tile.SizeComponent, core/modules/reach.Component[FeatureComponent]) []engine/modules/grid.Coords`
-
-#### method ServiceT TilesWithinReach
-Type: `func(entity engine/modules/ecs.EntityID) []engine/modules/grid.Coords`
-
-### type Component
-Type: `core/modules/reach.Component[FeatureComponent any]`
-stores reach distance squared (squared to avoid Sqrt)
-
-#### property Component Reach
-Type: `engine/modules/grid.Coord`
-
-## Variables
-### var ErrOutsideOfReach
-Type: `error`
-
-## Functions
-### func NewReach
-Type: `func[FeatureComponent any](reach engine/modules/grid.Coord) core/modules/reach.Component[FeatureComponent]`
-takes square of distnace
-
 
 ## Dependencies
 `core/game`:
@@ -77,10 +37,10 @@ takes square of distnace
   - `core/game.Tile`
 
 `core/modules/reach`:
-  - `core/modules/reach.Component`
   - `core/modules/reach.Distance`
   - `core/modules/reach.NewReach`
   - `core/modules/reach.Reach`
+  - `core/modules/reach.ReachComponent`
   - `core/modules/reach.Service`
   - `core/modules/reach.ServiceT`
   - `core/modules/reach.TilesWithinReach`
@@ -90,6 +50,7 @@ takes square of distnace
 
 `core/modules/tile`:
   - `core/modules/tile.Aligned`
+  - `core/modules/tile.Blueprint`
   - `core/modules/tile.Coord`
   - `core/modules/tile.Pos`
   - `core/modules/tile.PosComponent`

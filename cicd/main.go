@@ -24,57 +24,77 @@ func main() {
 		},
 	}
 
-	var setupCmd = &cobra.Command{
-		Use:   "setup",
-		Short: "Run setup",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			return w.Pipe().Setup()
-		},
-	}
+	// var compileCmd = &cobra.Command{
+	// 	Use:   "compile",
+	// 	Short: "Run release",
+	// 	Args:  cobra.MaximumNArgs(1),
+	// 	RunE: func(cmd *cobra.Command, args []string) error {
+	// 		files, cleanUp, err := w.ProjectFS().Compile()
+	// 		defer cleanUp()
+	// 		fmt.Printf("%v\n", files)
+	// 		return err
+	// 	},
+	// }
 
-	var syncCmd = &cobra.Command{
-		Use:   "sync",
-		Short: "Run sync",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			return w.Pipe().Sync()
+	rootCmd.AddCommand(
+		&cobra.Command{
+			Use:   "setup",
+			Short: "Run setup",
+			RunE: func(cmd *cobra.Command, args []string) error {
+				return w.Pipe().Setup()
+			},
 		},
-	}
-
-	var fixCmd = &cobra.Command{
-		Use:   "fix",
-		Short: "Run fix",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			return w.Pipe().Fix()
+		&cobra.Command{
+			Use:   "sync",
+			Short: "Run sync",
+			RunE: func(cmd *cobra.Command, args []string) error {
+				return w.Pipe().Sync()
+			},
 		},
-	}
-
-	var cloudCmd = &cobra.Command{
-		Use:   "cloud [arg]",
-		Short: "Run cloud",
-		Args:  cobra.MaximumNArgs(1),
-		RunE: func(cmd *cobra.Command, args []string) error {
-			var arg string
-			if len(args) > 0 {
-				arg = args[0]
-			}
-			return w.Pipe().Cloud(arg)
+		&cobra.Command{
+			Use:   "fix",
+			Short: "Run fix",
+			RunE: func(cmd *cobra.Command, args []string) error {
+				return w.Pipe().Fix()
+			},
 		},
-	}
-
-	var verifyCmd = &cobra.Command{
-		Use:   "verify [arg]",
-		Short: "Run verify",
-		Args:  cobra.MaximumNArgs(1),
-		RunE: func(cmd *cobra.Command, args []string) error {
-			var arg string
-			if len(args) > 0 {
-				arg = args[0]
-			}
-			return w.Pipe().Verify(arg)
+		&cobra.Command{
+			Use:   "cloud [arg]",
+			Short: "Run cloud",
+			Args:  cobra.MaximumNArgs(1),
+			RunE: func(cmd *cobra.Command, args []string) error {
+				var arg string
+				if len(args) > 0 {
+					arg = args[0]
+				}
+				return w.Pipe().Cloud(arg)
+			},
 		},
-	}
-
-	rootCmd.AddCommand(setupCmd, syncCmd, fixCmd, cloudCmd, verifyCmd)
+		&cobra.Command{
+			Use:   "verify [arg]",
+			Short: "Run verify",
+			Args:  cobra.MaximumNArgs(1),
+			RunE: func(cmd *cobra.Command, args []string) error {
+				var arg string
+				if len(args) > 0 {
+					arg = args[0]
+				}
+				return w.Pipe().Verify(arg)
+			},
+		},
+		&cobra.Command{
+			Use:   "release [arg]",
+			Short: "Run release",
+			Args:  cobra.MaximumNArgs(1),
+			RunE: func(cmd *cobra.Command, args []string) error {
+				var arg string
+				if len(args) > 0 {
+					arg = args[0]
+				}
+				return w.Pipe().Release(arg)
+			},
+		},
+	)
 
 	if err := rootCmd.Execute(); err != nil {
 		fmt.Printf("%v\n\nFAILED\n", err)
