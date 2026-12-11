@@ -60,7 +60,7 @@ var playPkg = ioc.NewPkg(func(b ioc.Builder) {
 			buttons := []Button{
 				{world.Definitions().Translations().Connect, scene.NewChangeSceneEvent(definitions.PlayConnectID)},
 				{world.Definitions().Translations().Generate, scene.NewChangeSceneEvent(definitions.PlayGenerateID)},
-				{world.Definitions().Translations().MainMenu, scene.NewChangeSceneEvent(definitions.MainMenuID)},
+				{world.Definitions().Translations().Menu, scene.NewChangeSceneEvent(definitions.MainMenuID)},
 			}
 
 			for _, button := range buttons {

@@ -114,7 +114,7 @@ type Translations struct {
 	Settings,
 	Credits,
 	Exit,
-	MainMenu,
+	Menu,
 	Connect,
 	Generate,
 	DragMe,

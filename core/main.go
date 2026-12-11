@@ -163,14 +163,15 @@ func main() {
 // TODO
 
 // 1. winning condition
-// 2. render wallet in proer place
-// 3. add translation to everything
-// 4. add tests to feature module for rerender
-// 5. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned, min 2 people game should be required)
-// 6. add texhec buildings
-// 7. add AI
+// 2. render wallet in proper place
+// 3. add tests to feature module for rerender
+// 4. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned, min 2 people game should be required)
+// 5. add texhec buildings
+// 6. add AI
 
+// 1. reactivity like in solid
 // think about signals like in solid.
 // potential use cases:
 // - change of language
 // - removal of connections/players
+// 2. JSON for game objects -> tranlsation for each game object

@@ -58,7 +58,7 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 				settings, settingsKey := registerWord("settings")
 				credits, creditsKey := registerWord("credits")
 				exit, exitKey := registerWord("exit")
-				mainMenu, mainMenuKey := registerWord("main menu")
+				menu, menuKey := registerWord("menu")
 				connect, connectKey := registerWord("connect")
 				generate, generateKey := registerWord("generate")
 				dragMe, dragMeKey := registerWord("drag me")
@@ -86,7 +86,7 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 						translation.Newtranslation(settings, "ustawienia"),
 						translation.Newtranslation(credits, "twórcy gry"),
 						translation.Newtranslation(exit, "wyjdź"),
-						translation.Newtranslation(mainMenu, "menu główne"),
+						translation.Newtranslation(menu, "menu"),
 						translation.Newtranslation(connect, "połącz"),
 						translation.Newtranslation(generate, "generuj"),
 						translation.Newtranslation(dragMe, "przeciągnij mnie"),
@@ -113,7 +113,7 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 						translation.Newtranslation(settings, "settings"),
 						translation.Newtranslation(credits, "credits"),
 						translation.Newtranslation(exit, "exit"),
-						translation.Newtranslation(mainMenu, "main menu"),
+						translation.Newtranslation(menu, "menu"),
 						translation.Newtranslation(connect, "connect"),
 						translation.Newtranslation(generate, "generate"),
 						translation.Newtranslation(dragMe, "drag me"),
@@ -136,7 +136,7 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 					Settings:     settingsKey,
 					Credits:      creditsKey,
 					Exit:         exitKey,
-					MainMenu:     mainMenuKey,
+					Menu:         menuKey,
 					Connect:      connectKey,
 					Generate:     generateKey,
 					DragMe:       dragMeKey,
