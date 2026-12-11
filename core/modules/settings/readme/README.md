@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             30              8            105
+Go                               3             30              8            109
 -------------------------------------------------------------------------------
-SUM:                             3             30              8            105
+SUM:                             3             30              8            109
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -24,8 +24,12 @@ SUM:                             3             30              8            105
   - `core/modules/definitions.Btn`
   - `core/modules/definitions.EffectChannel`
   - `core/modules/definitions.ExampleAudio`
+  - `core/modules/definitions.Exit`
   - `core/modules/definitions.Hud`
   - `core/modules/definitions.MainMenuID`
+  - `core/modules/definitions.Settings`
+  - `core/modules/definitions.Shot`
+  - `core/modules/definitions.Translations`
 
 `core/modules/settings`:
   - `core/modules/settings.EnterSettingsEvent`

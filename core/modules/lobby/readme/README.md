@@ -9,9 +9,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               7            135             36            744
+Go                               7            135             36            751
 -------------------------------------------------------------------------------
-SUM:                             7            135             36            744
+SUM:                             7            135             36            751
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -27,15 +27,25 @@ SUM:                             7            135             36            744
 
 `core/modules/definitions`:
   - `core/modules/definitions.Assets`
+  - `core/modules/definitions.AwaitingHost`
   - `core/modules/definitions.Blank`
   - `core/modules/definitions.Btn`
   - `core/modules/definitions.CenterChunkGenerator`
+  - `core/modules/definitions.Closed`
+  - `core/modules/definitions.Connection`
   - `core/modules/definitions.Farm`
+  - `core/modules/definitions.Generate`
   - `core/modules/definitions.Hud`
   - `core/modules/definitions.Input`
   - `core/modules/definitions.Objects`
+  - `core/modules/definitions.Open`
+  - `core/modules/definitions.PasteSeed`
+  - `core/modules/definitions.Remove`
+  - `core/modules/definitions.RerollSeed`
   - `core/modules/definitions.SquareMesh`
   - `core/modules/definitions.Tank`
+  - `core/modules/definitions.Translations`
+  - `core/modules/definitions.You`
 
 `core/modules/economy`:
   - `core/modules/economy.NewWallet`
@@ -217,6 +227,10 @@ SUM:                             7            135             36            744
   - `engine/modules/transform.RelativePos`
   - `engine/modules/transform.RelativeSizeX`
   - `engine/modules/transform.Size`
+
+`engine/modules/translation`:
+  - `engine/modules/translation.GetTranslation`
+  - `engine/modules/translation.WordKey`
 
 `engine/modules/typeregistry/pkg`:
   - `engine/modules/typeregistry/pkg.PkgT`

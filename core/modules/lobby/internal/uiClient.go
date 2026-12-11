@@ -9,6 +9,7 @@ import (
 	"engine/modules/layout"
 	"engine/modules/text"
 	"engine/modules/transform"
+	"engine/modules/translation"
 	"strings"
 )
 
@@ -39,12 +40,12 @@ func (s *service) renderClientLobby() {
 	s.Layout().Gap().Set(buttonArea, layout.NewGap(10))
 
 	type Button struct {
-		Text    string
+		Word    translation.WordKey
 		OnClick any
 	}
 
 	buttons := []Button{
-		{"awaiting for the host...", nil},
+		{s.Definitions().Translations().AwaitingHost, nil},
 	}
 
 	for _, button := range buttons {
@@ -52,6 +53,7 @@ func (s *service) renderClientLobby() {
 
 		s.Hierarchy().SetParent(btn, buttonArea)
 		s.Inputs().LeftClick().Set(btn, inputs.NewLeftClick(button.OnClick))
-		s.Text().Content().Set(btn, text.NewText(strings.ToUpper(button.Text)))
+		msg := s.Translation().GetTranslation(button.Word)
+		s.Text().Content().Set(btn, text.NewText(strings.ToUpper(msg)))
 	}
 }

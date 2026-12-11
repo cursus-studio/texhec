@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             47             10            406
+Go                               3             51             10            509
 Markdown                         1              1              0              3
 -------------------------------------------------------------------------------
-SUM:                             4             48             10            409
+SUM:                             4             52             10            512
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -182,13 +182,17 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
 
 `engine/modules/translation`:
   - `engine/modules/translation.GetLanguageKey`
+  - `engine/modules/translation.GetWordKey`
   - `engine/modules/translation.Language`
   - `engine/modules/translation.LanguageKey`
   - `engine/modules/translation.Newtranslation`
   - `engine/modules/translation.RegisterLanguage`
+  - `engine/modules/translation.RegisterWord`
   - `engine/modules/translation.Service`
   - `engine/modules/translation.Translation`
   - `engine/modules/translation.TypeTWord`
+  - `engine/modules/translation.Word`
+  - `engine/modules/translation.WordKey`
 
 ### Third Party
 - `github.com/go-gl/mathgl/mgl32`

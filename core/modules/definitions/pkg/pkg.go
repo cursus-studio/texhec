@@ -45,19 +45,106 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 					}
 					return key
 				}
+				registerWord := func(word translation.Word) (translation.Word, translation.WordKey) {
+					s.RegisterWord(word)
+					key, ok := s.GetWordKey(word)
+					if !ok {
+						panic("missing word")
+					}
+					return word, key
+				}
+
+				play, playKey := registerWord("play")
+				settings, settingsKey := registerWord("settings")
+				credits, creditsKey := registerWord("credits")
+				exit, exitKey := registerWord("exit")
+				mainMenu, mainMenuKey := registerWord("main menu")
+				connect, connectKey := registerWord("connect")
+				generate, generateKey := registerWord("generate")
+				dragMe, dragMeKey := registerWord("drag me")
+				returnToMenu, returnToMenuKey := registerWord("return to menu")
+				open, openKey := registerWord("open")
+				closed, closedKey := registerWord("closed")
+				rerollSeed, rerollSeedKey := registerWord("re-roll seed")
+				pasteSeed, pasteSeedKey := registerWord("paste seed")
+				awaitingHost, awaitingHostKey := registerWord("awaiting for the host...")
+				you, youKey := registerWord("you")
+				remove, removeKey := registerWord("remove")
+				connection, connectionKey := registerWord("connection")
+				loading, loadingKey := registerWord("loading")
+				shot, shotKey := registerWord("shot")
+
 				return definitions.Translations{
 					PL: registerLang("PL",
 						translation.Newtranslation(translation.TypeTWord[deploy.DeployEvent](), "zbuduj"),
 						translation.Newtranslation(translation.TypeTWord[deploy.DestroyEvent](), "zniszcz się"),
 						translation.Newtranslation(translation.TypeTWord[pathfind.FindPathEvent](), "znajdź ścieżkę"),
 						translation.Newtranslation(translation.TypeTWord[attack.AttackEvent](), "zaatakuj"),
+						translation.Newtranslation(play, "graj"),
+						translation.Newtranslation(settings, "ustawienia"),
+						translation.Newtranslation(credits, "twórcy gry"),
+						translation.Newtranslation(exit, "wyjdź"),
+						translation.Newtranslation(mainMenu, "menu główne"),
+						translation.Newtranslation(connect, "połącz"),
+						translation.Newtranslation(generate, "generuj"),
+						translation.Newtranslation(dragMe, "przeciągnij mnie"),
+						translation.Newtranslation(returnToMenu, "wróć do menu"),
+						translation.Newtranslation(open, "otwarte"),
+						translation.Newtranslation(closed, "zamknięte"),
+						translation.Newtranslation(rerollSeed, "losuj ziarno"),
+						translation.Newtranslation(pasteSeed, "wklej ziarno"),
+						translation.Newtranslation(awaitingHost, "oczekiwanie na hosta..."),
+						translation.Newtranslation(you, "ty"),
+						translation.Newtranslation(remove, "usuń"),
+						translation.Newtranslation(connection, "połączenie"),
+						translation.Newtranslation(loading, "ładowanie"),
+						translation.Newtranslation(shot, "strzał"),
 					),
 					ENG: registerLang("ENG",
 						translation.Newtranslation(translation.TypeTWord[deploy.DeployEvent](), "deploy"),
 						translation.Newtranslation(translation.TypeTWord[deploy.DestroyEvent](), "self destruct"),
 						translation.Newtranslation(translation.TypeTWord[pathfind.FindPathEvent](), "move"),
 						translation.Newtranslation(translation.TypeTWord[attack.AttackEvent](), "attack"),
+						translation.Newtranslation(play, "play"),
+						translation.Newtranslation(settings, "settings"),
+						translation.Newtranslation(credits, "credits"),
+						translation.Newtranslation(exit, "exit"),
+						translation.Newtranslation(mainMenu, "main menu"),
+						translation.Newtranslation(connect, "connect"),
+						translation.Newtranslation(generate, "generate"),
+						translation.Newtranslation(dragMe, "drag me"),
+						translation.Newtranslation(returnToMenu, "return to menu"),
+						translation.Newtranslation(open, "open"),
+						translation.Newtranslation(closed, "closed"),
+						translation.Newtranslation(rerollSeed, "re-roll seed"),
+						translation.Newtranslation(pasteSeed, "paste seed"),
+						translation.Newtranslation(awaitingHost, "awaiting for the host..."),
+						translation.Newtranslation(you, "you"),
+						translation.Newtranslation(remove, "remove"),
+						translation.Newtranslation(connection, "connection"),
+						translation.Newtranslation(loading, "loading"),
+						translation.Newtranslation(shot, "shot"),
 					),
+
+					Play:         playKey,
+					Settings:     settingsKey,
+					Credits:      creditsKey,
+					Exit:         exitKey,
+					MainMenu:     mainMenuKey,
+					Connect:      connectKey,
+					Generate:     generateKey,
+					DragMe:       dragMeKey,
+					ReturnToMenu: returnToMenuKey,
+					Open:         openKey,
+					Closed:       closedKey,
+					RerollSeed:   rerollSeedKey,
+					PasteSeed:    pasteSeedKey,
+					AwaitingHost: awaitingHostKey,
+					You:          youKey,
+					Remove:       removeKey,
+					Connection:   connectionKey,
+					Loading:      loadingKey,
+					Shot:         shotKey,
 				}
 			})
 		},

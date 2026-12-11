@@ -107,8 +107,28 @@ type Transitions struct {
 }
 
 type Translations struct {
-	PL  translation.LanguageKey
+	PL,
 	ENG translation.LanguageKey
+
+	Play,
+	Settings,
+	Credits,
+	Exit,
+	MainMenu,
+	Connect,
+	Generate,
+	DragMe,
+	ReturnToMenu,
+	Open,
+	Closed,
+	RerollSeed,
+	PasteSeed,
+	AwaitingHost,
+	You,
+	Remove,
+	Connection,
+	Loading,
+	Shot translation.WordKey
 }
 
 // domain objects

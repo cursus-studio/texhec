@@ -11,6 +11,7 @@ import (
 	"engine/modules/scene"
 	"engine/modules/text"
 	"engine/modules/transform"
+	"strings"
 
 	"github.com/go-gl/mathgl/mgl32"
 	"github.com/ogiusek/events"
@@ -74,7 +75,8 @@ func (s *system) ListenRender(parent ecs.EntityID) error {
 	s.Transform().Inherit().Set(labelEntity, transform.NewInherit(transform.RelativePos|transform.RelativeSizeX))
 	s.Transform().Size().Set(labelEntity, transform.NewSize(1, 50, 1))
 
-	s.Text().Content().Set(labelEntity, text.NewText("SETTINGS"))
+	msg := s.Translation().GetTranslation(s.Definitions().Translations().Settings)
+	s.Text().Content().Set(labelEntity, text.NewText(strings.ToUpper(msg)))
 	s.Text().FontSize().Set(labelEntity, text.NewFontSize(25))
 	s.Text().Align().Set(labelEntity, text.NewAlign(.5, .5))
 
@@ -84,11 +86,13 @@ func (s *system) ListenRender(parent ecs.EntityID) error {
 		text  string
 		event any
 	}
+	shot := strings.ToUpper(s.Translation().GetTranslation(s.Definitions().Translations().Shot))
+	quit := strings.ToUpper(s.Translation().GetTranslation(s.Definitions().Translations().Exit))
 	btns := []Button{
-		{"SHOT", audio.NewPlayEvent(definitions.EffectChannel, s.Definitions().Assets().ExampleAudio)},
-		{"SHOT2", audio.NewPlayEvent(definitions.EffectChannel, s.Definitions().Assets().ExampleAudio)},
-		{"SHOT3", audio.NewPlayEvent(definitions.EffectChannel, s.Definitions().Assets().ExampleAudio)},
-		{"QUIT", scene.NewChangeSceneEvent(definitions.MainMenuID)},
+		{shot, audio.NewPlayEvent(definitions.EffectChannel, s.Definitions().Assets().ExampleAudio)},
+		{shot + "2", audio.NewPlayEvent(definitions.EffectChannel, s.Definitions().Assets().ExampleAudio)},
+		{shot + "3", audio.NewPlayEvent(definitions.EffectChannel, s.Definitions().Assets().ExampleAudio)},
+		{quit, scene.NewChangeSceneEvent(definitions.MainMenuID)},
 	}
 
 	for _, btn := range btns {
