@@ -45,8 +45,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 					}
 					return key
 				}
-				registerWord := func(word translation.Word) (translation.Word, translation.WordKey) {
-					s.RegisterWord(word)
+				registerWord := func(word translation.Phrase) (translation.Phrase, translation.PhraseKey) {
+					s.RegisterPhrase(word)
 					key, ok := s.GetWordKey(word)
 					if !ok {
 						panic("missing word")

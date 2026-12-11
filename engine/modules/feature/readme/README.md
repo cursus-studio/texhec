@@ -44,7 +44,7 @@ Specialized component for rendering rules for preview field
 ```
 $ go test ./... -bench=.
 PASS
-ok  	engine/modules/feature/test	0.016s
+ok  	engine/modules/feature/test	0.020s
 ```
 ## Lines of code
 ```
@@ -143,7 +143,7 @@ SUM:                            14            222            116           1397
   - `engine/modules/loop.TickEvent`
 
 `engine/modules/translation`:
-  - `engine/modules/translation.RegisterWord`
+  - `engine/modules/translation.RegisterPhrase`
   - `engine/modules/translation.TypeWord`
 
 `engine/modules/typeregistry/pkg`:

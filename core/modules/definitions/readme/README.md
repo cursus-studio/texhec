@@ -186,13 +186,13 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `engine/modules/translation.Language`
   - `engine/modules/translation.LanguageKey`
   - `engine/modules/translation.Newtranslation`
+  - `engine/modules/translation.Phrase`
+  - `engine/modules/translation.PhraseKey`
   - `engine/modules/translation.RegisterLanguage`
-  - `engine/modules/translation.RegisterWord`
+  - `engine/modules/translation.RegisterPhrase`
   - `engine/modules/translation.Service`
   - `engine/modules/translation.Translation`
   - `engine/modules/translation.TypeTWord`
-  - `engine/modules/translation.Word`
-  - `engine/modules/translation.WordKey`
 
 ### Third Party
 - `github.com/go-gl/mathgl/mgl32`

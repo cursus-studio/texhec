@@ -12,19 +12,22 @@ var (
 	ErrMissingTranslation error = errors.New("cannot register language without missing translation")
 )
 
-type Word = string
+type Phrase = string
+type TranslatedPhrase = string
 type Language = string
 type Translation struct {
-	Word        Word
-	Translation string
+	Word        Phrase
+	Translation TranslatedPhrase
 }
 
-func Newtranslation(word Word, translation string) Translation { return Translation{word, translation} }
+func Newtranslation(word Phrase, translation TranslatedPhrase) Translation {
+	return Translation{word, translation}
+}
 
 //
 
 type LanguageKey = uint16
-type WordKey = uint32
+type PhraseKey = uint32
 type LanguageComponent struct {
 	Language LanguageKey
 }
@@ -42,15 +45,15 @@ func NewSetLanguageEvent(key LanguageKey) SetLanguageEvent { return SetLanguageE
 //
 
 type Service interface {
-	RegisterWord(Word)
-	GetWordKey(Word) (key WordKey, ok bool)
+	RegisterPhrase(Phrase)
+	GetWordKey(Phrase) (key PhraseKey, ok bool)
 
 	RegisterLanguage(Language, []Translation)
 	GetLanguageKey(Language) (key LanguageKey, ok bool)
 
 	Language() ecs.ComponentArray[LanguageComponent]
-	GetTranslation(WordKey) string
+	GetTranslation(PhraseKey) TranslatedPhrase
 }
 
-func TypeTWord[Type any]() Word    { return TypeWord(reflect.TypeFor[Type]()) }
-func TypeWord(t reflect.Type) Word { return t.String() }
+func TypeTWord[Type any]() Phrase    { return TypeWord(reflect.TypeFor[Type]()) }
+func TypeWord(t reflect.Type) Phrase { return t.String() }

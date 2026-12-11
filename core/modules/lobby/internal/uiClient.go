@@ -40,7 +40,7 @@ func (s *service) renderClientLobby() {
 	s.Layout().Gap().Set(buttonArea, layout.NewGap(10))
 
 	type Button struct {
-		Word    translation.WordKey
+		Word    translation.PhraseKey
 		OnClick any
 	}
 

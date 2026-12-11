@@ -15,7 +15,7 @@ type service struct {
 	language           ecs.ComponentArray[translation.LanguageComponent]
 
 	languagesKeys map[translation.Language]translation.LanguageKey
-	wordKeys      map[translation.Word]translation.WordKey
+	wordKeys      map[translation.Phrase]translation.PhraseKey
 	translations  [] /*language index*/ [] /*word index*/ string
 }
 
@@ -23,7 +23,8 @@ func NewService(c ioc.Dic) translation.Service {
 	s := ioc.GetServices[*service](c)
 	s.language = ecs.GetComponentArray[translation.LanguageComponent](s.World())
 	s.languagesKeys = make(map[translation.Language]translation.LanguageKey)
-	s.wordKeys = make(map[translation.Word]translation.WordKey)
+	s.wordKeys = make(map[translation.Phrase]translation.PhraseKey)
+
 	events.Listen(s.EventsBuilder(), func(event translation.SetLanguageEvent) {
 		entity, _, ok := s.Language().GetSingleton()
 		if !ok {
@@ -34,7 +35,7 @@ func NewService(c ioc.Dic) translation.Service {
 	return s
 }
 
-func (s *service) RegisterWord(word translation.Word) {
+func (s *service) RegisterPhrase(word translation.Phrase) {
 	if _, ok := s.wordKeys[word]; ok {
 		return
 	}
@@ -46,13 +47,13 @@ func (s *service) RegisterWord(word translation.Word) {
 		panic(fmt.Sprintf("lang: \"%v\", word: \"%v\"", lang, word))
 	}
 	i := len(s.wordKeys)
-	if i > int(^translation.WordKey(0)) {
+	if i > int(^translation.PhraseKey(0)) {
 		panic("words overflow")
 	}
-	key := translation.WordKey(i)
+	key := translation.PhraseKey(i)
 	s.wordKeys[word] = key
 }
-func (s *service) GetWordKey(word translation.Word) (translation.WordKey, bool) {
+func (s *service) GetWordKey(word translation.Phrase) (translation.PhraseKey, bool) {
 	key, ok := s.wordKeys[word]
 	return key, ok
 }
@@ -65,16 +66,19 @@ func (s *service) RegisterLanguage(
 		return
 	}
 
-	provided := make(map[translation.Word]string, len(translations))
+	provided := make(map[translation.Phrase]string, len(translations))
 	for _, t := range translations {
-		s.RegisterWord(t.Word)
+		s.RegisterPhrase(t.Word)
 		provided[t.Word] = t.Translation
 	}
 
 	languageTranslations := make([]string, len(s.wordKeys))
 	for word, key := range s.wordKeys {
-		tr := provided[word]
-		languageTranslations[key] = tr
+		if tr, ok := provided[word]; ok {
+			languageTranslations[key] = tr
+			continue
+		}
+		panic("missing word translation")
 	}
 
 	i := len(s.translations)
@@ -99,7 +103,7 @@ func (s *service) Language() ecs.ComponentArray[translation.LanguageComponent] {
 	return s.language
 }
 
-func (s *service) GetTranslation(wordKey translation.WordKey) string {
+func (s *service) GetTranslation(wordKey translation.PhraseKey) string {
 	_, lang, _ := s.Language().GetSingleton()
 	return s.translations[lang.Language][wordKey]
 }

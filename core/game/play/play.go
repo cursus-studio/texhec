@@ -54,7 +54,7 @@ var playPkg = ioc.NewPkg(func(b ioc.Builder) {
 			world.Layout().Gap().Set(buttonArea, layout.NewGap(10))
 
 			type Button struct {
-				Word    translation.WordKey
+				Word    translation.PhraseKey
 				OnClick any
 			}
 			buttons := []Button{

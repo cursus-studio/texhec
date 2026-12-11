@@ -38,7 +38,7 @@ func NewService(c ioc.Dic) Service {
 	s.FeatureArr = ecs.GetComponentArray[feature.FeatureComponent](s.World())
 
 	for _, feat := range s.Config.features {
-		s.Translation().RegisterWord(translation.TypeWord(feat))
+		s.Translation().RegisterPhrase(translation.TypeWord(feat))
 	}
 
 	s.features = make(map[feature.FeatureComponentKey]ecs.AnyComponentArray)

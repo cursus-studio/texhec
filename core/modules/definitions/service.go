@@ -130,7 +130,7 @@ type Translations struct {
 	Loading,
 	Shot,
 	Pl,
-	Eng translation.WordKey
+	Eng translation.PhraseKey
 }
 
 // domain objects

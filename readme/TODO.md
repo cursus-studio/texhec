@@ -53,3 +53,5 @@ Abstract shaders.
 2. Write own glyph rendering (solves first issue).
 - ### [transform](/engine/modules/transform/readme/README.md)
 Start using Fixed-Point math
+- ### [translation](/engine/modules/translation/readme/README.md)
+Add automatic translation to different languages and store all translation in a safe manner before compiling project

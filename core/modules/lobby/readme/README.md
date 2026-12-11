@@ -230,7 +230,7 @@ SUM:                             7            135             36            751
 
 `engine/modules/translation`:
   - `engine/modules/translation.GetTranslation`
-  - `engine/modules/translation.WordKey`
+  - `engine/modules/translation.PhraseKey`
 
 `engine/modules/typeregistry/pkg`:
   - `engine/modules/typeregistry/pkg.PkgT`
