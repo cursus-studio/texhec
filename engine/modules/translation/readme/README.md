@@ -8,14 +8,15 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             29              5            122
+Go                               3             32              6            134
 -------------------------------------------------------------------------------
-SUM:                             3             29              5            122
+SUM:                             3             32              6            134
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
 `engine`:
   - `engine.EngineWorld`
+  - `engine.EventsBuilder`
   - `engine.World`
 
 `engine/modules/ecs`:
@@ -28,9 +29,11 @@ SUM:                             3             29              5            122
   - `engine/modules/translation.LanguageKey`
   - `engine/modules/translation.NewLanguage`
   - `engine/modules/translation.Service`
+  - `engine/modules/translation.SetLanguageEvent`
   - `engine/modules/translation.Translation`
   - `engine/modules/translation.Word`
   - `engine/modules/translation.WordKey`
 
 ### Third Party
+- `github.com/ogiusek/events`
 - `github.com/ogiusek/ioc/v2`

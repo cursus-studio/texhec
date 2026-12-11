@@ -61,7 +61,7 @@ func main() {
 			if !ok {
 				entity = world.World().NewEntity()
 			}
-			world.Translation().Language().Set(entity, translation.NewLanguage(world.Definitions().Translations().ENG))
+			world.Translation().Language().Set(entity, translation.NewLanguage(world.Definitions().Translations().LangEng))
 		}
 		events.Listen(world.EventsBuilder(), func(e inputs.KeyboardEvent) {
 			if e.Keysym.Sym == sdl.K_q {
@@ -169,3 +169,8 @@ func main() {
 // 5. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned, min 2 people game should be required)
 // 6. add texhec buildings
 // 7. add AI
+
+// think about signals like in solid.
+// potential use cases:
+// - change of language
+// - removal of connections/players

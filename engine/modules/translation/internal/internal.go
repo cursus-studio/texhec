@@ -6,6 +6,7 @@ import (
 	"engine/modules/translation"
 	"fmt"
 
+	"github.com/ogiusek/events"
 	"github.com/ogiusek/ioc/v2"
 )
 
@@ -23,6 +24,13 @@ func NewService(c ioc.Dic) translation.Service {
 	s.language = ecs.GetComponentArray[translation.LanguageComponent](s.World())
 	s.languagesKeys = make(map[translation.Language]translation.LanguageKey)
 	s.wordKeys = make(map[translation.Word]translation.WordKey)
+	events.Listen(s.EventsBuilder(), func(event translation.SetLanguageEvent) {
+		entity, _, ok := s.Language().GetSingleton()
+		if !ok {
+			entity = s.World().NewEntity()
+		}
+		s.Language().Set(entity, translation.NewLanguage(event.Language))
+	})
 	return s
 }
 

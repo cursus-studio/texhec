@@ -11,6 +11,7 @@ import (
 	"engine/modules/scene"
 	"engine/modules/text"
 	"engine/modules/transform"
+	"engine/modules/translation"
 	"strings"
 
 	"github.com/go-gl/mathgl/mgl32"
@@ -86,13 +87,11 @@ func (s *system) ListenRender(parent ecs.EntityID) error {
 		text  string
 		event any
 	}
-	shot := strings.ToUpper(s.Translation().GetTranslation(s.Definitions().Translations().Shot))
-	quit := strings.ToUpper(s.Translation().GetTranslation(s.Definitions().Translations().Exit))
 	btns := []Button{
-		{shot, audio.NewPlayEvent(definitions.EffectChannel, s.Definitions().Assets().ExampleAudio)},
-		{shot + "2", audio.NewPlayEvent(definitions.EffectChannel, s.Definitions().Assets().ExampleAudio)},
-		{shot + "3", audio.NewPlayEvent(definitions.EffectChannel, s.Definitions().Assets().ExampleAudio)},
-		{quit, scene.NewChangeSceneEvent(definitions.MainMenuID)},
+		{s.Translation().GetTranslation(s.Definitions().Translations().Shot), audio.NewPlayEvent(definitions.EffectChannel, s.Definitions().Assets().ExampleAudio)},
+		{s.Translation().GetTranslation(s.Definitions().Translations().Pl), translation.NewSetLanguageEvent(s.Definitions().Translations().LangPl)},
+		{s.Translation().GetTranslation(s.Definitions().Translations().Eng), translation.NewSetLanguageEvent(s.Definitions().Translations().LangEng)},
+		{s.Translation().GetTranslation(s.Definitions().Translations().Exit), scene.NewChangeSceneEvent(definitions.MainMenuID)},
 	}
 
 	for _, btn := range btns {

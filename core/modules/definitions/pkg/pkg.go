@@ -73,9 +73,11 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 				connection, connectionKey := registerWord("connection")
 				loading, loadingKey := registerWord("loading")
 				shot, shotKey := registerWord("shot")
+				pl, plKey := registerWord("pl")
+				eng, engKey := registerWord("eng")
 
 				return definitions.Translations{
-					PL: registerLang("PL",
+					LangPl: registerLang("PL",
 						translation.Newtranslation(translation.TypeTWord[deploy.DeployEvent](), "zbuduj"),
 						translation.Newtranslation(translation.TypeTWord[deploy.DestroyEvent](), "zniszcz się"),
 						translation.Newtranslation(translation.TypeTWord[pathfind.FindPathEvent](), "znajdź ścieżkę"),
@@ -99,8 +101,10 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 						translation.Newtranslation(connection, "połączenie"),
 						translation.Newtranslation(loading, "ładowanie"),
 						translation.Newtranslation(shot, "strzał"),
+						translation.Newtranslation(pl, "polski"),
+						translation.Newtranslation(eng, "angielski"),
 					),
-					ENG: registerLang("ENG",
+					LangEng: registerLang("ENG",
 						translation.Newtranslation(translation.TypeTWord[deploy.DeployEvent](), "deploy"),
 						translation.Newtranslation(translation.TypeTWord[deploy.DestroyEvent](), "self destruct"),
 						translation.Newtranslation(translation.TypeTWord[pathfind.FindPathEvent](), "move"),
@@ -124,6 +128,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 						translation.Newtranslation(connection, "connection"),
 						translation.Newtranslation(loading, "loading"),
 						translation.Newtranslation(shot, "shot"),
+						translation.Newtranslation(pl, "polish"),
+						translation.Newtranslation(eng, "english"),
 					),
 
 					Play:         playKey,
@@ -145,6 +151,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 					Connection:   connectionKey,
 					Loading:      loadingKey,
 					Shot:         shotKey,
+					Pl:           plKey,
+					Eng:          engKey,
 				}
 			})
 		},

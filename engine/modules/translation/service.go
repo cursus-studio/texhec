@@ -33,6 +33,14 @@ func NewLanguage(key LanguageKey) LanguageComponent { return LanguageComponent{k
 
 //
 
+type SetLanguageEvent struct {
+	Language LanguageKey
+}
+
+func NewSetLanguageEvent(key LanguageKey) SetLanguageEvent { return SetLanguageEvent{key} }
+
+//
+
 type Service interface {
 	RegisterWord(Word)
 	GetWordKey(Word) (key WordKey, ok bool)

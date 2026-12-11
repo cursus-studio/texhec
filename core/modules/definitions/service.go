@@ -107,8 +107,8 @@ type Transitions struct {
 }
 
 type Translations struct {
-	PL,
-	ENG translation.LanguageKey
+	LangPl,
+	LangEng translation.LanguageKey
 
 	Play,
 	Settings,
@@ -128,7 +128,9 @@ type Translations struct {
 	Remove,
 	Connection,
 	Loading,
-	Shot translation.WordKey
+	Shot,
+	Pl,
+	Eng translation.WordKey
 }
 
 // domain objects
