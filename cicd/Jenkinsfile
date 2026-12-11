@@ -44,8 +44,15 @@ pipeline {
                 stage('Verify') {
                     steps {
                         script{
+                            def comparedCommit = env.GIT_PREVIOUS_SUCCESSFUL_COMMIT
+                            if (!comparedCommit) {
+                                comparedCommit = sh(
+                                    returnStdout: true,
+                                    script: 'git rev-list --max-parents=0 HEAD | tail -n 1'
+                                ).trim()
+                            }
                             withCredentials([usernamePassword(credentialsId: 'texhec-app', passwordVariable: 'TOKEN', usernameVariable: 'USER')]) {
-                                sh "go run cicd cloud ${env.GIT_PREVIOUS_SUCCESSFUL_COMMIT}"
+                                sh "go run cicd cloud ${comparedCommit}"
                             }
                         }
                     }
