@@ -28,6 +28,7 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 		typeregistrypkg.PkgT[internal.BoughtComponent],
 
 		netsyncpkg.ComponentPkg[deploy.DeployCounterComponent],
+		netsyncpkg.ComponentPkg[internal.BoughtComponent],
 		netsyncpkg.EventPkg[deploy.DeployEvent],
 		netsyncpkg.EventPkg[deploy.DestroyEvent],
 
