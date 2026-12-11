@@ -185,7 +185,7 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `engine/modules/translation.GetWordKey`
   - `engine/modules/translation.Language`
   - `engine/modules/translation.LanguageKey`
-  - `engine/modules/translation.Newtranslation`
+  - `engine/modules/translation.NewTranslation`
   - `engine/modules/translation.Phrase`
   - `engine/modules/translation.PhraseKey`
   - `engine/modules/translation.RegisterLanguage`

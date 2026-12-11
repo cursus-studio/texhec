@@ -3,13 +3,7 @@ package translation
 
 import (
 	"engine/modules/ecs"
-	"errors"
 	"reflect"
-)
-
-var (
-	ErrMissingWord        error = errors.New("word isn't registered")
-	ErrMissingTranslation error = errors.New("cannot register language without missing translation")
 )
 
 type Phrase = string
@@ -20,7 +14,7 @@ type Translation struct {
 	Translation TranslatedPhrase
 }
 
-func Newtranslation(word Phrase, translation TranslatedPhrase) Translation {
+func NewTranslation(word Phrase, translation TranslatedPhrase) Translation {
 	return Translation{word, translation}
 }
 
