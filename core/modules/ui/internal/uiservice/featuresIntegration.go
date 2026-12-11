@@ -24,9 +24,9 @@ func (s *service) onAvailableFeaturesUpsert(entity ecs.EntityID) {
 
 	for _, feat := range availableFeatures.Features {
 		wordKey, ok := s.Translation().GetWordKey(translation.TypeWord(feat))
-		msg, err := s.Translation().GetTranslation(wordKey)
-		if !ok || err != nil {
-			msg = feat.String()
+		msg := feat.String()
+		if ok {
+			msg = s.Translation().GetTranslation(wordKey)
 		}
 
 		btns = append(btns, Button{msg, feature.NewLockFeatureEvent(feat)})

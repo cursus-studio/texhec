@@ -7,6 +7,7 @@ import (
 	"engine/modules/inputs"
 	"engine/modules/loop"
 	"engine/modules/scene"
+	"engine/modules/translation"
 	"errors"
 	"fmt"
 	"os"
@@ -55,6 +56,13 @@ func main() {
 	})
 
 	temporaryInlineSystems := ecs.NewSystemRegister(func() error {
+		{
+			entity, _, ok := world.Translation().Language().GetSingleton()
+			if !ok {
+				entity = world.World().NewEntity()
+			}
+			world.Translation().Language().Set(entity, translation.NewLanguage(world.Definitions().Translations().ENG))
+		}
 		events.Listen(world.EventsBuilder(), func(e inputs.KeyboardEvent) {
 			if e.Keysym.Sym == sdl.K_q {
 				world.Logger().Info(errors.New("quiting program due to pressing 'Q'"))
@@ -155,8 +163,9 @@ func main() {
 // TODO
 
 // 1. winning condition
-// 2. render prices, proper blueprints titles, wallet in proer place
-// 2. add tests to feature module for rerender
-// 3. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned, min 2 people game should be required)
-// 4. add texhec buildings
-// 5. add AI
+// 2. render wallet in proer place
+// 3. add translation to everything
+// 4. add tests to feature module for rerender
+// 5. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned, min 2 people game should be required)
+// 6. add texhec buildings
+// 7. add AI

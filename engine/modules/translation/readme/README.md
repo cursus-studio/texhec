@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             30              5            137
+Go                               3             29              5            122
 -------------------------------------------------------------------------------
-SUM:                             3             30              5            137
+SUM:                             3             29              5            122
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -23,8 +23,6 @@ SUM:                             3             30              5            137
   - `engine/modules/ecs.GetComponentArray`
 
 `engine/modules/translation`:
-  - `engine/modules/translation.ErrMissingTranslation`
-  - `engine/modules/translation.ErrMissingWord`
   - `engine/modules/translation.Language`
   - `engine/modules/translation.LanguageComponent`
   - `engine/modules/translation.LanguageKey`

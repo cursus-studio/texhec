@@ -41,7 +41,7 @@ type Service interface {
 	GetLanguageKey(Language) (key LanguageKey, ok bool)
 
 	Language() ecs.ComponentArray[LanguageComponent]
-	GetTranslation(WordKey) (string, error)
+	GetTranslation(WordKey) string
 }
 
 func TypeTWord[Type any]() Word    { return TypeWord(reflect.TypeFor[Type]()) }

@@ -35,19 +35,30 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 			}
 		}),
 		func(b ioc.Builder) {
-			ioc.Wrap(b, func(c ioc.Dic, s translation.Service) {
-				s.RegisterLanguage(definitions.EngLang, []translation.Translation{
-					translation.Newtranslation(translation.TypeTWord[deploy.DeployEvent](), "deploy"),
-					translation.Newtranslation(translation.TypeTWord[deploy.DestroyEvent](), "self destruct"),
-					translation.Newtranslation(translation.TypeTWord[pathfind.FindPathEvent](), "move"),
-					translation.Newtranslation(translation.TypeTWord[attack.AttackEvent](), "attack"),
-				})
-				s.RegisterLanguage(definitions.PlLang, []translation.Translation{
-					translation.Newtranslation(translation.TypeTWord[deploy.DeployEvent](), "zbuduj"),
-					translation.Newtranslation(translation.TypeTWord[deploy.DestroyEvent](), "zniszcz się"),
-					translation.Newtranslation(translation.TypeTWord[pathfind.FindPathEvent](), "znajdź ścieżkę"),
-					translation.Newtranslation(translation.TypeTWord[attack.AttackEvent](), "zaatakuj"),
-				})
+			ioc.Register(b, func(c ioc.Dic) definitions.Translations {
+				s := ioc.Get[translation.Service](c)
+				registerLang := func(lang translation.Language, translations ...translation.Translation) translation.LanguageKey {
+					s.RegisterLanguage(lang, translations)
+					key, ok := s.GetLanguageKey(lang)
+					if !ok {
+						panic("missing language")
+					}
+					return key
+				}
+				return definitions.Translations{
+					PL: registerLang("PL",
+						translation.Newtranslation(translation.TypeTWord[deploy.DeployEvent](), "zbuduj"),
+						translation.Newtranslation(translation.TypeTWord[deploy.DestroyEvent](), "zniszcz się"),
+						translation.Newtranslation(translation.TypeTWord[pathfind.FindPathEvent](), "znajdź ścieżkę"),
+						translation.Newtranslation(translation.TypeTWord[attack.AttackEvent](), "zaatakuj"),
+					),
+					ENG: registerLang("ENG",
+						translation.Newtranslation(translation.TypeTWord[deploy.DeployEvent](), "deploy"),
+						translation.Newtranslation(translation.TypeTWord[deploy.DestroyEvent](), "self destruct"),
+						translation.Newtranslation(translation.TypeTWord[pathfind.FindPathEvent](), "move"),
+						translation.Newtranslation(translation.TypeTWord[attack.AttackEvent](), "attack"),
+					),
+				}
 			})
 		},
 	}

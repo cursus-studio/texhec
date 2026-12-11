@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             47             10            392
+Go                               3             47             10            406
 Markdown                         1              1              0              3
 -------------------------------------------------------------------------------
-SUM:                             4             48             10            395
+SUM:                             4             48             10            409
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -38,7 +38,6 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/modules/definitions.Btn`
   - `core/modules/definitions.CenterChunkGenerator`
   - `core/modules/definitions.EaseOutElastic`
-  - `core/modules/definitions.EngLang`
   - `core/modules/definitions.Farm`
   - `core/modules/definitions.HouseT1`
   - `core/modules/definitions.HouseT2`
@@ -50,7 +49,6 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/modules/definitions.LowlandObstruction`
   - `core/modules/definitions.MyEasing`
   - `core/modules/definitions.Objects`
-  - `core/modules/definitions.PlLang`
   - `core/modules/definitions.RandomChunkGenerator`
   - `core/modules/definitions.Service`
   - `core/modules/definitions.SquareCollider`
@@ -59,6 +57,7 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/modules/definitions.Text`
   - `core/modules/definitions.Tiles`
   - `core/modules/definitions.Transitions`
+  - `core/modules/definitions.Translations`
   - `core/modules/definitions.WaterObstruction`
 
 `core/modules/deploy`:
@@ -182,7 +181,9 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `engine/modules/transition.Progress`
 
 `engine/modules/translation`:
+  - `engine/modules/translation.GetLanguageKey`
   - `engine/modules/translation.Language`
+  - `engine/modules/translation.LanguageKey`
   - `engine/modules/translation.Newtranslation`
   - `engine/modules/translation.RegisterLanguage`
   - `engine/modules/translation.Service`

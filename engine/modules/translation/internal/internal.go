@@ -91,23 +91,7 @@ func (s *service) Language() ecs.ComponentArray[translation.LanguageComponent] {
 	return s.language
 }
 
-func (s *service) GetTranslation(wordKey translation.WordKey) (string, error) {
-	_, lang, ok := s.Language().GetSingleton()
-	if !ok {
-		return "", translation.ErrMissingTranslation
-	}
-
-	languageKey := lang.Language
-	if int(languageKey) >= len(s.translations) {
-		return "", translation.ErrMissingTranslation
-	}
-	languageWords := s.translations[languageKey]
-	if int(wordKey) >= len(languageWords) {
-		return "", translation.ErrMissingWord
-	}
-	word := languageWords[wordKey]
-	if word == "" {
-		return "", translation.ErrMissingWord
-	}
-	return word, nil
+func (s *service) GetTranslation(wordKey translation.WordKey) string {
+	_, lang, _ := s.Language().GetSingleton()
+	return s.translations[lang.Language][wordKey]
 }

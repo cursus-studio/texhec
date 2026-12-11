@@ -25,12 +25,13 @@ import (
 )
 
 type service struct {
-	World       game.GameWorld `inject:""`
-	assets      *definitions.Assets
-	hud         *definitions.Hud
-	tiles       *definitions.Tiles
-	objects     *definitions.Objects
-	transitions *definitions.Transitions
+	World                game.GameWorld           `inject:""`
+	TranslationsInjected definitions.Translations `inject:""`
+	assets               *definitions.Assets
+	hud                  *definitions.Hud
+	tiles                *definitions.Tiles
+	objects              *definitions.Objects
+	transitions          *definitions.Transitions
 }
 
 func NewService(c ioc.Dic) definitions.Service {
@@ -249,3 +250,4 @@ func (s *service) Transitions() definitions.Transitions {
 	s.transitions = &def
 	return def
 }
+func (s *service) Translations() definitions.Translations { return s.TranslationsInjected }

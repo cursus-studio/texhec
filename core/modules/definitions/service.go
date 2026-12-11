@@ -22,6 +22,7 @@ type Service interface {
 	Tiles() Tiles
 	Objects() Objects
 	Transitions() Transitions
+	Translations() Translations
 }
 
 const (
@@ -42,11 +43,6 @@ var (
 	PlayConnectID  = scene.NewSceneId("play-connect")
 	PlayGenerateID = scene.NewSceneId("play-generate")
 	// PlayLoadID     = scene.NewSceneId("play-load")
-)
-
-var (
-	EngLang translation.Language = "Eng"
-	PlLang  translation.Language = "Pl"
 )
 
 const (
@@ -108,6 +104,11 @@ type Transitions struct {
 	Linear         ecs.EntityID
 	MyEasing       ecs.EntityID
 	EaseOutElastic ecs.EntityID
+}
+
+type Translations struct {
+	PL  translation.LanguageKey
+	ENG translation.LanguageKey
 }
 
 // domain objects
