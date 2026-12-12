@@ -12,6 +12,7 @@ import (
 	"engine/modules/scene"
 	"engine/modules/text"
 	"engine/modules/transform"
+	"engine/modules/translation"
 	"strings"
 
 	"github.com/ogiusek/ioc/v2"
@@ -37,7 +38,8 @@ var playPkg = ioc.NewPkg(func(b ioc.Builder) {
 			world.Transform().Inherit().Set(signature, transform.NewInherit(transform.RelativePos))
 			world.Transform().ParentPivotPoint().Set(signature, transform.NewParentPivotPoint(0, 0, .5))
 
-			world.Text().Content().Set(signature, text.NewText("play"))
+			msg := world.Translation().GetTranslation(world.Definitions().Translations().Play)
+			world.Text().Content().Set(signature, text.NewText(msg))
 			world.Text().FontSize().Set(signature, text.NewFontSize(32))
 			world.Text().Break().Set(signature, text.NewBreak(text.BreakNone))
 
@@ -52,13 +54,13 @@ var playPkg = ioc.NewPkg(func(b ioc.Builder) {
 			world.Layout().Gap().Set(buttonArea, layout.NewGap(10))
 
 			type Button struct {
-				Text    string
+				Word    translation.PhraseKey
 				OnClick any
 			}
 			buttons := []Button{
-				{"connect", scene.NewChangeSceneEvent(definitions.PlayConnectID)},
-				{"generate", scene.NewChangeSceneEvent(definitions.PlayGenerateID)},
-				{"main menu", scene.NewChangeSceneEvent(definitions.MainMenuID)},
+				{world.Definitions().Translations().Connect, scene.NewChangeSceneEvent(definitions.PlayConnectID)},
+				{world.Definitions().Translations().Generate, scene.NewChangeSceneEvent(definitions.PlayGenerateID)},
+				{world.Definitions().Translations().Menu, scene.NewChangeSceneEvent(definitions.MainMenuID)},
 			}
 
 			for _, button := range buttons {
@@ -66,7 +68,8 @@ var playPkg = ioc.NewPkg(func(b ioc.Builder) {
 
 				world.Hierarchy().SetParent(btn, buttonArea)
 				world.Inputs().LeftClick().Set(btn, inputs.NewLeftClick(button.OnClick))
-				world.Text().Content().Set(btn, text.NewText(strings.ToUpper(button.Text)))
+				msg := world.Translation().GetTranslation(button.Word)
+				world.Text().Content().Set(btn, text.NewText(strings.ToUpper(msg)))
 			}
 		}
 	})

@@ -35,7 +35,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 			world.Transform().Inherit().Set(signature, transform.NewInherit(transform.RelativePos))
 			world.Transform().ParentPivotPoint().Set(signature, transform.NewParentPivotPoint(0, 0, .5))
 
-			world.Text().Content().Set(signature, text.NewText("settings"))
+			msg := world.Translation().GetTranslation(world.Definitions().Translations().Settings)
+			world.Text().Content().Set(signature, text.NewText(msg))
 			world.Text().FontSize().Set(signature, text.NewFontSize(32))
 			world.Text().Break().Set(signature, text.NewBreak(text.BreakNone))
 

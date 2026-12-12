@@ -81,6 +81,7 @@ func (s *system) Listen(loop.FrameEvent) {
 		return
 	}
 
-	message := fmt.Sprintf("Loading... %6.2f%%", progress*100)
+	loading := s.Translation().GetTranslation(s.Definitions().Translations().Loading)
+	message := fmt.Sprintf("%s... %6.2f%%", loading, progress*100)
 	s.Render(message)
 }

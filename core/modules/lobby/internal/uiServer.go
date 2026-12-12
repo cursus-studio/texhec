@@ -16,6 +16,7 @@ import (
 	"engine/modules/seed"
 	"engine/modules/text"
 	"engine/modules/transform"
+	"engine/modules/translation"
 	"fmt"
 	"strings"
 
@@ -74,28 +75,29 @@ func (s *service) renderServerLobby() {
 	s.Layout().Gap().Set(buttonArea, layout.NewGap(10))
 
 	type Button struct {
-		Text    string
+		Word    translation.PhraseKey
 		OnClick any
 	}
 
 	buttons := []Button{}
 	if _, comp, _ := s.Player().PlayersConnection().GetSingleton(); comp.AcceptNewConnections {
-		buttons = append(buttons, Button{"open", lobby.NewSetPlayersConnectionEvent(false)})
+		buttons = append(buttons, Button{s.Definitions().Translations().Open, lobby.NewSetPlayersConnectionEvent(false)})
 	} else {
-		buttons = append(buttons, Button{"closed", lobby.NewSetPlayersConnectionEvent(true)})
+		buttons = append(buttons, Button{s.Definitions().Translations().Closed, lobby.NewSetPlayersConnectionEvent(true)})
 	}
 	buttons = append(buttons,
 		// add here add AI player btn
-		Button{"re-roll seed", lobby.NewReRollSeed()},
-		Button{"paste seed", lobby.NewPasteSeed()},
-		Button{"generate", lobby.NewGenerateEvent()})
+		Button{s.Definitions().Translations().RerollSeed, lobby.NewReRollSeed()},
+		Button{s.Definitions().Translations().PasteSeed, lobby.NewPasteSeed()},
+		Button{s.Definitions().Translations().Generate, lobby.NewGenerateEvent()})
 
 	for _, button := range buttons {
 		btn := s.Prototype().Clone(s.Definitions().Hud().Btn)
 
 		s.Hierarchy().SetParent(btn, buttonArea)
 		s.Inputs().LeftClick().Set(btn, inputs.NewLeftClick(button.OnClick))
-		s.Text().Content().Set(btn, text.NewText(strings.ToUpper(button.Text)))
+		msg := s.Translation().GetTranslation(button.Word)
+		s.Text().Content().Set(btn, text.NewText(strings.ToUpper(msg)))
 	}
 	s.renderPlayerCards(buttonArea)
 }

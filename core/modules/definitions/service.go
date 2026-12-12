@@ -9,6 +9,7 @@ import (
 	"engine/modules/ecs"
 	"engine/modules/groups"
 	"engine/modules/scene"
+	"engine/modules/translation"
 )
 
 // In DI container
@@ -21,6 +22,7 @@ type Service interface {
 	Tiles() Tiles
 	Objects() Objects
 	Transitions() Transitions
+	Translations() Translations
 }
 
 const (
@@ -102,6 +104,33 @@ type Transitions struct {
 	Linear         ecs.EntityID
 	MyEasing       ecs.EntityID
 	EaseOutElastic ecs.EntityID
+}
+
+type Translations struct {
+	LangPl,
+	LangEng translation.LanguageKey
+
+	Play,
+	Settings,
+	Credits,
+	Exit,
+	Menu,
+	Connect,
+	Generate,
+	DragMe,
+	ReturnToMenu,
+	Open,
+	Closed,
+	RerollSeed,
+	PasteSeed,
+	AwaitingHost,
+	You,
+	Remove,
+	Connection,
+	Loading,
+	Shot,
+	Pl,
+	Eng translation.PhraseKey
 }
 
 // domain objects

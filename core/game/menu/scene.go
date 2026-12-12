@@ -13,6 +13,7 @@ import (
 	"engine/modules/scene"
 	"engine/modules/text"
 	"engine/modules/transform"
+	"engine/modules/translation"
 	"strings"
 
 	"github.com/ogiusek/ioc/v2"
@@ -38,7 +39,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 			world.Transform().Inherit().Set(signature, transform.NewInherit(transform.RelativePos))
 			world.Transform().ParentPivotPoint().Set(signature, transform.NewParentPivotPoint(0, 0, .5))
 
-			world.Text().Content().Set(signature, text.NewText("main menu"))
+			msg := world.Translation().GetTranslation(world.Definitions().Translations().Menu)
+			world.Text().Content().Set(signature, text.NewText(msg))
 			world.Text().FontSize().Set(signature, text.NewFontSize(32))
 			world.Text().Break().Set(signature, text.NewBreak(text.BreakNone))
 
@@ -53,14 +55,14 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 			world.Layout().Gap().Set(buttonArea, layout.NewGap(10))
 
 			type Button struct {
-				Text    string
+				Word    translation.PhraseKey
 				OnClick any
 			}
 			buttons := []Button{
-				{"play", scene.NewChangeSceneEvent(definitions.PlayID)},
-				{"settings", scene.NewChangeSceneEvent(definitions.SettingsID)},
-				{"credits", scene.NewChangeSceneEvent(definitions.CreditsID)},
-				{"exit", loop.NewStopEvent()},
+				{world.Definitions().Translations().Play, scene.NewChangeSceneEvent(definitions.PlayID)},
+				{world.Definitions().Translations().Settings, scene.NewChangeSceneEvent(definitions.SettingsID)},
+				{world.Definitions().Translations().Credits, scene.NewChangeSceneEvent(definitions.CreditsID)},
+				{world.Definitions().Translations().Exit, loop.NewStopEvent()},
 			}
 
 			for _, button := range buttons {
@@ -68,7 +70,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 
 				world.Hierarchy().SetParent(btn, buttonArea)
 				world.Inputs().LeftClick().Set(btn, inputs.NewLeftClick(button.OnClick))
-				world.Text().Content().Set(btn, text.NewText(strings.ToUpper(button.Text)))
+				msg := world.Translation().GetTranslation(button.Word)
+				world.Text().Content().Set(btn, text.NewText(strings.ToUpper(msg)))
 			}
 		}
 	})

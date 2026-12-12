@@ -83,7 +83,8 @@ var playConnectPkg = ioc.NewPkg(func(b ioc.Builder) {
 			connectBtn := s.Prototype().Clone(s.Definitions().Hud().Btn)
 			s.Hierarchy().SetParent(connectBtn, buttonArea)
 			s.Inputs().LeftClick().Set(connectBtn, inputs.NewLeftClick(SetIPEvent{Entity: ipInput}))
-			s.Text().Content().Set(connectBtn, text.NewText("CONNECT"))
+			msg := s.Translation().GetTranslation(s.Definitions().Translations().Connect)
+			s.Text().Content().Set(connectBtn, text.NewText(strings.ToUpper(msg)))
 		}
 	})
 })
