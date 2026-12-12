@@ -10,18 +10,16 @@ import (
 	_ "image/png"
 	"os"
 	"path/filepath"
-	"strconv"
-	"strings"
 )
 
-func parseFrameCount(stdout string) (int, error) {
-	for line := range strings.SplitSeq(strings.TrimSpace(stdout), "\n") {
-		if num, err := strconv.Atoi(strings.TrimSpace(line)); err == nil {
-			return num, nil
-		}
-	}
-	return 0, fmt.Errorf("output lacks a framecount number \"%s\"", stdout)
-}
+// func parseFrameCount(stdout string) (int, error) {
+// 	for line := range strings.SplitSeq(strings.TrimSpace(stdout), "\n") {
+// 		if num, err := strconv.Atoi(strings.TrimSpace(line)); err == nil {
+// 			return num, nil
+// 		}
+// 	}
+// 	return 0, fmt.Errorf("output lacks a framecount number \"%s\"", stdout)
+// }
 
 func SpritesheetToGIF(sheetPath, outputPath string, frameCount int) error {
 	file, err := os.Open(filepath.Clean(sheetPath))
