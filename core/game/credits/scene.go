@@ -40,7 +40,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 			world.Transform().Inherit().Set(signature, transform.NewInherit(transform.RelativePos))
 			world.Transform().ParentPivotPoint().Set(signature, transform.NewParentPivotPoint(0, 0, .5))
 
-			world.Text().Content().Set(signature, text.NewText("credits"))
+			msg := world.Translation().GetTranslation(world.Definitions().Translations().Credits)
+			world.Text().Content().Set(signature, text.NewText(msg))
 			world.Text().FontSize().Set(signature, text.NewFontSize(32))
 			world.Text().Break().Set(signature, text.NewBreak(text.BreakNone))
 
@@ -62,7 +63,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 			world.Collider().Collider().Set(draggable, collider.NewCollider(world.Definitions().Assets().SquareCollider))
 			world.Inputs().Drag().Set(draggable, inputs.NewDragComponent(drag.NewDraggable(draggable)))
 
-			world.Text().Content().Set(draggable, text.NewText(strings.ToUpper("drag me")))
+			dragMsg := world.Translation().GetTranslation(world.Definitions().Translations().DragMe)
+			world.Text().Content().Set(draggable, text.NewText(strings.ToUpper(dragMsg)))
 			world.Text().Align().Set(draggable, text.NewAlign(.5, .5))
 			world.Text().FontSize().Set(draggable, text.NewFontSize(15))
 			world.Text().Color().Set(draggable, text.NewColor(mgl32.Vec4{1, 0, 0, 1}))
@@ -73,7 +75,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 			world.Transform().ParentPivotPoint().Set(btn, transform.NewParentPivotPoint(.5, 0, .5))
 
 			world.Inputs().LeftClick().Set(btn, inputs.NewLeftClick(scene.NewChangeSceneEvent(definitions.MainMenuID)))
-			world.Text().Content().Set(btn, text.NewText(strings.ToUpper("return to menu")))
+			returnMsg := world.Translation().GetTranslation(world.Definitions().Translations().ReturnToMenu)
+			world.Text().Content().Set(btn, text.NewText(strings.ToUpper(returnMsg)))
 		}
 	})
 })

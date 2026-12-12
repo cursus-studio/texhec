@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               9            118             15            588
+Go                               9            119             15            594
 Markdown                         1              8              0             27
 -------------------------------------------------------------------------------
-SUM:                            10            126             15            615
+SUM:                            10            127             15            621
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -162,6 +162,11 @@ SUM:                            10            126             15            615
   - `engine/modules/transition.NewTransition`
   - `engine/modules/transition.NewTransitionEvent`
   - `engine/modules/transition.TransitionComponent`
+
+`engine/modules/translation`:
+  - `engine/modules/translation.GetTranslation`
+  - `engine/modules/translation.GetWordKey`
+  - `engine/modules/translation.TypeWord`
 
 `engine/modules/typeregistry/pkg`:
   - `engine/modules/typeregistry/pkg.PkgT`

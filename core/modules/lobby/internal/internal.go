@@ -84,7 +84,7 @@ func NewService(c ioc.Dic) lobby.Service {
 	events.Listen(s.EventsBuilder(), wrapCall(s.onLobbyUpsert, s.OnAddPlayer))
 	events.Listen(s.EventsBuilder(), wrapCall(s.onLobbyUpsert, s.OnRemovePlayer))
 
-	events.Listen(s.EventsBuilder(), wrapCall(s.onLobbyUpsert, s.OnSetPlayerName))
+	events.Listen(s.EventsBuilder(), s.OnSetPlayerName)
 	events.Listen(s.EventsBuilder(), s.OnSetPlayerColor)
 	events.Listen(s.EventsBuilder(), wrapCall(s.onLobbyUpsert, s.OnSetPlayersWallet))
 	events.Listen(s.EventsBuilder(), wrapCall(s.onLobbyUpsert, s.OnAddPlayersUnitEvent))

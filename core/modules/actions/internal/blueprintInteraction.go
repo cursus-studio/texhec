@@ -57,8 +57,13 @@ render:
 			s.Logger().Warn(s.CanDeployBlueprint().Error())
 			continue
 		}
+		cost, ok := s.Economy().Cost().Get(deployableEntity)
+		if !ok {
+			s.Logger().Warn(s.CanDeployBlueprint().Error())
+			continue
+		}
 		btns = append(btns, Button{
-			text:  fmt.Sprintf("%v", name.Name),
+			text:  fmt.Sprintf("%v %d$", name.Name, cost.Cost),
 			event: tile.NewClickBlueprintEvent(deployableEntity),
 		})
 	}

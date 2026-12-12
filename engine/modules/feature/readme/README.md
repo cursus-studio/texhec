@@ -44,7 +44,7 @@ Specialized component for rendering rules for preview field
 ```
 $ go test ./... -bench=.
 PASS
-ok  	engine/modules/feature/test	0.018s
+ok  	engine/modules/feature/test	0.020s
 ```
 ## Lines of code
 ```
@@ -52,10 +52,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              13            215            116           1360
+Go                              13            216            116           1364
 Markdown                         1              6              0             33
 -------------------------------------------------------------------------------
-SUM:                            14            221            116           1393
+SUM:                            14            222            116           1397
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -65,6 +65,7 @@ SUM:                            14            221            116           1393
   - `engine.EventsBuilder`
   - `engine.Feature`
   - `engine.Logger`
+  - `engine.Translation`
   - `engine.World`
 
 `engine/modules/ecs`:
@@ -140,6 +141,10 @@ SUM:                            14            221            116           1393
 
 `engine/modules/loop`:
   - `engine/modules/loop.TickEvent`
+
+`engine/modules/translation`:
+  - `engine/modules/translation.RegisterPhrase`
+  - `engine/modules/translation.TypeWord`
 
 `engine/modules/typeregistry/pkg`:
   - `engine/modules/typeregistry/pkg.PkgT`

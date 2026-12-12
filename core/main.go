@@ -7,6 +7,7 @@ import (
 	"engine/modules/inputs"
 	"engine/modules/loop"
 	"engine/modules/scene"
+	"engine/modules/translation"
 	"errors"
 	"fmt"
 	"os"
@@ -55,6 +56,13 @@ func main() {
 	})
 
 	temporaryInlineSystems := ecs.NewSystemRegister(func() error {
+		{
+			entity, _, ok := world.Translation().Language().GetSingleton()
+			if !ok {
+				entity = world.World().NewEntity()
+			}
+			world.Translation().Language().Set(entity, translation.NewLanguage(world.Definitions().Translations().LangEng))
+		}
 		events.Listen(world.EventsBuilder(), func(e inputs.KeyboardEvent) {
 			if e.Keysym.Sym == sdl.K_q {
 				world.Logger().Info(errors.New("quiting program due to pressing 'Q'"))
@@ -155,6 +163,15 @@ func main() {
 // TODO
 
 // 1. winning condition
-// 2. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned)
-// 3. add texhec buildings
-// 4. add AI
+// 2. render wallet in proper place
+// 3. add tests to feature module for rerender
+// 4. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned, min 2 people game should be required)
+// 5. add texhec buildings
+// 6. add AI
+
+// 1. reactivity like in solid
+// think about signals like in solid.
+// potential use cases:
+// - change of language
+// - removal of connections/players
+// 2. JSON for game objects -> tranlsation for each game object

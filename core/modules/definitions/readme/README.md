@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             46             10            367
+Go                               3             51             10            519
 Markdown                         1              1              0              3
 -------------------------------------------------------------------------------
-SUM:                             4             47             10            370
+SUM:                             4             52             10            522
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -26,6 +26,9 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/game.Deploy`
   - `core/game.GameWorld`
   - `core/game.Lobby`
+
+`core/modules/attack`:
+  - `core/modules/attack.AttackEvent`
 
 `core/modules/definitions`:
   - `core/modules/definitions.AirspaceObstruction`
@@ -54,10 +57,13 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/modules/definitions.Text`
   - `core/modules/definitions.Tiles`
   - `core/modules/definitions.Transitions`
+  - `core/modules/definitions.Translations`
   - `core/modules/definitions.WaterObstruction`
 
 `core/modules/deploy`:
   - `core/modules/deploy.DeployComp`
+  - `core/modules/deploy.DeployEvent`
+  - `core/modules/deploy.DestroyEvent`
   - `core/modules/deploy.NewDeploy`
 
 `core/modules/generation`:
@@ -71,6 +77,9 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/modules/obstruction.Obstruction`
   - `core/modules/obstruction.Obstructions`
   - `core/modules/obstruction.Service`
+
+`core/modules/pathfind`:
+  - `core/modules/pathfind.FindPathEvent`
 
 `core/modules/tile`:
   - `core/modules/tile.Coord`
@@ -170,6 +179,20 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `engine/modules/transition.EasingFunction`
   - `engine/modules/transition.NewEasingFunction`
   - `engine/modules/transition.Progress`
+
+`engine/modules/translation`:
+  - `engine/modules/translation.GetLanguageKey`
+  - `engine/modules/translation.GetWordKey`
+  - `engine/modules/translation.Language`
+  - `engine/modules/translation.LanguageKey`
+  - `engine/modules/translation.NewTranslation`
+  - `engine/modules/translation.Phrase`
+  - `engine/modules/translation.PhraseKey`
+  - `engine/modules/translation.RegisterLanguage`
+  - `engine/modules/translation.RegisterPhrase`
+  - `engine/modules/translation.Service`
+  - `engine/modules/translation.Translation`
+  - `engine/modules/translation.TypeTWord`
 
 ### Third Party
 - `github.com/go-gl/mathgl/mgl32`

@@ -8,6 +8,8 @@ import (
 	"path/filepath"
 )
 
+const zipRootDir = "texhec"
+
 func zipFiles(zipName string, paths ...string) error {
 	// #nosec 304
 	zipOutput, err := os.Create(zipName)
@@ -45,13 +47,13 @@ func zipFiles(zipName string, paths ...string) error {
 					return err
 				}
 
-				return addFileToZip(archive, filePath, relPath, fileInfo)
+				return addFileToZip(archive, filePath, filepath.Join(zipRootDir, relPath), fileInfo)
 			})
 			if err != nil {
 				return fmt.Errorf("failed to walk directory %s: %w", targetPath, err)
 			}
 		} else {
-			relName := filepath.Base(targetPath)
+			relName := filepath.Join(zipRootDir, filepath.Base(targetPath))
 			if err := addFileToZip(archive, targetPath, relName, info); err != nil {
 				return err
 			}

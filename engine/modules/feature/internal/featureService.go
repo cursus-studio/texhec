@@ -4,6 +4,7 @@ import (
 	"engine"
 	"engine/modules/ecs"
 	"engine/modules/feature"
+	"engine/modules/translation"
 	"reflect"
 	"slices"
 
@@ -35,6 +36,10 @@ func NewService(c ioc.Dic) Service {
 	s := ioc.GetServices[*service](c)
 	s.InteractionsService = NewInteractionsService(c)
 	s.FeatureArr = ecs.GetComponentArray[feature.FeatureComponent](s.World())
+
+	for _, feat := range s.Config.features {
+		s.Translation().RegisterPhrase(translation.TypeWord(feat))
+	}
 
 	s.features = make(map[feature.FeatureComponentKey]ecs.AnyComponentArray)
 	s.rules = make(map[feature.RuleKey]feature.AnyRuleService)

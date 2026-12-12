@@ -35,6 +35,7 @@ import (
 	"engine/modules/text"
 	"engine/modules/transform"
 	"engine/modules/transition"
+	"engine/modules/translation"
 	"engine/modules/uuid"
 	"engine/modules/warmup"
 	"engine/modules/window"
@@ -81,6 +82,7 @@ type EngineWorld struct {
 	Text           ioc.Lazy[text.Service]           `inject:""`
 	Transform      ioc.Lazy[transform.Service]      `inject:""`
 	Transition     ioc.Lazy[transition.Service]     `inject:""`
+	Translation    ioc.Lazy[translation.Service]    `inject:""`
 	UUID           ioc.Lazy[uuid.Service]           `inject:""`
 	WarmUp         ioc.Lazy[warmup.Service]         `inject:""`
 	Window         ioc.Lazy[window.Service]         `inject:""`

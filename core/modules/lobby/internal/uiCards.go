@@ -95,12 +95,15 @@ func (s *service) renderPlayerCard(parent ecs.EntityID, playerEntity ecs.EntityI
 	s.newColor(card, formatColor(color.Color), SetPlayerColorInput{playerUUID.ID, swatch})
 
 	if _, ok := s.Player().ActingPlayer().Get(playerEntity); ok {
-		s.newLobbyLabel(card, "YOU", lobbyControlWidth, 22, 16)
+		you := strings.ToUpper(s.Translation().GetTranslation(s.Definitions().Translations().You))
+		s.newLobbyLabel(card, you, lobbyControlWidth, 22, 16)
 	} else if actingConnection, ok := s.Player().ActingConnection().Get(playerEntity); ok {
-		s.newLobbyLabel(card, fmt.Sprintf("CONNECTION: %v", actingConnection.Connection.String()), lobbyControlWidth, 22, 16)
+		connection := strings.ToUpper(s.Translation().GetTranslation(s.Definitions().Translations().Connection))
+		s.newLobbyLabel(card, fmt.Sprintf("%s: %v", connection, actingConnection.Connection.String()), lobbyControlWidth, 22, 16)
 	}
 
-	s.newLobbyButton(card, "REMOVE", lobby.NewRemovePlayerEvent(playerUUID.ID), lobbyControlWidth, lobbyControlHeight)
+	remove := s.Translation().GetTranslation(s.Definitions().Translations().Remove)
+	s.newLobbyButton(card, remove, lobby.NewRemovePlayerEvent(playerUUID.ID), lobbyControlWidth, lobbyControlHeight)
 
 	return card
 }
