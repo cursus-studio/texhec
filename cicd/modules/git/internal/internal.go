@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"strings"
 
 	"github.com/google/go-github/v60/github"
 	"github.com/ogiusek/ioc/v2"
@@ -45,27 +46,31 @@ func (s *service) Stage(directories ...string) error {
 }
 
 func (s *service) ghSetStatus(state git.State, desc string) error {
-	prefix := "::notice::"
-	switch state {
-	case git.Failure, git.Error:
-		prefix = "::error::"
-	}
-	fmt.Printf("%s%s\n", prefix, desc)
-	return nil
+	return s.createStatus(state, desc, "github/cicd")
 }
+
 func (s *service) jenkinsSetStatus(state git.State, desc string) error {
-	ctx := context.Background()
-	token := os.Getenv("TOKEN")
-	owner := os.Getenv("OWNER")
-	repo := os.Getenv("REPO")
-	sha := os.Getenv("GIT_COMMIT")
-	buildURL := os.Getenv("BUILD_URL")
+	return s.createStatus(state, desc, "jenkins/cicd")
+}
+
+func (s *service) createStatus(state git.State, desc, defaultContext string) error {
+	token := os.Getenv("GITHUB_TOKEN")
+	sha := os.Getenv("GITHUB_SHA")
+
 	contextName := os.Getenv("CONTEXT")
+	if contextName == "" {
+		contextName = defaultContext
+	}
+
+	owner, repo, _ := strings.Cut(os.Getenv("GITHUB_REPOSITORY"), "/")
+
+	buildURL := os.Getenv("BUILD_URL")
 
 	if token == "" || owner == "" || repo == "" || sha == "" {
-		return fmt.Errorf("missing required environment variables (TOKEN, OWNER, REPO, or GIT_COMMIT)")
+		return fmt.Errorf("missing required status environment variables")
 	}
 
+	ctx := context.Background()
 	ts := oauth2.StaticTokenSource(&oauth2.Token{AccessToken: token})
 	tc := oauth2.NewClient(ctx, ts)
 	client := github.NewClient(tc)
@@ -78,11 +83,7 @@ func (s *service) jenkinsSetStatus(state git.State, desc string) error {
 	}
 
 	_, _, err := client.Repositories.CreateStatus(ctx, owner, repo, sha, status)
-	if err != nil {
-		return err
-	}
-
-	return nil
+	return err
 }
 
 func (s *service) SetStatus(state git.State, desc string) error {

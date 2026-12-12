@@ -29,10 +29,9 @@ It runs all quality tests only on specific changed files.
 It is functionaly the same as `go run cicd verify` but also uses github status api.
 
 To send changes using github status api it needs ENV variables:
-- `TOKEN`: github access token
-- `OWNER`: repository owner (e.g. `cursus-studio`)
-- `REPO`: repository name (e.g. `texhec`)
-- `GIT_COMMIT`: git hash which status should be updated
+- `GITHUB_TOKEN`: github access token
+- `GITHUB_REPOSITORY`: repository in `owner/name` form (e.g. `cursus-studio/texhec`)
+- `GITHUB_SHA`: git hash which status should be updated
 - `BUILD_URL`: url where this command runs
 - `CONTEXT`: git status key
 
@@ -58,12 +57,12 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              28            323            148           2317
+Go                              28            327            148           2314
 Groovy                           1              5              1             85
 Dockerfile                       1             11             11             77
-Markdown                         4             12              0             39
+Markdown                         4             12              0             38
 -------------------------------------------------------------------------------
-SUM:                            34            351            160           2518
+SUM:                            34            355            160           2514
 -------------------------------------------------------------------------------
 ```
 ## TODO
