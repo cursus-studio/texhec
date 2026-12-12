@@ -503,6 +503,9 @@ func (s *service) Cloud(commitHash string) error {
 			return err
 		}
 	}
+	if err := s.Git().SetStatus(git.Success, "Success"); err != nil {
+		return err
+	}
 	return nil
 }
 

@@ -8,7 +8,6 @@ import (
 	"os"
 	"os/exec"
 	"strings"
-	"time"
 
 	"github.com/google/go-github/v60/github"
 	"github.com/ogiusek/ioc/v2"
@@ -47,104 +46,23 @@ func (s *service) Stage(directories ...string) error {
 }
 
 func (s *service) ghSetStatus(state git.State, desc string) error {
-	token := os.Getenv("GITHUB_TOKEN")
-	sha := os.Getenv("GITHUB_SHA")
-
-	contextName := os.Getenv("CONTEXT")
-	if contextName == "" {
-		contextName = "github/cicd"
-	}
-
-	owner, repo, _ := strings.Cut(os.Getenv("GITHUB_REPOSITORY"), "/")
-	buildURL := os.Getenv("BUILD_URL")
-
-	if token == "" || owner == "" || repo == "" || sha == "" {
-		return fmt.Errorf("missing required status environment variables")
-	}
-
-	ctx := context.Background()
-	ts := oauth2.StaticTokenSource(&oauth2.Token{AccessToken: token})
-	tc := oauth2.NewClient(ctx, ts)
-	client := github.NewClient(tc)
-
-	status, conclusion := checkRunState(state)
-	now := github.Timestamp{Time: time.Now()}
-
-	var existingID *int64
-	runs, _, err := client.Checks.ListCheckRunsForRef(ctx, owner, repo, sha, &github.ListCheckRunsOptions{
-		CheckName:   github.String(contextName),
-		ListOptions: github.ListOptions{PerPage: 1},
-	})
-	if err == nil && runs != nil && len(runs.CheckRuns) > 0 {
-		existingID = runs.CheckRuns[0].ID
-	}
-
-	output := &github.CheckRunOutput{
-		Title:   github.String(contextName),
-		Summary: github.String(desc),
-	}
-
-	if existingID != nil {
-		opts := github.UpdateCheckRunOptions{
-			Name:   contextName,
-			Status: github.String(status),
-			Output: output,
-		}
-		if buildURL != "" {
-			opts.DetailsURL = github.String(buildURL)
-		}
-		if status == "completed" {
-			opts.Conclusion = github.String(conclusion)
-			opts.CompletedAt = &now
-		}
-		_, _, err = client.Checks.UpdateCheckRun(ctx, owner, repo, *existingID, opts)
-		return err
-	}
-
-	opts := github.CreateCheckRunOptions{
-		Name:      contextName,
-		HeadSHA:   sha,
-		Status:    github.String(status),
-		Output:    output,
-		StartedAt: &now,
-	}
-	if buildURL != "" {
-		opts.DetailsURL = github.String(buildURL)
-	}
-	if status == "completed" {
-		opts.Conclusion = github.String(conclusion)
-		opts.CompletedAt = &now
-	}
-	_, _, err = client.Checks.CreateCheckRun(ctx, owner, repo, opts)
-	return err
-}
-
-func checkRunState(state git.State) (status string, conclusion string) {
-	switch state {
-	case git.Success:
-		return "completed", "success"
-	case git.Failure:
-		return "completed", "failure"
-	case git.Error:
-		return "completed", "action_required"
-	case git.Pending:
-		fallthrough
-	default:
-		return "in_progress", ""
-	}
+	return s.createStatus(state, desc, "github/cicd")
 }
 
 func (s *service) jenkinsSetStatus(state git.State, desc string) error {
+	return s.createStatus(state, desc, "jenkins/cicd")
+}
+
+func (s *service) createStatus(state git.State, desc, defaultContext string) error {
 	token := os.Getenv("GITHUB_TOKEN")
 	sha := os.Getenv("GITHUB_SHA")
 
 	contextName := os.Getenv("CONTEXT")
 	if contextName == "" {
-		contextName = "jenkins/cicd"
+		contextName = defaultContext
 	}
 
 	owner, repo, _ := strings.Cut(os.Getenv("GITHUB_REPOSITORY"), "/")
-
 	buildURL := os.Getenv("BUILD_URL")
 
 	if token == "" || owner == "" || repo == "" || sha == "" {
