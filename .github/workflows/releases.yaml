@@ -38,8 +38,16 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-ci-cache-
 
+      - uses: docker/setup-buildx-action@v3
+
       - name: Build CI runner container
-        run: docker build -t ci-runner cicd
+        uses: docker/build-push-action@v6
+        with:
+          context: cicd
+          load: true
+          tags: ci-runner
+          cache-from: type=gha,scope=ci-runner
+          cache-to: type=gha,mode=max,scope=ci-runner
 
       - name: Prepare local cache directory
         run: |

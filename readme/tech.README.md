@@ -8,7 +8,7 @@
 Pick readme for your niche:
 - ### DevOps [CI/CD](/cicd/readme/README.md)
 Contains:
-1. `testing/patching pipeline` which runs locally using `git hooks` (patching for e.g. docs) and in cloud using Jenkins (only testing).
+1. `testing/patching pipeline` which runs locally using `git hooks` (patching for e.g. docs) and in cloud using GitHub Actions or Jenkins (only testing).
 2. `release pipeline` which generates `zip` files to download project on Windows or Linux using `GitHub Actions`
 
 - ### Low-Level [TEXHEC Engine](/engine/readme/README.md)
