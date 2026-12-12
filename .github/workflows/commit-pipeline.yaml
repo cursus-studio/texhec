@@ -3,8 +3,6 @@ name: Commit pipeline
 on:
   push:
     branches: ['**']
-  pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -38,16 +36,12 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Run pipeline
-        run: |
-          compare="${{ github.event.pull_request.base.sha || github.event.before }}"
-          if [ -z "$compare" ] || ! git cat-file -e "$compare^{commit}" 2>/dev/null; then
-            compare=$(git rev-list --max-parents=0 HEAD | tail -1)
-          fi
+      - run: |
           mkdir -p .cache/home && chmod -R 777 .cache
           docker run --rm -u "$(id -u):$(id -g)" \
             -e HOME=/cache/home -e GOCACHE=/cache/go-cache \
             -e GOPATH=/cache/go-path -e GOLANGCI_LINT_CACHE=/cache/golangci-lint \
             -e SET_STATUS=github \
             -v "$(pwd)/.cache:/cache" -v "$(pwd):/app" -w /app \
-            ci-runner go run cicd cloud "$compare"
+            ci-runner go run cicd cloud \
+            "$(git rev-parse --verify '${{ github.event.before }}^{commit}' 2>/dev/null || git rev-list --max-parents=0 HEAD | tail -1)"
