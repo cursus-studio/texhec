@@ -34,8 +34,8 @@ jobs:
           context: cicd
           load: true
           tags: ci-runner
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=ci-runner
+          cache-to: type=gha,mode=max,scope=ci-runner
 
       - env:
           GITHUB_TOKEN: ${{ github.token }}
