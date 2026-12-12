@@ -6,7 +6,7 @@ on:
 
 permissions:
   contents: read
-  statuses: write
+  checks: write
 
 concurrency:
   group: ci-${{ github.ref }}
