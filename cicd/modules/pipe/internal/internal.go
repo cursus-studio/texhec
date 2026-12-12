@@ -12,7 +12,6 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
-	"time"
 
 	"github.com/ogiusek/ioc/v2"
 )
@@ -74,11 +73,11 @@ type service struct {
 func NewService(c ioc.Dic) pipe.Service {
 	s := ioc.GetServices[*service](c)
 	s.hooksDirectory = ".git-hooks"
-	pwd, err := os.Getwd()
-	if err != nil {
-		log.Fatalf("Failed to get current working directory: %v", err)
-	}
-	pwd += "/"
+	// pwd, err := os.Getwd()
+	// if err != nil {
+	// 	log.Fatalf("Failed to get current working directory: %v", err)
+	// }
+	// pwd += "/"
 
 	// pipeline
 	// shaders
@@ -213,107 +212,107 @@ func NewService(c ioc.Dic) pipe.Service {
 		}),
 
 		// assets exports
-		NewStage("Assets Export", func(ctx StageCtx) error {
-			for _, file := range ctx.PxoFiles {
-				fmt.Printf("  checking \"%v\"\n", file)
-				ext := filepath.Ext(file)
-				base := file[:len(file)-len(ext)]
-				base = strings.Replace(base, "src/", "dist/", 1)
-				pxoFile := pwd + file
-
-				if _, err := os.Stat(file); os.IsNotExist(err) {
-					continue
-				}
-
-				if _, err := os.Stat(base + ".png"); os.IsNotExist(err) {
-					return fmt.Errorf("missing PNG asset: %s.png", base)
-				}
-
-				if _, err := os.Stat(base + ".gif"); err == nil {
-					continue
-				}
-
-				//pixelorama --headless --quit -- --framecount $(pwd)/assets/src/backgrounds/1.pxo
-				//#nosec G204
-				countCmd := exec.Command("pixelorama", "--headless", "--quit", "--", "--framecount", pxoFile)
-				out, err := countCmd.CombinedOutput()
-				if err != nil {
-					//#nosec G204
-					boxCmd := exec.Command("box64", "pixelorama", "--headless", "--quit", "--", "--framecount", pxoFile)
-					boxOut, boxErr := boxCmd.CombinedOutput()
-					if boxErr != nil {
-						return fmt.Errorf("failed to get framecount for %s:\n - pixelorama err: %v (out: %q)\n - box64 err: %v (out: %q)",
-							pxoFile, err, string(out), boxErr, string(boxOut))
-					}
-					out = boxOut
-				}
-
-				frames, err := parseFrameCount(string(out))
-				if err != nil {
-					return fmt.Errorf("failed to parse framecount for %s: %w", file, err)
-				}
-
-				if frames > 1 {
-					return fmt.Errorf("missing GIF asset: %s.gif", base)
-				}
-			}
-			return nil
-		}).SetFix(func(ctx StageCtx) error {
-			if len(ctx.PxoFiles) == 0 {
-				return nil
-			}
-			handleFile := func(file string) error {
-				fmt.Printf("  exporting \"%v\"\n", file)
-				ext := filepath.Ext(file)
-				base := file[:len(file)-len(ext)]
-				base = strings.Replace(base, "src/", "dist/", 1)
-
-				if _, err := os.Stat(file); os.IsNotExist(err) {
-					return nil
-				}
-				if err := os.MkdirAll(filepath.Dir(base), 0750); err != nil {
-					return fmt.Errorf("failed to create target directory for %s: %w", file, err)
-				}
-
-				pngFile := pwd + base + ".png"
-				spiteSheetFile := pwd + base + ".spitesheet.png"
-				gifFile := pwd + base + ".gif"
-				defer func() { _ = os.Remove(spiteSheetFile) }()
-				//pixelorama --headless --quit -- --framecount -e -f 1-1 -o $(pwd)/assets/dist/backgrounds/1.png -s -o $(pwd)/assets/dist/backgrounds/1.spritesheet.png $(pwd)/assets/src/backgrounds/1.pxo
-				//#nosec G204
-				cmd := exec.Command("pixelorama", "--headless", "--quit", "--", "--framecount",
-					"-e", "-f 1-1", "-o", pngFile,
-					"-s", "-o", spiteSheetFile,
-					pwd+file)
-
-				out, err := cmd.CombinedOutput()
-				if err != nil {
-					return fmt.Errorf("failed to run command for %s: %s %s", file, string(out), err.Error())
-				}
-				frames, err := parseFrameCount(string(out))
-				if err != nil {
-					return fmt.Errorf("failed to parse command output for %s: %w", file, err)
-				}
-				if frames <= 1 {
-					return nil
-				}
-
-				if err := SpritesheetToGIF(spiteSheetFile, gifFile, frames); err != nil {
-					return err
-				}
-				return nil
-			}
-			for _, file := range ctx.PxoFiles {
-				if err := handleFile(file); err != nil {
-					return err
-				}
-			}
-			time.Sleep(time.Second)
-			if err := s.Git().Stage("assets/dist"); err != nil {
-				return fmt.Errorf("failed to stage file: %v", err.Error())
-			}
-			return nil
-		}),
+		// NewStage("Assets Export", func(ctx StageCtx) error {
+		// 	for _, file := range ctx.PxoFiles {
+		// 		fmt.Printf("  checking \"%v\"\n", file)
+		// 		ext := filepath.Ext(file)
+		// 		base := file[:len(file)-len(ext)]
+		// 		base = strings.Replace(base, "src/", "dist/", 1)
+		// 		pxoFile := pwd + file
+		//
+		// 		if _, err := os.Stat(file); os.IsNotExist(err) {
+		// 			continue
+		// 		}
+		//
+		// 		if _, err := os.Stat(base + ".png"); os.IsNotExist(err) {
+		// 			return fmt.Errorf("missing PNG asset: %s.png", base)
+		// 		}
+		//
+		// 		if _, err := os.Stat(base + ".gif"); err == nil {
+		// 			continue
+		// 		}
+		//
+		// 		//pixelorama --headless --quit -- --framecount $(pwd)/assets/src/backgrounds/1.pxo
+		// 		//#nosec G204
+		// 		countCmd := exec.Command("pixelorama", "--headless", "--quit", "--", "--framecount", pxoFile)
+		// 		out, err := countCmd.CombinedOutput()
+		// 		if err != nil {
+		// 			//#nosec G204
+		// 			boxCmd := exec.Command("box64", "pixelorama", "--headless", "--quit", "--", "--framecount", pxoFile)
+		// 			boxOut, boxErr := boxCmd.CombinedOutput()
+		// 			if boxErr != nil {
+		// 				return fmt.Errorf("failed to get framecount for %s:\n - pixelorama err: %v (out: %q)\n - box64 err: %v (out: %q)",
+		// 					pxoFile, err, string(out), boxErr, string(boxOut))
+		// 			}
+		// 			out = boxOut
+		// 		}
+		//
+		// 		frames, err := parseFrameCount(string(out))
+		// 		if err != nil {
+		// 			return fmt.Errorf("failed to parse framecount for %s: %w", file, err)
+		// 		}
+		//
+		// 		if frames > 1 {
+		// 			return fmt.Errorf("missing GIF asset: %s.gif", base)
+		// 		}
+		// 	}
+		// 	return nil
+		// }).SetFix(func(ctx StageCtx) error {
+		// 	if len(ctx.PxoFiles) == 0 {
+		// 		return nil
+		// 	}
+		// 	handleFile := func(file string) error {
+		// 		fmt.Printf("  exporting \"%v\"\n", file)
+		// 		ext := filepath.Ext(file)
+		// 		base := file[:len(file)-len(ext)]
+		// 		base = strings.Replace(base, "src/", "dist/", 1)
+		//
+		// 		if _, err := os.Stat(file); os.IsNotExist(err) {
+		// 			return nil
+		// 		}
+		// 		if err := os.MkdirAll(filepath.Dir(base), 0750); err != nil {
+		// 			return fmt.Errorf("failed to create target directory for %s: %w", file, err)
+		// 		}
+		//
+		// 		pngFile := pwd + base + ".png"
+		// 		spiteSheetFile := pwd + base + ".spitesheet.png"
+		// 		gifFile := pwd + base + ".gif"
+		// 		defer func() { _ = os.Remove(spiteSheetFile) }()
+		// 		//pixelorama --headless --quit -- --framecount -e -f 1-1 -o $(pwd)/assets/dist/backgrounds/1.png -s -o $(pwd)/assets/dist/backgrounds/1.spritesheet.png $(pwd)/assets/src/backgrounds/1.pxo
+		// 		//#nosec G204
+		// 		cmd := exec.Command("pixelorama", "--headless", "--quit", "--", "--framecount",
+		// 			"-e", "-f 1-1", "-o", pngFile,
+		// 			"-s", "-o", spiteSheetFile,
+		// 			pwd+file)
+		//
+		// 		out, err := cmd.CombinedOutput()
+		// 		if err != nil {
+		// 			return fmt.Errorf("failed to run command for %s: %s %s", file, string(out), err.Error())
+		// 		}
+		// 		frames, err := parseFrameCount(string(out))
+		// 		if err != nil {
+		// 			return fmt.Errorf("failed to parse command output for %s: %w", file, err)
+		// 		}
+		// 		if frames <= 1 {
+		// 			return nil
+		// 		}
+		//
+		// 		if err := SpritesheetToGIF(spiteSheetFile, gifFile, frames); err != nil {
+		// 			return err
+		// 		}
+		// 		return nil
+		// 	}
+		// 	for _, file := range ctx.PxoFiles {
+		// 		if err := handleFile(file); err != nil {
+		// 			return err
+		// 		}
+		// 	}
+		// 	time.Sleep(time.Second)
+		// 	if err := s.Git().Stage("assets/dist"); err != nil {
+		// 		return fmt.Errorf("failed to stage file: %v", err.Error())
+		// 	}
+		// 	return nil
+		// }),
 
 		// docs
 		NewStage("Docs Genaration", func(ctx StageCtx) error {
