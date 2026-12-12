@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"strings"
 
 	"github.com/google/go-github/v60/github"
 	"github.com/ogiusek/ioc/v2"
@@ -44,19 +45,31 @@ func (s *service) Stage(directories ...string) error {
 	return nil
 }
 
-func (s *service) SetStatus(state git.State, desc string) error {
-	ctx := context.Background()
-	token := os.Getenv("TOKEN")
-	owner := os.Getenv("OWNER")
-	repo := os.Getenv("REPO")
-	sha := os.Getenv("GIT_COMMIT")
-	buildURL := os.Getenv("BUILD_URL")
-	contextName := os.Getenv("CONTEXT")
+func (s *service) ghSetStatus(state git.State, desc string) error {
+	return s.createStatus(state, desc, "github/cicd")
+}
 
-	if token == "" || owner == "" || repo == "" || sha == "" {
-		return fmt.Errorf("missing required environment variables (TOKEN, OWNER, REPO, or GIT_COMMIT)")
+func (s *service) jenkinsSetStatus(state git.State, desc string) error {
+	return s.createStatus(state, desc, "jenkins/cicd")
+}
+
+func (s *service) createStatus(state git.State, desc, defaultContext string) error {
+	token := os.Getenv("GITHUB_TOKEN")
+	sha := os.Getenv("GITHUB_SHA")
+
+	contextName := os.Getenv("CONTEXT")
+	if contextName == "" {
+		contextName = defaultContext
 	}
 
+	owner, repo, _ := strings.Cut(os.Getenv("GITHUB_REPOSITORY"), "/")
+	buildURL := os.Getenv("BUILD_URL")
+
+	if token == "" || owner == "" || repo == "" || sha == "" {
+		return fmt.Errorf("missing required status environment variables")
+	}
+
+	ctx := context.Background()
 	ts := oauth2.StaticTokenSource(&oauth2.Token{AccessToken: token})
 	tc := oauth2.NewClient(ctx, ts)
 	client := github.NewClient(tc)
@@ -69,9 +82,17 @@ func (s *service) SetStatus(state git.State, desc string) error {
 	}
 
 	_, _, err := client.Repositories.CreateStatus(ctx, owner, repo, sha, status)
-	if err != nil {
-		return err
-	}
+	return err
+}
 
-	return nil
+func (s *service) SetStatus(state git.State, desc string) error {
+	token := os.Getenv("SET_STATUS")
+	switch token {
+	case "jenkins":
+		return s.jenkinsSetStatus(state, desc)
+	case "github":
+		fallthrough
+	default:
+		return s.ghSetStatus(state, desc)
+	}
 }

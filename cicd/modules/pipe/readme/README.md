@@ -20,9 +20,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               4             64             40            606
+Go                               4             64             40            609
 -------------------------------------------------------------------------------
-SUM:                             4             64             40            606
+SUM:                             4             64             40            609
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -33,6 +33,7 @@ SUM:                             4             64             40            606
   - `cicd/modules/git.Release`
   - `cicd/modules/git.SetStatus`
   - `cicd/modules/git.Stage`
+  - `cicd/modules/git.Success`
   - `cicd/modules/git.Version`
 
 `cicd/modules/pipe`:
