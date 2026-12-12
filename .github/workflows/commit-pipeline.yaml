@@ -40,7 +40,7 @@ jobs:
       - env:
           GITHUB_TOKEN: ${{ github.token }}
           BUILD_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          CONTEXT: ${{ github.workflow }} / ${{ github.job }}
+          CONTEXT: ${{ github.workflow }} / ${{ github.job }} (${{ github.event_name }})
         run: |
           mkdir -p .cache/home && chmod -R 777 .cache
           docker run --rm -u "$(id -u):$(id -g)" \
