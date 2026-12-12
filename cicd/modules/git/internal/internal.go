@@ -45,7 +45,12 @@ func (s *service) Stage(directories ...string) error {
 }
 
 func (s *service) ghSetStatus(state git.State, desc string) error {
-	fmt.Printf("::%s:: %s", state, desc)
+	prefix := "::notice::"
+	switch state {
+	case git.Failure, git.Error:
+		prefix = "::error::"
+	}
+	fmt.Printf("%s%s\n", prefix, desc)
 	return nil
 }
 func (s *service) jenkinsSetStatus(state git.State, desc string) error {

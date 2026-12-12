@@ -417,7 +417,7 @@ func (s *service) Sync() error {
 
 	for _, stage := range s.stages {
 		if stage.Fix != nil {
-			log.Printf("Fix Stage \"%v\"", stage.Name)
+			log.Printf("Fix Stage \"%v\"\n", stage.Name)
 			if err := stage.Fix(ctx); err != nil {
 				return err
 			}
@@ -455,12 +455,12 @@ func (s *service) Fix() error {
 
 	for _, stage := range s.stages {
 		if stage.Fix != nil {
-			log.Printf("Fix Stage \"%v\"", stage.Name)
+			log.Printf("Fix Stage \"%v\"\n", stage.Name)
 			if err := stage.Fix(ctx); err != nil {
 				return err
 			}
 		}
-		log.Printf("Verify Stage \"%v\"", stage.Name)
+		log.Printf("Verify Stage \"%v\"\n", stage.Name)
 		if err := stage.Verify(ctx); err != nil {
 			return err
 		}
@@ -496,7 +496,7 @@ func (s *service) Cloud(commitHash string) error {
 	for _, stage := range s.stages {
 		msg := fmt.Sprintf("Verify Stage \"%v\"", stage.Name)
 		log.Print(msg)
-		if err := s.Git().SetStatus(git.Notice, msg); err != nil {
+		if err := s.Git().SetStatus(git.Pending, msg); err != nil {
 			return err
 		}
 		if err := stage.Verify(ctx); err != nil {
@@ -531,7 +531,7 @@ func (s *service) Verify(commitHash string) error {
 		pxoFiles,
 	)
 	for _, stage := range s.stages {
-		log.Printf("Verify Stage \"%v\"", stage.Name)
+		log.Printf("Verify Stage \"%v\"\n", stage.Name)
 		if err := stage.Verify(ctx); err != nil {
 			return err
 		}
