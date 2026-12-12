@@ -51,6 +51,8 @@ type OnMod = func(EntityID)
 type ComponentArrayListeners interface {
 	OnUpsert(OnMod)
 	OnRemove(OnMod)
+	// is called before upsert and before remove
+	BeforeUnset(OnMod)
 	// is called OnUpsert and OnRemove
 	OnMod(OnMod)
 }

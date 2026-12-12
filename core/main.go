@@ -174,4 +174,5 @@ func main() {
 // potential use cases:
 // - change of language
 // - removal of connections/players
+// - player connection removal or connection removal
 // 2. JSON for game objects -> tranlsation for each game object
