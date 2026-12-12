@@ -48,8 +48,7 @@ func (s *service) UpdateObstructionGridBeforeGet() {
 		aabb := obstruction.NewAABB(pos, size)
 		for _, coords := range aabb.Tiles {
 			data, ok := s.Obstruction().Grid().CoordsData(coords)
-			if !ok {
-				s.Logger().Log(tile.ErrInvalidPosition)
+			if !ok { // we do not update removed positions
 				continue
 			}
 			data.Component.SetTile(data.Index, data.Component.GetTile(data.Index)&^obstructionComp.Obstruction)

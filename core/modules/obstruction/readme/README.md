@@ -6,7 +6,7 @@ defines how obstruction map is stored and accessed
 ```
 $ go test ./... -bench=.
 PASS
-ok  	core/modules/obstruction/test	0.037s
+ok  	core/modules/obstruction/test	0.014s
 ```
 ## Lines of code
 ```
@@ -14,9 +14,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               6             56             11            317
+Go                               6             56             11            316
 -------------------------------------------------------------------------------
-SUM:                             6             56             11            317
+SUM:                             6             56             11            316
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
