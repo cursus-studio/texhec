@@ -29,7 +29,7 @@ SUM:                             4             64             40            606
 `cicd/modules/git`:
   - `cicd/modules/git.DiffCompare`
   - `cicd/modules/git.DiffNotCommited`
-  - `cicd/modules/git.Pending`
+  - `cicd/modules/git.Notice`
   - `cicd/modules/git.Release`
   - `cicd/modules/git.SetStatus`
   - `cicd/modules/git.Stage`

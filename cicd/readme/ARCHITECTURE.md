@@ -1,7 +1,7 @@
 This project is responsible for code quality and commit history.
 
 ### Hosting
-Hosted on Rasperry Pi and uses prometheus and grafana for monitoring.
+Hosted on GitHub Actions and Jenkins on rasperry PI. Pushes and pull requests run the quality pipeline.
 
 ### Commands
 CI/CD tool these commands:
@@ -23,7 +23,8 @@ It runs all quality tests only on specific changed files.
 - #### `go run cicd cloud $compared-commit-hash`
 `$compared-commit-hash` - By default only not commited changed are tested. In CI-CD pipeline previous successful commit is used here.
 
-It is effectively the save as `go run cicd verify` but also uses github status api.
+It is functionaly the same as `go run cicd verify` but also uses github status api.
+
 To send changes using github status api it needs ENV variables:
 - `TOKEN`: github access token
 - `OWNER`: repository owner (e.g. `cursus-studio`)

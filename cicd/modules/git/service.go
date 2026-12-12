@@ -4,10 +4,8 @@ package git
 type State string
 
 const (
-	Pending State = "pending"
-	Success State = "success"
-	Failure State = "failure"
-	Error   State = "error"
+	Notice State = "notice"
+	Error  State = "error"
 )
 
 // each method returns modules

@@ -4,7 +4,7 @@
 This project is responsible for code quality and commit history.
 
 ### Hosting
-Hosted on Rasperry Pi and uses prometheus and grafana for monitoring.
+Hosted on GitHub Actions and Jenkins on rasperry PI. Pushes and pull requests run the quality pipeline.
 
 ### Commands
 CI/CD tool these commands:
@@ -26,7 +26,8 @@ It runs all quality tests only on specific changed files.
 - #### `go run cicd cloud $compared-commit-hash`
 `$compared-commit-hash` - By default only not commited changed are tested. In CI-CD pipeline previous successful commit is used here.
 
-It is effectively the save as `go run cicd verify` but also uses github status api.
+It is functionaly the same as `go run cicd verify` but also uses github status api.
+
 To send changes using github status api it needs ENV variables:
 - `TOKEN`: github access token
 - `OWNER`: repository owner (e.g. `cursus-studio`)
@@ -57,12 +58,12 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              28            322            148           2297
-Groovy                           1              5              1             84
+Go                              28            323            148           2310
+Groovy                           1              5              1             85
 Dockerfile                       1             11             11             77
-Markdown                         4             11              0             39
+Markdown                         4             12              0             39
 -------------------------------------------------------------------------------
-SUM:                            34            349            160           2497
+SUM:                            34            351            160           2511
 -------------------------------------------------------------------------------
 ```
 ## TODO

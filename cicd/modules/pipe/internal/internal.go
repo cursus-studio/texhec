@@ -496,7 +496,7 @@ func (s *service) Cloud(commitHash string) error {
 	for _, stage := range s.stages {
 		msg := fmt.Sprintf("Verify Stage \"%v\"", stage.Name)
 		log.Print(msg)
-		if err := s.Git().SetStatus(git.Pending, msg); err != nil {
+		if err := s.Git().SetStatus(git.Notice, msg); err != nil {
 			return err
 		}
 		if err := stage.Verify(ctx); err != nil {

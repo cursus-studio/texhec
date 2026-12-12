@@ -12,6 +12,7 @@ pipeline {
     }
     environment {
         BUTLER_API_KEY = credentials('BUTLER_API_KEY')
+        SET_STATUS = 'jenkins'
         CONTEXT = 'jenkins/cicd'
         OWNER = 'cursus-studio'
         REPO = 'texhec'

@@ -44,7 +44,11 @@ func (s *service) Stage(directories ...string) error {
 	return nil
 }
 
-func (s *service) SetStatus(state git.State, desc string) error {
+func (s *service) ghSetStatus(state git.State, desc string) error {
+	fmt.Printf("::%s:: %s", state, desc)
+	return nil
+}
+func (s *service) jenkinsSetStatus(state git.State, desc string) error {
 	ctx := context.Background()
 	token := os.Getenv("TOKEN")
 	owner := os.Getenv("OWNER")
@@ -74,4 +78,16 @@ func (s *service) SetStatus(state git.State, desc string) error {
 	}
 
 	return nil
+}
+
+func (s *service) SetStatus(state git.State, desc string) error {
+	token := os.Getenv("SET_STATUS")
+	switch token {
+	case "jenkins":
+		return s.jenkinsSetStatus(state, desc)
+	case "github":
+		fallthrough
+	default:
+		return s.ghSetStatus(state, desc)
+	}
 }
