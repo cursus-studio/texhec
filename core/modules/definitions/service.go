@@ -151,5 +151,5 @@ type Objects struct {
 	HouseT3 ecs.EntityID `path:"constructs/houseT3.png" name:"house t3" object:"construct" obstruction:"lowland" size:"3x3" cost:"3000" health:"300"`
 	HouseT4 ecs.EntityID `path:"constructs/houseT4.png" name:"house t4" object:"construct" obstruction:"lowland" size:"4x4" cost:"4000" health:"400" factory:"400"`
 
-	Tank ecs.EntityID `path:"units/tank.png" name:"tank" object:"unit" obstruction:"lowland" speed:"2" deployReach:"1" cost:"200" health:"20" damage:"10" attackReach:"3"`
+	Tank ecs.EntityID `path:"units/tank.png" name:"tank" object:"unit" obstruction:"lowland" speed:"0.25s" deployReach:"1" cost:"200" health:"20" damage:"10" attackReach:"3"`
 }

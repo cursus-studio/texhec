@@ -31,8 +31,15 @@ func TestTilesWithinReach(t *testing.T) {
 		s.getTilesWithinReach(tile.NewPos(0, 0), tile.NewSize(1, 1), 1),
 	)
 	s.ExpectTilesWithinReach(t,
-		// no result for not fixed position
-		[]grid.Coords{},
+		// not fixed position snaps to the nearest tile
+		[]grid.Coords{
+			// -+-
+			// +X+
+			// -+-
+			grid.NewCoords(-1, 0),
+			grid.NewCoords(0, -1), grid.NewCoords(1, 0),
+			grid.NewCoords(0, 1),
+		},
 		s.getTilesWithinReach(tile.NewPos(.5, .5), tile.NewSize(1, 1), 1),
 	)
 	s.ExpectTilesWithinReach(t,

@@ -157,7 +157,7 @@ func main() {
 
 	world.Logger().Info(errors.New("initialized engine"))
 	runtime.LockOSThread()
-	world.Loop().Run(loop.NewConfigureEvent(60, 1))
+	world.Loop().Run(loop.NewConfigureEvent(60, 10))
 }
 
 // TODO

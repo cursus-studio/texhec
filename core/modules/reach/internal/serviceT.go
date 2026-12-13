@@ -75,10 +75,7 @@ func (s *serviceT[Component]) TilesFrom(
 	if reach.Reach == 0 {
 		return nil
 	}
-	start, aligned := pos.Aligned()
-	if !aligned {
-		return nil
-	}
+	start, _ := pos.Aligned()
 	r := grid.Coord(math.Sqrt(float64(reach.Reach)))
 
 	min := grid.NewCoords(start.X-r, start.Y-r)

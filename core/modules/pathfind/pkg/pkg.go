@@ -12,24 +12,23 @@ import (
 	netsyncpkg "engine/modules/netsync/pkg"
 	relationpkg "engine/modules/relation/pkg"
 	typeregistrypkg "engine/modules/typeregistry/pkg"
-	"fmt"
-	"strconv"
+	"time"
 
 	"github.com/ogiusek/ioc/v2"
 )
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
+		typeregistrypkg.PkgT[pathfind.NextTileTargetComponent],
 		typeregistrypkg.PkgT[pathfind.TargetComponent],
 		typeregistrypkg.PkgT[pathfind.SpeedComponent],
-		typeregistrypkg.PkgT[pathfind.StepComponent],
 
 		typeregistrypkg.PkgT[pathfind.FindPathEvent],
 
 		featurepkg.FeatureComponentPkg[pathfind.TargetComponent],
 
+		netsyncpkg.ComponentPkg[pathfind.NextTileTargetComponent],
 		netsyncpkg.ComponentPkg[pathfind.TargetComponent],
-		netsyncpkg.ComponentPkg[pathfind.StepComponent],
 		netsyncpkg.EventPkg[pathfind.FindPathEvent],
 
 		relationpkg.MapRelationPkg(
@@ -61,17 +60,12 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	ioc.Wrap(b, func(c ioc.Dic, b entityregistry.Service) {
 		world := ioc.Get[game.GameWorld](c)
 		b.Register("speed", func(entity ecs.EntityID, structTagValue string) {
-			v, err := strconv.Atoi(structTagValue)
+			v, err := time.ParseDuration(structTagValue)
 			if err != nil {
 				world.Logger().Log(err)
 				return
 			}
-			speed := pathfind.NewSpeed(v)
-			if int(speed.InvSpeed) != v {
-				world.Logger().Log(fmt.Errorf("speed has to be clamped between 0 and 255"))
-				return
-			}
-			world.Pathfind().Speed().Set(entity, speed)
+			world.Pathfind().Speed().Set(entity, pathfind.NewSpeed(v))
 		})
 	})
 })
