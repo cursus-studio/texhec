@@ -44,7 +44,7 @@ func (pq *PriorityQueue) Pop() any {
 }
 
 func heuristic(a, b grid.Coords) int {
-	return abs(int(a.X-b.X)) + abs(int(a.Y-b.Y))
+	return abs(int(a.X)-int(b.X)) + abs(int(a.Y)-int(b.Y))
 }
 
 func (s *service) findPath(
