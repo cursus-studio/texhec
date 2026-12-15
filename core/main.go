@@ -176,8 +176,3 @@ func main() {
 // - removal of connections/players
 // - player connection removal or connection removal
 // 2. JSON for game objects -> tranlsation for each game object
-
-// PR:
-// - added warning when relation index could be stealed
-// - stopped using prototype for uuid to ensure it isn't stolen
-// git commit -m "added warning when relation index is duplicated, stopped using prototype for uuid to ensure there won't be uuid duplicate, modified ecs remove: re-ordered removal liteners, in prototype started using transations to ensure all listeners trigger at the same time, added placeholder win module"
