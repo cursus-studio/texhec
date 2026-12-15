@@ -29,11 +29,11 @@ SUM:                             7            136             36            770
   - `core/modules/definitions.Assets`
   - `core/modules/definitions.AwaitingHost`
   - `core/modules/definitions.Blank`
+  - `core/modules/definitions.Brain`
   - `core/modules/definitions.Btn`
   - `core/modules/definitions.CenterChunkGenerator`
   - `core/modules/definitions.Closed`
   - `core/modules/definitions.Connection`
-  - `core/modules/definitions.Farm`
   - `core/modules/definitions.Generate`
   - `core/modules/definitions.Hud`
   - `core/modules/definitions.Input`

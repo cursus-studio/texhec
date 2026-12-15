@@ -1,0 +1,91 @@
+package internal
+
+import (
+	"core/game"
+	"core/modules/win"
+	"engine/modules/ecs"
+	"engine/modules/inputs"
+	"engine/modules/text"
+	"fmt"
+
+	"github.com/ogiusek/ioc/v2"
+)
+
+type service struct {
+	game.GameWorld `inject:""`
+
+	brain       ecs.ComponentArray[win.BrainComponent]
+	playerBrain ecs.ComponentArray[win.PlayerBrainComponent]
+}
+
+func NewService(c ioc.Dic) win.Service {
+	s := ioc.GetServices[*service](c)
+
+	s.brain = ecs.GetComponentArray[win.BrainComponent](s.World())
+	s.playerBrain = ecs.GetComponentArray[win.PlayerBrainComponent](s.World())
+
+	s.Brain().OnUpsert(s.AddBrain)
+	s.Brain().BeforeUnset(s.EliminateOwner)
+
+	return s
+}
+
+func (s *service) Register() error {
+	// - on tick
+	// - render model, won or lost and exit btn
+	// - if there is only one owner for all units
+	return nil
+}
+
+func (s *service) Brain() ecs.ComponentArray[win.BrainComponent]             { return s.brain }
+func (s *service) PlayerBrain() ecs.ComponentArray[win.PlayerBrainComponent] { return s.playerBrain }
+
+func (s *service) PlayersLeft() []ecs.EntityID { return s.PlayerBrain().GetEntities() }
+
+func (s *service) AddBrain(object ecs.EntityID) {
+	objUUID, ok := s.UUID().UUID().Get(object)
+	if !ok {
+		return
+	}
+	owner, ok := s.Player().Owner().Get(object)
+	if !ok {
+		return
+	}
+	s.PlayerBrain().Set(owner, win.NewPlayerBrain(objUUID.ID))
+}
+func (s *service) EliminatePlayer(player ecs.EntityID) {
+	s.PlayerBrain().Remove(player)
+	playersLeft := s.PlayersLeft()
+	s.Logger().Info(fmt.Errorf("left %v", playersLeft))
+	if len(playersLeft) != 1 {
+		return
+	}
+	// mark a winner
+	winner := playersLeft[0]
+	name, _ := s.Player().Name().Get(winner)
+
+	// temporary way to display it
+	type Button struct {
+		text  string
+		event any
+	}
+	btns := []Button{
+		{text: fmt.Sprintf("\"%v\" won", name.Name)},
+	}
+	for _, p := range s.Ui().ShowMenu() {
+		for _, btn := range btns {
+			btnEntity := s.Prototype().Clone(s.Definitions().Hud().Btn)
+			s.Inputs().LeftClick().Set(btnEntity, inputs.NewLeftClick(btn.event))
+			s.Hierarchy().SetParent(btnEntity, p)
+			s.Text().Content().Set(btnEntity, text.NewText(btn.text))
+		}
+	}
+}
+func (s *service) EliminateOwner(object ecs.EntityID) {
+	owner, ok := s.Player().Owner().Get(object)
+	s.Logger().Info(fmt.Errorf("attempting to eliminate %v and %v %t", object, owner, ok))
+	if !ok {
+		return
+	}
+	s.Win().EliminatePlayer(owner)
+}

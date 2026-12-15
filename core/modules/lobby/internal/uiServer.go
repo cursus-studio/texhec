@@ -34,7 +34,7 @@ func (s *service) setupServerLobbyVariables() {
 	s.NetSync().Clients().Set(hostEntity, netsync.ClientsComponent{})
 	s.Seed().Seed().Set(hostEntity, seed.NewSeed(seed.New(21377137))) // seed.NewSeed(seed.New(s.Clock().Now().UnixNano()))
 	s.PlayersInitials().Set(hostEntity, s.NewPlayersInitials(economy.NewWallet(10), []ecs.EntityID{
-		s.Definitions().Objects().Farm,
+		s.Definitions().Objects().Brain,
 		s.Definitions().Objects().Tank,
 	}))
 	s.Generation().Generator().Set(hostEntity, generation.NewGenerator(definitions.CenterChunkGenerator))

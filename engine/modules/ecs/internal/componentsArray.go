@@ -132,6 +132,35 @@ func (c *componentArray[Component]) Remove(entity ecstypes.EntityID) {
 	}
 }
 
+func (c *componentArray[Component]) CallRemoveListener(entity ecstypes.EntityID) {
+	if _, ok := c.components.Get(entity); !ok {
+		return
+	}
+	for _, onMod := range c.beforeUnset {
+		onMod(entity)
+	}
+}
+func (c *componentArray[Component]) RawRemove(entity ecstypes.EntityID) {
+	if _, ok := c.components.Get(entity); !ok {
+		return
+	}
+	c.components.Remove(entity)
+	if c.preparingBulk {
+		c.bulkRemove = append(c.bulkRemove, entity)
+	} else {
+		for _, onMod := range c.onRemove {
+			onMod(entity)
+		}
+	}
+	for _, dirtySet := range c.dirtySets.Get() {
+		if !dirtySet.Ok() {
+			c.dirtySets.RemoveElements(dirtySet)
+			continue
+		}
+		dirtySet.Dirty(entity)
+	}
+}
+
 func (c *componentArray[Component]) Get(entity ecstypes.EntityID) (Component, bool) {
 	for _, beforeGet := range c.beforeGets {
 		beforeGet()

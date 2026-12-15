@@ -1,14 +1,17 @@
 package onetokey
 
 import (
+	"engine"
 	"engine/modules/datastructures"
 	"engine/modules/ecs"
 	"engine/modules/relation"
+
+	"github.com/ogiusek/ioc/v2"
 )
 
 type mapRelation[IndexType comparable] struct {
-	world    ecs.World
-	dirtySet ecs.DirtySet
+	engine.EngineWorld `inject:""`
+	dirtySet           ecs.DirtySet
 
 	entities datastructures.SparseArray[ecs.EntityID, IndexType]
 	indices  map[IndexType]ecs.EntityID
@@ -17,21 +20,27 @@ type mapRelation[IndexType comparable] struct {
 }
 
 func NewMapIndex[IndexType comparable](
-	w ecs.World,
+	c ioc.Dic,
 	dirtySet func(ecs.World) ecs.DirtySet,
-	componentIndex func(ecs.EntityID) (IndexType, bool),
+	componentIndex func(ecs.World) func(ecs.EntityID) (IndexType, bool),
 ) relation.Service[IndexType] {
-	indexGlobal := &mapRelation[IndexType]{
-		world:    w,
-		dirtySet: dirtySet(w),
+	indexGlobal := ioc.GetServices[*mapRelation[IndexType]](c)
+	indexGlobal.dirtySet = dirtySet(indexGlobal.World())
 
-		entities: datastructures.NewSparseArray[ecs.EntityID, IndexType](),
-		indices:  make(map[IndexType]ecs.EntityID),
+	indexGlobal.entities = datastructures.NewSparseArray[ecs.EntityID, IndexType]()
+	indexGlobal.indices = make(map[IndexType]ecs.EntityID)
 
-		componentIndex: componentIndex,
-	}
+	indexGlobal.componentIndex = componentIndex(indexGlobal.World())
 
 	return indexGlobal
+}
+
+func (i *mapRelation[IndexType]) SetIndex(indexType IndexType, entity ecs.EntityID) {
+	if _, ok := i.indices[indexType]; ok {
+		i.Logger().Warn(relation.ErrDuplicate)
+		return
+	}
+	i.indices[indexType] = entity
 }
 
 func (i *mapRelation[IndexType]) Get(index IndexType) (ecs.EntityID, bool) {
@@ -46,7 +55,7 @@ func (i *mapRelation[IndexType]) Get(index IndexType) (ecs.EntityID, bool) {
 		}
 
 		i.entities.Set(entity, indexType)
-		i.indices[indexType] = entity
+		i.SetIndex(indexType, entity)
 	}
 	entity, ok := i.indices[index]
 	return entity, ok
@@ -58,7 +67,7 @@ func (i *mapRelation[IndexType]) Upsert(ei []ecs.EntityID) {
 		if !ok {
 			continue
 		}
-		i.indices[indexType] = entity
+		i.SetIndex(indexType, entity)
 	}
 }
 

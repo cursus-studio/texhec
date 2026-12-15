@@ -1,6 +1,7 @@
 package uuidpkg
 
 import (
+	codecpkg "engine/modules/codec/pkg"
 	"engine/modules/ecs"
 	relationpkg "engine/modules/relation/pkg"
 	typeregistrypkg "engine/modules/typeregistry/pkg"
@@ -13,7 +14,7 @@ import (
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
 		typeregistrypkg.PkgT[uuid.UUID],
-		typeregistrypkg.PkgT[uuid.UUIDComponent],
+		codecpkg.PkgT[uuid.UUIDComponent],
 		typeregistrypkg.PkgT[internal.SeededUUID],
 		relationpkg.MapRelationPkg(
 			func(w ecs.World) ecs.DirtySet {

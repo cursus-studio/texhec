@@ -145,11 +145,11 @@ type Tiles struct {
 }
 
 type Objects struct {
-	Farm    ecs.EntityID `path:"constructs/farm.png" name:"farm" object:"construct" obstruction:"lowland" size:"2x2" deployReach:"3" cost:"100" health:"30" factory:"10"`
-	HouseT1 ecs.EntityID `path:"constructs/houseT1.png" name:"house t1" object:"construct" obstruction:"lowland" size:"1x1" cost:"100" health:"100"`
-	HouseT2 ecs.EntityID `path:"constructs/houseT2.png" name:"house t2" object:"construct" obstruction:"lowland" size:"2x2" cost:"2000" health:"200"`
-	HouseT3 ecs.EntityID `path:"constructs/houseT3.png" name:"house t3" object:"construct" obstruction:"lowland" size:"3x3" cost:"3000" health:"300"`
-	HouseT4 ecs.EntityID `path:"constructs/houseT4.png" name:"house t4" object:"construct" obstruction:"lowland" size:"4x4" cost:"4000" health:"400" factory:"400"`
+	Brain   ecs.EntityID `path:"objects/farm.png" name:"brain" object:"construct" obstruction:"lowland" size:"2x2" deployReach:"3" health:"1000" factory:"100" brain:""`
+	HouseT1 ecs.EntityID `path:"objects/houseT1.png" name:"house t1" object:"construct" obstruction:"lowland" size:"1x1" cost:"100" health:"100"`
+	HouseT2 ecs.EntityID `path:"objects/houseT2.png" name:"house t2" object:"construct" obstruction:"lowland" size:"2x2" cost:"2000" health:"200"`
+	HouseT3 ecs.EntityID `path:"objects/houseT3.png" name:"house t3" object:"construct" obstruction:"lowland" size:"3x3" cost:"3000" health:"300" factory:"100"`
+	HouseT4 ecs.EntityID `path:"objects/houseT4.png" name:"house t4" object:"construct" obstruction:"lowland" size:"4x4" cost:"500" health:"100" factory:"20"`
 
-	Tank ecs.EntityID `path:"units/tank.png" name:"tank" object:"unit" obstruction:"lowland" speed:"0.25s" deployReach:"1" cost:"200" health:"20" damage:"10" attackReach:"3"`
+	Tank ecs.EntityID `path:"objects/tank.png" name:"tank" object:"unit" obstruction:"lowland" speed:"0.25s" deployReach:"1" cost:"200" health:"20" damage:"10" attackReach:"3"`
 }

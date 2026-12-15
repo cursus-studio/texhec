@@ -22,6 +22,7 @@ import (
 	settingspkg "core/modules/settings/pkg"
 	tilepkg "core/modules/tile/pkg"
 	uipkg "core/modules/ui/pkg"
+	winpkg "core/modules/win/pkg"
 	enginepkg "engine/pkg"
 
 	"github.com/ogiusek/ioc/v2"
@@ -47,6 +48,7 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 		settingspkg.Pkg,
 		tilepkg.Pkg,
 		uipkg.Pkg,
+		winpkg.Pkg,
 
 		game.Pkg,
 		creditsscene.Pkg,

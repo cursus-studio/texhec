@@ -8,12 +8,17 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               8             49              1            266
+Go                               8             52              1            272
 -------------------------------------------------------------------------------
-SUM:                             8             49              1            266
+SUM:                             8             52              1            272
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
+`engine`:
+  - `engine.EngineWorld`
+  - `engine.Logger`
+  - `engine.World`
+
 `engine/modules/datastructures`:
   - `engine/modules/datastructures.NewSparseArray`
   - `engine/modules/datastructures.SparseArray`
@@ -24,6 +29,7 @@ SUM:                             8             49              1            266
   - `engine/modules/ecs.World`
 
 `engine/modules/relation`:
+  - `engine/modules/relation.ErrDuplicate`
   - `engine/modules/relation.Get`
   - `engine/modules/relation.Service`
 

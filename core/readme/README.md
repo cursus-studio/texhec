@@ -29,6 +29,7 @@ Map scale preview:
 - [settings](/core/modules/settings/readme/README.md)
 - [tile](/core/modules/tile/readme/README.md)
 - [ui](/core/modules/ui/readme/README.md)
+- [win](/core/modules/win/readme/README.md)
 
 ## Challenges
 Challenge of this project is to create evolving foundation (`engine`) on which
@@ -40,11 +41,11 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              93           1226            364           7595
+Go                              96           1251            374           7718
 Markdown                        17             25              0            154
 GLSL                             3             31              2            112
 -------------------------------------------------------------------------------
-SUM:                           113           1282            366           7861
+SUM:                           116           1307            376           7984
 -------------------------------------------------------------------------------
 ```
 ## Dependencies

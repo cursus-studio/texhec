@@ -215,26 +215,26 @@ goos: linux
 goarch: amd64
 pkg: engine/modules/ecs/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkDirtySetDirty-8               	100000000	        11.92 ns/op
-BenchmarkDirtySetDirtyInversed-8       	128516152	        10.20 ns/op
-BenchmarkDirtySetGet-8                 	344323615	         3.361 ns/op
-BenchmarkDirtySetDirtyAndGet-8         	170248729	         7.112 ns/op
-BenchmarkDirtySetDirtyAnd1Get-8        	129692604	        10.22 ns/op
-Benchmark4SavesWith7Systems-8          	28748168	        42.56 ns/op
-Benchmark16SavesWith7Systems-8         	 6838986	       180.9 ns/op
-Benchmark256SavesWith7Systems-8        	  455276	      2749 ns/op
-Benchmark4096SavesWith7Systems-8       	   28282	     41889 ns/op
-Benchmark16384SavesWith7Systems-8      	    7208	    167546 ns/op
-Benchmark65536SavesWith7Systems-8      	    1790	    702494 ns/op
-Benchmark262144SavesWith7Systems-8     	     428	   2678780 ns/op
-BenchmarkGetComponent-8                	82610200	        14.63 ns/op
-BenchmarkCreateComponents-8            	42629895	        37.97 ns/op
-BenchmarkUpdateComponents-8            	100000000	        10.69 ns/op
-BenchmarkRemoveComponent-8             	  109952	    117776 ns/op
-BenchmarkRemoveEntityWithComponent-8   	  112836	    124237 ns/op
-BenchmarkRemoveEntity-8                	72208213	        18.49 ns/op
+BenchmarkDirtySetDirty-8               	162748947	         8.323 ns/op
+BenchmarkDirtySetDirtyInversed-8       	193585740	         8.373 ns/op
+BenchmarkDirtySetGet-8                 	344928057	         3.441 ns/op
+BenchmarkDirtySetDirtyAndGet-8         	166767652	         7.241 ns/op
+BenchmarkDirtySetDirtyAnd1Get-8        	149416459	         9.046 ns/op
+Benchmark4SavesWith7Systems-8          	29408060	        43.11 ns/op
+Benchmark16SavesWith7Systems-8         	 6627525	       182.9 ns/op
+Benchmark256SavesWith7Systems-8        	  460155	      2765 ns/op
+Benchmark4096SavesWith7Systems-8       	   27727	     42730 ns/op
+Benchmark16384SavesWith7Systems-8      	    7210	    173613 ns/op
+Benchmark65536SavesWith7Systems-8      	    1798	    689605 ns/op
+Benchmark262144SavesWith7Systems-8     	     435	   2716629 ns/op
+BenchmarkGetComponent-8                	73426294	        14.58 ns/op
+BenchmarkCreateComponents-8            	43265059	        26.64 ns/op
+BenchmarkUpdateComponents-8            	100000000	        10.63 ns/op
+BenchmarkRemoveComponent-8             	  107082	    116918 ns/op
+BenchmarkRemoveEntityWithComponent-8   	  112143	    125362 ns/op
+BenchmarkRemoveEntity-8                	68868361	        17.10 ns/op
 PASS
-ok  	engine/modules/ecs/test	58.524s
+ok  	engine/modules/ecs/test	57.648s
 ```
 ## Lines of code
 ```
@@ -242,10 +242,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              13            222             46            969
+Go                              13            224             46           1002
 Markdown                         1             45              0            162
 -------------------------------------------------------------------------------
-SUM:                            14            267             46           1131
+SUM:                            14            269             46           1164
 -------------------------------------------------------------------------------
 ```
 ## Dependencies

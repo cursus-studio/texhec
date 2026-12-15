@@ -37,9 +37,15 @@ func (s *service) Clone(cloned ecs.EntityID) ecs.EntityID {
 
 func (s *service) CloneTo(cloned, clone ecs.EntityID) {
 	for _, arr := range s.arrays {
+		arr.PrepareBulk()
+	}
+	for _, arr := range s.arrays {
 		if comp, ok := arr.GetAny(cloned); ok {
 			arr.SetAny(clone, comp)
 		}
+	}
+	for _, arr := range s.arrays {
+		arr.CommitBulk()
 	}
 	events.Emit(s.Events(), prototype.NewCloneEvent(cloned, clone))
 }

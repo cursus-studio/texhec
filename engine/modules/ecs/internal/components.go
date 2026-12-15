@@ -59,6 +59,8 @@ func newComponents() *componentsImpl {
 type arraysSharedInterface interface {
 	ecstypes.AnyComponentArray
 	// this adds listeners for change and remove
+	CallRemoveListener(ecstypes.EntityID)
+	RawRemove(ecstypes.EntityID)
 }
 
 type componentsStorage struct {

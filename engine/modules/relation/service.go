@@ -3,6 +3,11 @@ package relation
 
 import (
 	"engine/modules/ecs"
+	"errors"
+)
+
+var (
+	ErrDuplicate error = errors.New("relation:second entity got the same index, keeping first entity and ignoring second")
 )
 
 type Service[Key any] interface {
