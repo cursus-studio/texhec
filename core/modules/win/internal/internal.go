@@ -27,6 +27,8 @@ func NewService(c ioc.Dic) win.Service {
 	s.Brain().OnUpsert(s.AddBrain)
 	s.Brain().BeforeUnset(s.EliminateOwner)
 
+	s.PlayerBrain().OnUpsert(s.AddPlayerBrain)
+
 	return s
 }
 
@@ -42,6 +44,14 @@ func (s *service) PlayerBrain() ecs.ComponentArray[win.PlayerBrainComponent] { r
 
 func (s *service) PlayersLeft() []ecs.EntityID { return s.PlayerBrain().GetEntities() }
 
+func (s *service) AddPlayerBrain(player ecs.EntityID) {
+	playerBrain, _ := s.PlayerBrain().Get(player)
+	obj, ok := s.UUID().Entity(playerBrain.Brain)
+	if !ok {
+		return
+	}
+	s.Brain().Set(obj, win.NewBrain())
+}
 func (s *service) AddBrain(object ecs.EntityID) {
 	objUUID, ok := s.UUID().UUID().Get(object)
 	if !ok {
@@ -56,7 +66,6 @@ func (s *service) AddBrain(object ecs.EntityID) {
 func (s *service) EliminatePlayer(player ecs.EntityID) {
 	s.PlayerBrain().Remove(player)
 	playersLeft := s.PlayersLeft()
-	s.Logger().Info(fmt.Errorf("left %v", playersLeft))
 	if len(playersLeft) != 1 {
 		return
 	}
@@ -83,7 +92,6 @@ func (s *service) EliminatePlayer(player ecs.EntityID) {
 }
 func (s *service) EliminateOwner(object ecs.EntityID) {
 	owner, ok := s.Player().Owner().Get(object)
-	s.Logger().Info(fmt.Errorf("attempting to eliminate %v and %v %t", object, owner, ok))
 	if !ok {
 		return
 	}

@@ -11,7 +11,6 @@ import (
 	"engine/modules/entityregistry"
 	featurepkg "engine/modules/feature/pkg"
 	"engine/modules/grid"
-	netsyncpkg "engine/modules/netsync/pkg"
 	typeregistrypkg "engine/modules/typeregistry/pkg"
 	"errors"
 	"fmt"
@@ -22,18 +21,10 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[attack.TargetComponent],
-		typeregistrypkg.PkgT[attack.MaxHealthComponent],
-		typeregistrypkg.PkgT[attack.HealthComponent],
-		typeregistrypkg.PkgT[attack.DamageComponent],
-
-		typeregistrypkg.PkgT[attack.AttackEvent],
-
-		featurepkg.FeatureComponentPkg[attack.TargetComponent],
-
-		netsyncpkg.ComponentPkg[attack.HealthComponent],
-		netsyncpkg.ComponentPkg[attack.TargetComponent],
-		netsyncpkg.EventPkg[attack.AttackEvent],
+		typeregistrypkg.PkgT[attack.TargetComponent](typeregistrypkg.NetSyncFlag, typeregistrypkg.FeatureFlag),
+		typeregistrypkg.PkgT[attack.MaxHealthComponent](),
+		typeregistrypkg.PkgT[attack.HealthComponent](typeregistrypkg.NetSyncFlag, typeregistrypkg.SmoothFlag),
+		typeregistrypkg.PkgT[attack.DamageComponent](),
 
 		reachpkg.PkgT[attack.TargetComponent],
 	}

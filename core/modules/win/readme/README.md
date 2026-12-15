@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             24              6            118
+Go                               3             24              6            123
 -------------------------------------------------------------------------------
-SUM:                             3             24              6            118
+SUM:                             3             24              6            123
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -44,17 +44,16 @@ SUM:                             3             24              6            118
   - `engine/modules/inputs.LeftClick`
   - `engine/modules/inputs.NewLeftClick`
 
-`engine/modules/netsync/pkg`:
-  - `engine/modules/netsync/pkg.ComponentPkg`
-
 `engine/modules/text`:
   - `engine/modules/text.Content`
   - `engine/modules/text.NewText`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
 
 `engine/modules/uuid`:
+  - `engine/modules/uuid.Entity`
   - `engine/modules/uuid.Get`
   - `engine/modules/uuid.ID`
   - `engine/modules/uuid.UUID`

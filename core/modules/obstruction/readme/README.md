@@ -6,7 +6,7 @@ defines how obstruction map is stored and accessed
 ```
 $ go test ./... -bench=.
 PASS
-ok  	core/modules/obstruction/test	0.014s
+ok  	core/modules/obstruction/test	0.012s
 ```
 ## Lines of code
 ```
@@ -14,9 +14,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               6             56             11            316
+Go                               6             55             11            314
 -------------------------------------------------------------------------------
-SUM:                             6             56             11            316
+SUM:                             6             55             11            314
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -88,9 +88,6 @@ SUM:                             6             56             11            316
 `engine/modules/grid/pkg`:
   - `engine/modules/grid/pkg.PkgT`
 
-`engine/modules/netsync/pkg`:
-  - `engine/modules/netsync/pkg.ComponentPkg`
-
 `engine/modules/record`:
   - `engine/modules/record.AddToConfig`
   - `engine/modules/record.ComponentGetter`
@@ -102,6 +99,7 @@ SUM:                             6             56             11            316
   - `engine/modules/record.Stop`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
 
 `engine/modules/uuid`:

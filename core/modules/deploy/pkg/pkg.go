@@ -11,7 +11,6 @@ import (
 	"engine/modules/entityregistry"
 	featurepkg "engine/modules/feature/pkg"
 	"engine/modules/grid"
-	netsyncpkg "engine/modules/netsync/pkg"
 	typeregistrypkg "engine/modules/typeregistry/pkg"
 	"errors"
 	"fmt"
@@ -22,15 +21,10 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[deploy.DeployEvent],
-		typeregistrypkg.PkgT[deploy.DestroyEvent],
-		typeregistrypkg.PkgT[deploy.DeployCounterComponent],
-		typeregistrypkg.PkgT[internal.BoughtComponent],
-
-		netsyncpkg.ComponentPkg[deploy.DeployCounterComponent],
-		netsyncpkg.ComponentPkg[internal.BoughtComponent],
-		netsyncpkg.EventPkg[deploy.DeployEvent],
-		netsyncpkg.EventPkg[deploy.DestroyEvent],
+		typeregistrypkg.PkgT[deploy.DeployEvent](typeregistrypkg.NetSyncFlag),
+		typeregistrypkg.PkgT[deploy.DestroyEvent](typeregistrypkg.NetSyncFlag),
+		typeregistrypkg.PkgT[deploy.DeployCounterComponent](typeregistrypkg.NetSyncFlag),
+		typeregistrypkg.PkgT[internal.BoughtComponent](typeregistrypkg.NetSyncFlag),
 
 		reachpkg.PkgT[deploy.DeployComponent],
 	}

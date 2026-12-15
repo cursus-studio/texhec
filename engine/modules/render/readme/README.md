@@ -9,11 +9,11 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              11            136             73            639
+Go                              11            136             73            638
 GLSL                             2             15              0             42
 Markdown                         1              1              0              2
 -------------------------------------------------------------------------------
-SUM:                            14            152             73            683
+SUM:                            14            152             73            682
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -130,6 +130,8 @@ Abstract shaders.
 
 `engine/modules/typeregistry/pkg`:
   - `engine/modules/typeregistry/pkg.PkgT`
+  - `engine/modules/typeregistry/pkg.SmoothFlag`
+  - `engine/modules/typeregistry/pkg.TransitionFlag`
 
 ### Third Party
 - `github.com/go-gl/gl/v4.3-core/gl`

@@ -1,17 +1,17 @@
 package featurepkg
 
 import (
+	codecpkg "engine/modules/codec/pkg"
 	"engine/modules/ecs"
 	"engine/modules/feature"
 	"engine/modules/feature/internal"
-	typeregistrypkg "engine/modules/typeregistry/pkg"
 
 	"github.com/ogiusek/ioc/v2"
 )
 
 func FieldPkg[FieldType any](b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[feature.FieldRenderComponent[FieldType]],
+		codecpkg.PkgT[feature.FieldRenderComponent[FieldType]],
 	}
 	for _, pkg := range pkgs {
 		pkg(b)
@@ -25,7 +25,7 @@ func RulePkg[RuleType feature.Rule](
 ) ioc.Pkg {
 	return ioc.NewPkg(func(b ioc.Builder) {
 		pkgs := []ioc.Pkg{
-			typeregistrypkg.PkgT[feature.RuleRenderComponent[RuleType]],
+			codecpkg.PkgT[feature.RuleRenderComponent[RuleType]],
 		}
 		for _, pkg := range pkgs {
 			pkg(b)
@@ -46,9 +46,9 @@ func FeatureComponentPkg[FeatureComponent any](b ioc.Builder) {
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[feature.RenderComponent],
-		typeregistrypkg.PkgT[feature.InteractionsComponent],
-		typeregistrypkg.PkgT[feature.FeatureComponent],
+		codecpkg.PkgT[feature.RenderComponent],
+		codecpkg.PkgT[feature.InteractionsComponent],
+		codecpkg.PkgT[feature.FeatureComponent],
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

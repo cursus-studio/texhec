@@ -13,12 +13,12 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[audio.StopEvent],
-		typeregistrypkg.PkgT[audio.PlayEvent],
-		typeregistrypkg.PkgT[audio.QueueEvent],
-		typeregistrypkg.PkgT[audio.QueueEndlessEvent],
-		typeregistrypkg.PkgT[audio.SetMasterVolumeEvent],
-		typeregistrypkg.PkgT[audio.SetChannelVolumeEvent],
+		typeregistrypkg.PkgT[audio.StopEvent](),
+		typeregistrypkg.PkgT[audio.PlayEvent](),
+		typeregistrypkg.PkgT[audio.QueueEvent](),
+		typeregistrypkg.PkgT[audio.QueueEndlessEvent](),
+		typeregistrypkg.PkgT[audio.SetMasterVolumeEvent](),
+		typeregistrypkg.PkgT[audio.SetChannelVolumeEvent](),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

@@ -25,7 +25,6 @@ func (comp WalletComponent) Pay(cost CostComponent) WalletComponent {
 
 //
 
-func (WalletComponent) Smooth() {}
 func (c1 WalletComponent) Lerp(c2 WalletComponent, mix32 float32) WalletComponent {
 	return WalletComponent{Money(float32(c1.Money)*(1-mix32) + float32(c2.Money)*mix32)}
 }

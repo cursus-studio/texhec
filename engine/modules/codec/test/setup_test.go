@@ -19,7 +19,7 @@ type setup struct {
 func NewSetup() setup {
 	c := ioc.NewContainer(
 		enginepkg.Pkg,
-		typeregistrypkg.PkgT[Type],
+		typeregistrypkg.PkgT[Type](),
 	)
 	return setup{ioc.Get[codec.Service](c)}
 }

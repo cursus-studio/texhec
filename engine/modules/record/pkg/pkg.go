@@ -14,9 +14,9 @@ import (
 // so do not add it automatically to everyhing because it can result in performance loss
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[record.Recording],
+		typeregistrypkg.PkgT[record.Recording](),
 
-		typeregistrypkg.PkgT[record.UUIDState],
+		typeregistrypkg.PkgT[record.UUIDState](),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

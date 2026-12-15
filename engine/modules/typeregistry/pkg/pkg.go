@@ -2,10 +2,10 @@ package typeregistrypkg
 
 import (
 	codecpkg "engine/modules/codec/pkg"
+	featurepkg "engine/modules/feature/pkg"
+	netsyncpkg "engine/modules/netsync/pkg"
 	prototypepkg "engine/modules/prototype/pkg"
-	"engine/modules/smooth"
 	smoothpkg "engine/modules/smooth/pkg"
-	"engine/modules/transition"
 	transitionpkg "engine/modules/transition/pkg"
 	"reflect"
 	"strings"
@@ -23,31 +23,51 @@ func isComparable[T any]() bool {
 	return reflect.TypeFor[T]().Comparable()
 }
 
-func PkgT[T any](b ioc.Builder) {
-	var zero T
-	pkgs := []ioc.Pkg{
-		codecpkg.PkgT[T],
-	}
+type Flags uint8
 
-	if !isComponent[T]() {
-		goto register
-	}
+const (
+	NotAPrototypeFlag Flags = 1 << iota
+	TransitionFlag
+	SmoothFlag
+	NetSyncFlag
+	FeatureFlag
+)
 
-	if isComparable[T]() {
-		pkgs = append(pkgs,
-			prototypepkg.PkgT[T],
-		)
-	}
+func PkgT[T any](flags ...Flags) ioc.Pkg {
+	return ioc.NewPkg(func(b ioc.Builder) {
+		var flag Flags
+		for _, f := range flags {
+			flag |= f
+		}
 
-	if _, ok := any(zero).(transition.LerpConstraint[T]); ok {
-		pkgs = append(pkgs, transitionpkg.PkgT[T])
-	}
-	if _, ok := any(zero).(smooth.SmoothConstraint[T]); ok {
-		pkgs = append(pkgs, smoothpkg.PkgT[T])
-	}
+		pkgs := []ioc.Pkg{
+			codecpkg.PkgT[T],
+		}
 
-register:
-	for _, pkg := range pkgs {
-		pkg(b)
-	}
+		if isComponent[T]() {
+			if flag&NotAPrototypeFlag == 0 && isComparable[T]() {
+				pkgs = append(pkgs, prototypepkg.PkgT[T])
+			}
+			if flag&(TransitionFlag|SmoothFlag) != 0 {
+				pkgs = append(pkgs, transitionpkg.PkgT[T])
+			}
+			if flag&SmoothFlag != 0 {
+				pkgs = append(pkgs, smoothpkg.PkgT[T])
+			}
+			if flag&NetSyncFlag != 0 {
+				pkgs = append(pkgs, netsyncpkg.ComponentPkg[T])
+			}
+			if flag&FeatureFlag != 0 {
+				pkgs = append(pkgs, featurepkg.FeatureComponentPkg[T])
+			}
+		} else {
+			if flag&NetSyncFlag != 0 {
+				pkgs = append(pkgs, netsyncpkg.EventPkg[T])
+			}
+		}
+
+		for _, pkg := range pkgs {
+			pkg(b)
+		}
+	})
 }

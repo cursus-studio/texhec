@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               7            104             33            779
+Go                               7            102             33            774
 Markdown                         1              1              0              5
 -------------------------------------------------------------------------------
-SUM:                             8            105             33            784
+SUM:                             8            103             33            779
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -113,7 +113,6 @@ Research materials:
 
 `engine/modules/feature/pkg`:
   - `engine/modules/feature/pkg.Config`
-  - `engine/modules/feature/pkg.FeatureComponentPkg`
   - `engine/modules/feature/pkg.RegisterFeature`
   - `engine/modules/feature/pkg.RegisterRuleToField`
 
@@ -146,10 +145,6 @@ Research materials:
   - `engine/modules/loop.Delta`
   - `engine/modules/loop.TickEvent`
 
-`engine/modules/netsync/pkg`:
-  - `engine/modules/netsync/pkg.ComponentPkg`
-  - `engine/modules/netsync/pkg.EventPkg`
-
 `engine/modules/relation`:
   - `engine/modules/relation.Get`
   - `engine/modules/relation.Service`
@@ -158,6 +153,8 @@ Research materials:
   - `engine/modules/relation/pkg.MapRelationPkg`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.FeatureFlag`
+  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
 
 `engine/modules/uuid`:

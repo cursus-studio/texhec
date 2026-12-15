@@ -6,7 +6,6 @@ import (
 	"core/modules/win/internal"
 	"engine/modules/ecs"
 	"engine/modules/entityregistry"
-	netsyncpkg "engine/modules/netsync/pkg"
 	typeregistrypkg "engine/modules/typeregistry/pkg"
 
 	"github.com/ogiusek/ioc/v2"
@@ -14,10 +13,8 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[win.BrainComponent],
-		typeregistrypkg.PkgT[win.PlayerBrainComponent],
-
-		netsyncpkg.ComponentPkg[win.PlayerBrainComponent],
+		typeregistrypkg.PkgT[win.BrainComponent](),
+		typeregistrypkg.PkgT[win.PlayerBrainComponent](typeregistrypkg.NetSyncFlag),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

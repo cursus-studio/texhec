@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             57             17            358
+Go                               3             56             17            353
 -------------------------------------------------------------------------------
-SUM:                             3             57             17            358
+SUM:                             3             56             17            353
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -111,15 +111,12 @@ SUM:                             3             57             17            358
 `engine/modules/loop`:
   - `engine/modules/loop.TickEvent`
 
-`engine/modules/netsync/pkg`:
-  - `engine/modules/netsync/pkg.ComponentPkg`
-  - `engine/modules/netsync/pkg.EventPkg`
-
 `engine/modules/seed`:
   - `engine/modules/seed.ErrWorldShouldHaveOneSeed`
   - `engine/modules/seed.Seed`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
 
 `engine/modules/uuid`:

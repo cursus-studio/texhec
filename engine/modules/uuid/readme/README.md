@@ -10,9 +10,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               4             39              8            198
+Go                               4             39              8            197
 -------------------------------------------------------------------------------
-SUM:                             4             39              8            198
+SUM:                             4             39              8            197
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -21,9 +21,6 @@ SUM:                             4             39              8            198
   - `engine.Logger`
   - `engine.UUID`
   - `engine.World`
-
-`engine/modules/codec/pkg`:
-  - `engine/modules/codec/pkg.PkgT`
 
 `engine/modules/ecs`:
   - `engine/modules/ecs.ComponentArray`
@@ -41,6 +38,7 @@ SUM:                             4             39              8            198
   - `engine/modules/relation/pkg.MapRelationPkg`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.NotAPrototypeFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
 
 `engine/modules/uuid`:

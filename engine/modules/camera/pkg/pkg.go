@@ -21,18 +21,18 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[camera.CameraComponent],
-		typeregistrypkg.PkgT[camera.MobileCameraComponent],
-		typeregistrypkg.PkgT[camera.CameraLimitsComponent],
-		typeregistrypkg.PkgT[camera.ViewportComponent],
-		typeregistrypkg.PkgT[camera.NormalizedViewportComponent],
+		typeregistrypkg.PkgT[camera.CameraComponent](),
+		typeregistrypkg.PkgT[camera.MobileCameraComponent](),
+		typeregistrypkg.PkgT[camera.CameraLimitsComponent](),
+		typeregistrypkg.PkgT[camera.ViewportComponent](),
+		typeregistrypkg.PkgT[camera.NormalizedViewportComponent](),
 
-		typeregistrypkg.PkgT[camera.OrthoComponent],
-		typeregistrypkg.PkgT[camera.OrthoResolutionComponent],
-		typeregistrypkg.PkgT[camera.PerspectiveComponent],
-		typeregistrypkg.PkgT[camera.DynamicPerspectiveComponent],
+		typeregistrypkg.PkgT[camera.OrthoComponent](),
+		typeregistrypkg.PkgT[camera.OrthoResolutionComponent](),
+		typeregistrypkg.PkgT[camera.PerspectiveComponent](),
+		typeregistrypkg.PkgT[camera.DynamicPerspectiveComponent](),
 
-		typeregistrypkg.PkgT[camera.ChangedResolutionEvent],
+		typeregistrypkg.PkgT[camera.ChangedResolutionEvent](),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

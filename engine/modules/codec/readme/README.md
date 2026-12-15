@@ -6,7 +6,7 @@ this module allows us to encode and decode golang objects.
 ```
 $ go test ./... -bench=.
 PASS
-ok  	engine/modules/codec/test	0.015s
+ok  	engine/modules/codec/test	0.014s
 ```
 ## Lines of code
 ```

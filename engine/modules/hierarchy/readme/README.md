@@ -13,18 +13,18 @@ goos: linux
 goarch: amd64
 pkg: engine/modules/hierarchy/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkChildren_1-8                          	220916876	         5.529 ns/op
-BenchmarkChildren_10-8                         	219282109	         5.422 ns/op
-BenchmarkChildren_100-8                        	217110837	         5.514 ns/op
-BenchmarkFlatChildren_1_1-8                    	193696632	         6.212 ns/op
-BenchmarkFlatChildren_10_10-8                  	187740724	         6.367 ns/op
-BenchmarkAddChildToParentWithGrandParent-8     	 6440296	       178.8 ns/op
-BenchmarkAddChildToParentWith5GrandParents-8   	 6191734	       178.7 ns/op
-BenchmarkRemoveChild-8                         	  100779	    108945 ns/op
-BenchmarkRemoveParentWith1Children-8           	   75751	     15154 ns/op
-BenchmarkRemoveParentWith100Children-8         	   10000	    118493 ns/op
+BenchmarkChildren_1-8                          	217601652	         5.570 ns/op
+BenchmarkChildren_10-8                         	205302268	         5.859 ns/op
+BenchmarkChildren_100-8                        	211095188	         5.703 ns/op
+BenchmarkFlatChildren_1_1-8                    	163527422	         7.326 ns/op
+BenchmarkFlatChildren_10_10-8                  	160951824	         7.468 ns/op
+BenchmarkAddChildToParentWithGrandParent-8     	 7284375	       160.4 ns/op
+BenchmarkAddChildToParentWith5GrandParents-8   	 7525882	       153.9 ns/op
+BenchmarkRemoveChild-8                         	   93019	    102445 ns/op
+BenchmarkRemoveParentWith1Children-8           	   50838	     22643 ns/op
+BenchmarkRemoveParentWith100Children-8         	    5156	    206287 ns/op
 PASS
-ok  	engine/modules/hierarchy/test	24.116s
+ok  	engine/modules/hierarchy/test	21.822s
 ```
 ## Lines of code
 ```

@@ -9,9 +9,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               7            136             36            770
+Go                               7            131             35            756
 -------------------------------------------------------------------------------
-SUM:                             7            136             36            770
+SUM:                             7            131             35            756
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -183,10 +183,6 @@ SUM:                             7            136             36            770
   - `engine/modules/netsync.ClientsComponent`
   - `engine/modules/netsync.Server`
 
-`engine/modules/netsync/pkg`:
-  - `engine/modules/netsync/pkg.ComponentPkg`
-  - `engine/modules/netsync/pkg.EventPkg`
-
 `engine/modules/render`:
   - `engine/modules/render.Color`
   - `engine/modules/render.Mesh`
@@ -233,6 +229,7 @@ SUM:                             7            136             36            770
   - `engine/modules/translation.PhraseKey`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
 
 `engine/modules/uuid`:

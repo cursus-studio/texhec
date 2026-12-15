@@ -9,7 +9,6 @@ import (
 	"engine/modules/entityregistry"
 	featurepkg "engine/modules/feature/pkg"
 	gridpkg "engine/modules/grid/pkg"
-	netsyncpkg "engine/modules/netsync/pkg"
 	relationpkg "engine/modules/relation/pkg"
 	typeregistrypkg "engine/modules/typeregistry/pkg"
 	"time"
@@ -19,17 +18,11 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[pathfind.NextTileTargetComponent],
-		typeregistrypkg.PkgT[pathfind.TargetComponent],
-		typeregistrypkg.PkgT[pathfind.SpeedComponent],
+		typeregistrypkg.PkgT[pathfind.NextTileTargetComponent](typeregistrypkg.NetSyncFlag),
+		typeregistrypkg.PkgT[pathfind.TargetComponent](typeregistrypkg.NetSyncFlag, typeregistrypkg.FeatureFlag),
+		typeregistrypkg.PkgT[pathfind.SpeedComponent](),
 
-		typeregistrypkg.PkgT[pathfind.FindPathEvent],
-
-		featurepkg.FeatureComponentPkg[pathfind.TargetComponent],
-
-		netsyncpkg.ComponentPkg[pathfind.NextTileTargetComponent],
-		netsyncpkg.ComponentPkg[pathfind.TargetComponent],
-		netsyncpkg.EventPkg[pathfind.FindPathEvent],
+		typeregistrypkg.PkgT[pathfind.FindPathEvent](typeregistrypkg.NetSyncFlag),
 
 		relationpkg.MapRelationPkg(
 			func(w ecs.World) ecs.DirtySet {

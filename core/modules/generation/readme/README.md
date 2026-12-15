@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               4             65             12            378
+Go                               4             64             12            376
 Markdown                         1              3              0             13
 -------------------------------------------------------------------------------
-SUM:                             5             68             12            391
+SUM:                             5             67             12            389
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -93,9 +93,6 @@ SUM:                             5             68             12            391
   - `engine/modules/groups.Groups`
   - `engine/modules/groups.InheritGroups`
 
-`engine/modules/netsync/pkg`:
-  - `engine/modules/netsync/pkg.ComponentPkg`
-
 `engine/modules/noise`:
   - `engine/modules/noise.AddPerlin`
   - `engine/modules/noise.AddValue`
@@ -105,6 +102,7 @@ SUM:                             5             68             12            391
   - `engine/modules/noise.Read`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
 
 ### Third Party

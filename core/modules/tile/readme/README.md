@@ -103,11 +103,11 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               8            202            114           1118
+Go                               8            202            114           1115
 GLSL                             3             31              2            112
 Markdown                         3             10              0             85
 -------------------------------------------------------------------------------
-SUM:                            14            243            116           1315
+SUM:                            14            243            116           1312
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -300,7 +300,9 @@ Currently animated tiles aren't supported and there is a big chance that they wo
   - `engine/modules/transition.Lerp`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
+  - `engine/modules/typeregistry/pkg.SmoothFlag`
 
 `engine/modules/uuid`:
   - `engine/modules/uuid.Get`

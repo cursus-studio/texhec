@@ -9,11 +9,11 @@ goos: linux
 goarch: amd64
 pkg: core/modules/reach/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkDist-8                 	100000000	        10.03 ns/op
-Benchmark4TilesWithinReach-8    	12810392	        93.95 ns/op
-Benchmark12TilesWithinReach-8   	 9249156	       143.0 ns/op
+BenchmarkDist-8                 	100000000	        10.41 ns/op
+Benchmark4TilesWithinReach-8    	12576558	        98.60 ns/op
+Benchmark12TilesWithinReach-8   	 9148010	       132.6 ns/op
 PASS
-ok  	core/modules/reach/test	3.558s
+ok  	core/modules/reach/test	3.523s
 ```
 ## Lines of code
 ```

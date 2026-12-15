@@ -11,7 +11,7 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[groups.GroupsComponent],
+		typeregistrypkg.PkgT[groups.GroupsComponent](),
 		hierarchypkg.PkgT[groups.GroupsComponent](),
 	}
 	for _, pkg := range pkgs {

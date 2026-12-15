@@ -11,12 +11,12 @@ goos: linux
 goarch: amd64
 pkg: engine/modules/prototype/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkClone1-8         	  335430	      3499 ns/op
-BenchmarkClone2-8         	  329642	      3667 ns/op
-BenchmarkManual1Clone-8   	50046866	        22.49 ns/op
-BenchmarkManual2Clone-8   	43468969	        27.52 ns/op
+BenchmarkClone1-8         	  349359	      3246 ns/op
+BenchmarkClone2-8         	  328048	      3375 ns/op
+BenchmarkManual1Clone-8   	57327379	        20.99 ns/op
+BenchmarkManual2Clone-8   	42722542	        27.95 ns/op
 PASS
-ok  	engine/modules/prototype/test	4.734s
+ok  	engine/modules/prototype/test	4.666s
 ```
 ## Lines of code
 ```

@@ -14,16 +14,16 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[focus.BubblingComponent],
-		typeregistrypkg.PkgT[focus.BubbleEvent],
+		typeregistrypkg.PkgT[focus.BubblingComponent](),
+		typeregistrypkg.PkgT[focus.BubbleEvent](),
 
-		typeregistrypkg.PkgT[focus.UnfocusEvent],
+		typeregistrypkg.PkgT[focus.UnfocusEvent](),
 
-		typeregistrypkg.PkgT[focus.FocusEvent],
-		typeregistrypkg.PkgT[focus.DefaultFocusEvent],
+		typeregistrypkg.PkgT[focus.FocusEvent](),
+		typeregistrypkg.PkgT[focus.DefaultFocusEvent](),
 
-		typeregistrypkg.PkgT[focus.FocusedComponent],
-		typeregistrypkg.PkgT[focus.DefaultFocusedComponent],
+		typeregistrypkg.PkgT[focus.FocusedComponent](),
+		typeregistrypkg.PkgT[focus.DefaultFocusedComponent](),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

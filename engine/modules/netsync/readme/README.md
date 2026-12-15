@@ -6,7 +6,7 @@ synchronizes client and server worlds while accounting for permissions
 ```
 $ go test ./... -bench=.
 PASS
-ok  	engine/modules/netsync/test/prediction_test	0.015s
+ok  	engine/modules/netsync/test/prediction_test	0.014s
 ```
 ## Lines of code
 ```
@@ -30,6 +30,9 @@ SUM:                            14            207             94           1009
   - `engine.NetSync`
   - `engine.Record`
   - `engine.World`
+
+`engine/modules/codec/pkg`:
+  - `engine/modules/codec/pkg.PkgT`
 
 `engine/modules/connection`:
   - `engine/modules/connection.Close`
@@ -86,9 +89,6 @@ SUM:                            14            207             94           1009
   - `engine/modules/record.StartRecording`
   - `engine/modules/record.Stop`
   - `engine/modules/record.UUIDState`
-
-`engine/modules/typeregistry/pkg`:
-  - `engine/modules/typeregistry/pkg.PkgT`
 
 ### Third Party
 - `github.com/ogiusek/events`

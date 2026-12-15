@@ -2,6 +2,7 @@ package netsyncpkg
 
 import (
 	"engine"
+	codecpkg "engine/modules/codec/pkg"
 	connectionpkg "engine/modules/connection/pkg"
 	"engine/modules/ecs"
 	"engine/modules/netsync"
@@ -13,19 +14,18 @@ import (
 	"engine/modules/netsync/internal/servertypes"
 	"engine/modules/netsync/internal/service"
 	"engine/modules/record"
-	typeregistrypkg "engine/modules/typeregistry/pkg"
 
 	"github.com/ogiusek/ioc/v2"
 )
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[clienttypes.ReconcileDTO],
-		typeregistrypkg.PkgT[clienttypes.PredictedEventDTO],
+		codecpkg.PkgT[clienttypes.ReconcileDTO],
+		codecpkg.PkgT[clienttypes.PredictedEventDTO],
 
-		typeregistrypkg.PkgT[servertypes.ReconcileDTO],
-		typeregistrypkg.PkgT[servertypes.EventDTO],
-		typeregistrypkg.PkgT[servertypes.PredictionResponseDTO],
+		codecpkg.PkgT[servertypes.ReconcileDTO],
+		codecpkg.PkgT[servertypes.EventDTO],
+		codecpkg.PkgT[servertypes.PredictionResponseDTO],
 
 		connectionpkg.ParentPkg(func(c ioc.Dic) func(parent, conn ecs.EntityID, comp netsync.ClientsComponent) {
 			s := ioc.Get[engine.EngineWorld](c)

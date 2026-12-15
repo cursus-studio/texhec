@@ -51,15 +51,14 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 		),
 		uuidpkg.LinkPkgT[tile.BlueprintLink],
 
-		typeregistrypkg.PkgT[tile.TileComponent],
-		typeregistrypkg.PkgT[tile.PosComponent],
-		typeregistrypkg.PkgT[tile.SizeComponent],
-		typeregistrypkg.PkgT[tile.RotComponent],
-		typeregistrypkg.PkgT[tile.LayerComponent],
+		typeregistrypkg.PkgT[tile.TileComponent](),
+		typeregistrypkg.PkgT[tile.PosComponent](typeregistrypkg.SmoothFlag, typeregistrypkg.NetSyncFlag),
+		typeregistrypkg.PkgT[tile.SizeComponent](),
+		typeregistrypkg.PkgT[tile.RotComponent](typeregistrypkg.SmoothFlag),
+		typeregistrypkg.PkgT[tile.LayerComponent](),
 
-		typeregistrypkg.PkgT[tile.NameComponent],
+		typeregistrypkg.PkgT[tile.NameComponent](),
 
-		netsyncpkg.ComponentPkg[tile.PosComponent],
 		netsyncpkg.ComponentPkg[grid.ChunkCoordsComponent],
 		netsyncpkg.ComponentPkg[grid.ChunkComponent[tile.ID]],
 		netsyncpkg.ComponentPkg[grid.ChunkComponent[obstruction.Obstruction]],

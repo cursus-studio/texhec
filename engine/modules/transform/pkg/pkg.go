@@ -11,18 +11,18 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[transform.PosComponent],
-		typeregistrypkg.PkgT[transform.RotationComponent],
-		typeregistrypkg.PkgT[transform.SizeComponent],
+		typeregistrypkg.PkgT[transform.PosComponent](typeregistrypkg.SmoothFlag),
+		typeregistrypkg.PkgT[transform.RotationComponent](typeregistrypkg.SmoothFlag),
+		typeregistrypkg.PkgT[transform.SizeComponent](typeregistrypkg.SmoothFlag),
 
-		typeregistrypkg.PkgT[transform.MaxSizeComponent],
-		typeregistrypkg.PkgT[transform.MinSizeComponent],
+		typeregistrypkg.PkgT[transform.MaxSizeComponent](typeregistrypkg.SmoothFlag),
+		typeregistrypkg.PkgT[transform.MinSizeComponent](typeregistrypkg.SmoothFlag),
 
-		typeregistrypkg.PkgT[transform.AspectRatioComponent],
-		typeregistrypkg.PkgT[transform.PivotPointComponent],
+		typeregistrypkg.PkgT[transform.AspectRatioComponent](typeregistrypkg.SmoothFlag),
+		typeregistrypkg.PkgT[transform.PivotPointComponent](typeregistrypkg.SmoothFlag),
 
-		typeregistrypkg.PkgT[transform.InheritComponent],
-		typeregistrypkg.PkgT[transform.ParentPivotPointComponent],
+		typeregistrypkg.PkgT[transform.InheritComponent](),
+		typeregistrypkg.PkgT[transform.ParentPivotPointComponent](typeregistrypkg.SmoothFlag),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

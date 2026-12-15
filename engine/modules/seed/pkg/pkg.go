@@ -1,7 +1,6 @@
 package seedpkg
 
 import (
-	netsyncpkg "engine/modules/netsync/pkg"
 	"engine/modules/seed"
 	"engine/modules/seed/internal"
 	typeregistrypkg "engine/modules/typeregistry/pkg"
@@ -11,9 +10,7 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[seed.SeedComponent],
-
-		netsyncpkg.ComponentPkg[seed.SeedComponent],
+		typeregistrypkg.PkgT[seed.SeedComponent](typeregistrypkg.NetSyncFlag),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)
