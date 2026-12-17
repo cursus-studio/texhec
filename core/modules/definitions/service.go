@@ -69,6 +69,7 @@ const (
 const (
 	WaterObstruction    obstruction.Obstruction = 1 << iota // obstructed by non-water tiles and ships
 	LowlandObstruction                                      // obstructed by buildings and tanks
+	TexHecObstruction                                       // obstructed by non-texhec tiles
 	AirspaceObstruction                                     // obstructed by mountains and planes
 )
 
@@ -137,21 +138,21 @@ type Translations struct {
 
 // generation configs should be in registry or in destined path and dispatched instantly on initialization
 type Tiles struct {
-	Water    ecs.EntityID `path:"tiles/water.biome" tile:"" generate:"35" obstruction:"lowland"`
-	Sand     ecs.EntityID `path:"tiles/sand.biome" tile:"" generate:"15" obstruction:"water"`
-	Texhec   ecs.EntityID `path:"tiles/texhec.biome" tile:"" chunk_generate:"" obstruction:"water"`
-	Grass    ecs.EntityID `path:"tiles/grass.biome" tile:"" generate:"40" obstruction:"water"`
-	Mountain ecs.EntityID `path:"tiles/mountain.biome" tile:"" generate:"5" obstruction:"water lowland"`
+	Water    ecs.EntityID `path:"tiles/water.biome" tile:"" generate:"35" tile_obstruction:"lowland"`
+	Sand     ecs.EntityID `path:"tiles/sand.biome" tile:"" generate:"15" tile_obstruction:"water"`
+	Texhec   ecs.EntityID `path:"tiles/texhec.biome" tile:"" chunk_generate:"" tile_obstruction:"water texhec"`
+	Grass    ecs.EntityID `path:"tiles/grass.biome" tile:"" generate:"40" tile_obstruction:"water"`
+	Mountain ecs.EntityID `path:"tiles/mountain.biome" tile:"" generate:"5" tile_obstruction:"water lowland"`
 }
 
 // cannot attack on different obstructions/regions
 type Objects struct {
-	Brain   ecs.EntityID `path:"objects/farm.png" name:"brain" obstruction:"lowland" size:"2x2" deployReach:"3" health:"100" factory:"100" brain:""`
-	HouseT1 ecs.EntityID `path:"objects/houseT1.png" name:"house t1" obstruction:"lowland" size:"1x1" cost:"100" health:"100"`
-	// HouseT1 ecs.EntityID `path:"objects/houseT1.png" name:"house t1" obstruction:"air" size:"1x1" cost:"10" health:"10" speed:"0.05s"  damage:"100" attackReach:"0"`
-	HouseT2 ecs.EntityID `path:"objects/houseT2.png" name:"house t2" obstruction:"lowland" size:"2x2" cost:"2000" health:"200"`
-	HouseT3 ecs.EntityID `path:"objects/houseT3.png" name:"house t3" obstruction:"lowland" size:"3x3" cost:"3000" health:"300" factory:"100"`
-	HouseT4 ecs.EntityID `path:"objects/houseT4.png" name:"house t4" obstruction:"lowland" size:"4x4" cost:"500" health:"100" factory:"20"`
+	Brain   ecs.EntityID `path:"objects/farm.png" name:"brain" obj_obstruction:"lowland" size:"2x2" deployReach:"3" health:"100" factory:"100" brain:""`
+	HouseT1 ecs.EntityID `path:"objects/houseT1.png" name:"house t1" obj_obstruction:"lowland" size:"1x1" cost:"100" health:"100"`
+	// HouseT1 ecs.EntityID `path:"objects/houseT1.png" name:"house t1" obstruction:"air" size:"1x1" cost:"10" health:"10" speed:"0.05s"  damage:"100" attackReach:"0"` // show case of how one liner can change useless bulding from fast destroyer
+	TexHecFactory ecs.EntityID `path:"objects/houseT2.png" name:"texhec factory" obj_obstruction:"lowland texhec" size:"2x2" cost:"100" health:"200" factory:"1000"`
+	HouseT3       ecs.EntityID `path:"objects/houseT3.png" name:"house t3" obj_obstruction:"lowland" size:"3x3" cost:"3000" health:"300" factory:"10"`
+	HouseT4       ecs.EntityID `path:"objects/houseT4.png" name:"house t4" obj_obstruction:"lowland" size:"4x4" cost:"500" health:"100" factory:"20"`
 
-	Tank ecs.EntityID `path:"objects/tank.png" name:"tank" obstruction:"lowland" speed:"0.25s" deployReach:"1" cost:"200" health:"20" damage:"10" attackReach:"3"`
+	Tank ecs.EntityID `path:"objects/tank.png" name:"tank" obj_obstruction:"lowland" speed:"0.25s" deployReach:"1" cost:"200" health:"20" damage:"10" attackReach:"3"`
 }
