@@ -3,7 +3,6 @@ package tilepkg
 import (
 	"bytes"
 	"core/game"
-	"core/modules/definitions"
 	"core/modules/obstruction"
 	"core/modules/tile"
 	"core/modules/tile/internal/tilerenderer"
@@ -51,15 +50,14 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 		),
 		uuidpkg.LinkPkgT[tile.BlueprintLink],
 
-		typeregistrypkg.PkgT[tile.TileComponent],
-		typeregistrypkg.PkgT[tile.PosComponent],
-		typeregistrypkg.PkgT[tile.SizeComponent],
-		typeregistrypkg.PkgT[tile.RotComponent],
-		typeregistrypkg.PkgT[tile.LayerComponent],
+		typeregistrypkg.PkgT[tile.TileComponent](),
+		typeregistrypkg.PkgT[tile.PosComponent](typeregistrypkg.SmoothFlag, typeregistrypkg.NetSyncFlag),
+		typeregistrypkg.PkgT[tile.SizeComponent](),
+		typeregistrypkg.PkgT[tile.RotComponent](typeregistrypkg.SmoothFlag),
+		typeregistrypkg.PkgT[tile.LayerComponent](),
 
-		typeregistrypkg.PkgT[tile.NameComponent],
+		typeregistrypkg.PkgT[tile.NameComponent](),
 
-		netsyncpkg.ComponentPkg[tile.PosComponent],
 		netsyncpkg.ComponentPkg[grid.ChunkCoordsComponent],
 		netsyncpkg.ComponentPkg[grid.ChunkComponent[tile.ID]],
 		netsyncpkg.ComponentPkg[grid.ChunkComponent[obstruction.Obstruction]],
@@ -144,18 +142,6 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	ioc.Wrap(b, func(c ioc.Dic, b entityregistry.Service) {
 		world := ioc.Get[game.GameWorld](c)
 		var counter tile.ID
-		b.Register("object", func(entity ecs.EntityID, structTagValue string) {
-			var layer tile.Coord
-			switch structTagValue {
-			case "construct":
-				layer = definitions.ConstructLayer
-			case "unit":
-				layer = definitions.UnitLayer
-			default:
-				return
-			}
-			world.Tile().Layer().Set(entity, tile.NewLayer(layer))
-		})
 		b.Register("name", func(entity ecs.EntityID, structTagValue string) {
 			world.Tile().Name().Set(entity, tile.NewName(structTagValue))
 		})

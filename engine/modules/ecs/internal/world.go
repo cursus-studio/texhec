@@ -20,11 +20,15 @@ func (world *world) NewEntity() ecstypes.EntityID {
 }
 
 func (world *world) RemoveEntity(entity ecstypes.EntityID) {
-	world.entitiesImpl.RemoveEntity(entity)
+	for _, arr := range world.storage.arraySlice {
+		arr.CallRemoveListener(entity)
+	}
 
 	for _, arr := range world.storage.arraySlice {
-		arr.Remove(entity)
+		arr.RawRemove(entity)
 	}
+
+	world.entitiesImpl.RemoveEntity(entity)
 }
 
 func (world *world) GetEntities() []ecstypes.EntityID {

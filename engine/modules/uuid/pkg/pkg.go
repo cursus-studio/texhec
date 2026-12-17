@@ -12,9 +12,9 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[uuid.UUID],
-		typeregistrypkg.PkgT[uuid.UUIDComponent],
-		typeregistrypkg.PkgT[internal.SeededUUID],
+		typeregistrypkg.PkgT[uuid.UUID](),
+		typeregistrypkg.PkgT[uuid.UUIDComponent](typeregistrypkg.NotAPrototypeFlag),
+		typeregistrypkg.PkgT[internal.SeededUUID](),
 		relationpkg.MapRelationPkg(
 			func(w ecs.World) ecs.DirtySet {
 				set := ecs.NewDirtySet()
@@ -43,8 +43,8 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 
 func LinkPkgT[Wrapped any](b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[uuid.LinkUUIDComponent[Wrapped]],
-		typeregistrypkg.PkgT[uuid.LinkCacheComponent[Wrapped]],
+		typeregistrypkg.PkgT[uuid.LinkUUIDComponent[Wrapped]](),
+		typeregistrypkg.PkgT[uuid.LinkCacheComponent[Wrapped]](),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

@@ -11,12 +11,12 @@ goos: linux
 goarch: amd64
 pkg: engine/modules/transform/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkGetPos-8                 	42703231	        28.15 ns/op
-BenchmarkRawGetPos-8              	100000000	        10.90 ns/op
-BenchmarkSetAbsolutePos-8         	 1946289	       617.0 ns/op
-BenchmarkSetAndGetAbsolutePos-8   	 2051758	       590.7 ns/op
+BenchmarkGetPos-8                 	41379367	        28.78 ns/op
+BenchmarkRawGetPos-8              	100000000	        10.93 ns/op
+BenchmarkSetAbsolutePos-8         	 1921244	       625.9 ns/op
+BenchmarkSetAndGetAbsolutePos-8   	 2057814	       585.1 ns/op
 PASS
-ok  	engine/modules/transform/test	5.952s
+ok  	engine/modules/transform/test	5.946s
 ```
 ## Lines of code
 ```
@@ -24,10 +24,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              14            163             23            792
+Go                              14            163             23            784
 Markdown                         1              0              0              1
 -------------------------------------------------------------------------------
-SUM:                            15            163             23            793
+SUM:                            15            163             23            785
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -97,6 +97,7 @@ Start using Fixed-Point math
 
 `engine/modules/typeregistry/pkg`:
   - `engine/modules/typeregistry/pkg.PkgT`
+  - `engine/modules/typeregistry/pkg.SmoothFlag`
 
 `engine/pkg`:
   - `engine/pkg.Pkg`

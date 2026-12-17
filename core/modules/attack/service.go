@@ -40,7 +40,6 @@ func NewDamage(damage Health) DamageComponent {
 	return DamageComponent{damage}
 }
 
-func (HealthComponent) Smooth() {}
 func (c1 HealthComponent) Lerp(c2 HealthComponent, mix32 float32) HealthComponent {
 	return HealthComponent{transition.LerpInt(c1.Health, c2.Health, mix32)}
 }

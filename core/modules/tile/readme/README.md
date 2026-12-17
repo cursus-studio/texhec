@@ -103,11 +103,11 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               8            202            114           1118
+Go                               8            202            114           1102
 GLSL                             3             31              2            112
 Markdown                         3             10              0             85
 -------------------------------------------------------------------------------
-SUM:                            14            243            116           1315
+SUM:                            14            243            116           1299
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -122,12 +122,10 @@ Currently animated tiles aren't supported and there is a big chance that they wo
 
 `core/modules/definitions`:
   - `core/modules/definitions.Assets`
-  - `core/modules/definitions.ConstructLayer`
   - `core/modules/definitions.GameGroup`
   - `core/modules/definitions.SquareCollider`
   - `core/modules/definitions.SquareMesh`
   - `core/modules/definitions.TileLayer`
-  - `core/modules/definitions.UnitLayer`
 
 `core/modules/obstruction`:
   - `core/modules/obstruction.Deployed`
@@ -138,7 +136,6 @@ Currently animated tiles aren't supported and there is a big chance that they wo
   - `core/modules/tile.BiomeAsset`
   - `core/modules/tile.Blueprint`
   - `core/modules/tile.BlueprintLink`
-  - `core/modules/tile.Coord`
   - `core/modules/tile.Grid`
   - `core/modules/tile.ID`
   - `core/modules/tile.Images`
@@ -300,7 +297,9 @@ Currently animated tiles aren't supported and there is a big chance that they wo
   - `engine/modules/transition.Lerp`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
+  - `engine/modules/typeregistry/pkg.SmoothFlag`
 
 `engine/modules/uuid`:
   - `engine/modules/uuid.Get`

@@ -3,6 +3,7 @@ package internal
 import (
 	"core/modules/lobby"
 	"core/modules/player"
+	"engine/modules/ecs"
 	"engine/modules/seed"
 	"engine/modules/uuid"
 	"fmt"
@@ -55,9 +56,26 @@ func (s *service) OnAddPlayer(event lobby.AddPlayerEvent) {
 	s.Player().Color().Set(entity, color)
 }
 func (s *service) OnRemovePlayer(event lobby.RemovePlayerEvent) {
-	if entity, ok := s.UUID().Entity(event.PlayerUUID); ok {
-		s.World().RemoveEntity(entity)
+	playerEntity, ok := s.UUID().Entity(event.PlayerUUID)
+	if !ok {
+		return
 	}
+	if acting, ok := s.Player().ActingConnection().Get(playerEntity); ok {
+		if connEntity, ok := s.UUID().Entity(acting.Connection); ok {
+			s.World().RemoveEntity(connEntity)
+		}
+	}
+	s.World().RemoveEntity(playerEntity)
+}
+func (s *service) OnActingConnectionRemoved(playerEntity ecs.EntityID) {
+	if len(s.Lobby().GetEntities()) == 0 {
+		return
+	}
+	if _, ok := s.UUID().UUID().Get(playerEntity); !ok {
+		return
+	}
+	s.World().RemoveEntity(playerEntity)
+	s.onLobbyUpsert()
 }
 func (s *service) OnSetPlayerName(event lobby.SetPlayerNameEvent) {
 	name := player.NewName(event.Name)

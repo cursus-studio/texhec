@@ -44,7 +44,6 @@ type PosComponent struct {
 func NewPos[Number constraints.Integer | constraints.Float](x, y Number) PosComponent {
 	return PosComponent{Coord(x), Coord(y)}
 }
-func (PosComponent) Smooth() {}
 func (c1 PosComponent) Lerp(c2 PosComponent, mix32 float32) PosComponent {
 	return PosComponent{
 		transition.Lerp(c1.X, c2.X, mix32),
@@ -97,7 +96,6 @@ type RotComponent struct {
 func NewRot(radians float32) RotComponent {
 	return RotComponent{radians}
 }
-func (RotComponent) Smooth() {}
 func (c1 RotComponent) Lerp(c2 RotComponent, mix32 float32) RotComponent {
 	const Tau = 2 * math.Pi
 	c2.Radians = c1.Radians + float32(math.Remainder(float64(c2.Radians-c1.Radians), Tau))

@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             51             10            519
+Go                               3             51             12            520
 Markdown                         1              1              0              3
 -------------------------------------------------------------------------------
-SUM:                             4             52             10            522
+SUM:                             4             52             12            523
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -35,10 +35,10 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/modules/definitions.Assets`
   - `core/modules/definitions.Blank`
   - `core/modules/definitions.Border`
+  - `core/modules/definitions.Brain`
   - `core/modules/definitions.Btn`
   - `core/modules/definitions.CenterChunkGenerator`
   - `core/modules/definitions.EaseOutElastic`
-  - `core/modules/definitions.Farm`
   - `core/modules/definitions.HouseT1`
   - `core/modules/definitions.HouseT2`
   - `core/modules/definitions.HouseT3`

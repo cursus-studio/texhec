@@ -32,20 +32,14 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 			}
 		}),
 		uuidpkg.LinkPkgT[player.OwnerLink],
-		typeregistrypkg.PkgT[player.NameComponent],
-		typeregistrypkg.PkgT[player.ColorComponent],
-		typeregistrypkg.PkgT[player.PlayerUUIDComponent],
-		typeregistrypkg.PkgT[player.ActingPlayerComponent],
-		typeregistrypkg.PkgT[player.ActingConnectionComponent],
-		typeregistrypkg.PkgT[player.AssignPlayerActingConnectionEvent],
+		typeregistrypkg.PkgT[player.NameComponent](typeregistrypkg.NetSyncFlag),
+		typeregistrypkg.PkgT[player.ColorComponent](typeregistrypkg.NetSyncFlag),
+		typeregistrypkg.PkgT[player.PlayerUUIDComponent](typeregistrypkg.NetSyncFlag),
+		typeregistrypkg.PkgT[player.ActingPlayerComponent](),
+		typeregistrypkg.PkgT[player.ActingConnectionComponent](typeregistrypkg.NetSyncFlag),
+		typeregistrypkg.PkgT[player.AssignPlayerActingConnectionEvent](typeregistrypkg.NetSyncFlag),
 
-		netsyncpkg.ComponentPkg[player.NameComponent],
-		netsyncpkg.ComponentPkg[player.ColorComponent],
-		netsyncpkg.ComponentPkg[player.PlayerUUIDComponent],
-		netsyncpkg.ComponentPkg[player.ActingConnectionComponent],
 		netsyncpkg.ComponentPkg[uuid.LinkUUIDComponent[player.OwnerLink]],
-
-		netsyncpkg.EventPkg[player.AssignPlayerActingConnectionEvent],
 
 		connectionpkg.ParentPkg(func(c ioc.Dic) func(parent ecs.EntityID, conn ecs.EntityID, comp player.PlayersConnectionComponent) {
 			s := ioc.Get[game.GameWorld](c)

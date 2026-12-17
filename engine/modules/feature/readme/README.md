@@ -44,7 +44,7 @@ Specialized component for rendering rules for preview field
 ```
 $ go test ./... -bench=.
 PASS
-ok  	engine/modules/feature/test	0.020s
+ok  	engine/modules/feature/test	0.014s
 ```
 ## Lines of code
 ```
@@ -67,6 +67,9 @@ SUM:                            14            222            116           1397
   - `engine.Logger`
   - `engine.Translation`
   - `engine.World`
+
+`engine/modules/codec/pkg`:
+  - `engine/modules/codec/pkg.PkgT`
 
 `engine/modules/ecs`:
   - `engine/modules/ecs.AnyComponentArray`
@@ -145,9 +148,6 @@ SUM:                            14            222            116           1397
 `engine/modules/translation`:
   - `engine/modules/translation.RegisterPhrase`
   - `engine/modules/translation.TypeWord`
-
-`engine/modules/typeregistry/pkg`:
-  - `engine/modules/typeregistry/pkg.PkgT`
 
 ### Third Party
 - `github.com/ogiusek/events`

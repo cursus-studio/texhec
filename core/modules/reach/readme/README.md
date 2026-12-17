@@ -9,11 +9,11 @@ goos: linux
 goarch: amd64
 pkg: core/modules/reach/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkDist-8                 	120405490	         9.943 ns/op
-Benchmark4TilesWithinReach-8    	12106434	        98.63 ns/op
-Benchmark12TilesWithinReach-8   	 8124784	       142.1 ns/op
+BenchmarkDist-8                 	100000000	        10.01 ns/op
+Benchmark4TilesWithinReach-8    	11670175	       102.9 ns/op
+Benchmark12TilesWithinReach-8   	 7868798	       153.3 ns/op
 PASS
-ok  	core/modules/reach/test	3.575s
+ok  	core/modules/reach/test	3.443s
 ```
 ## Lines of code
 ```
@@ -21,10 +21,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               8             60             27            382
+Go                               8             62             37            409
 Markdown                         2              0              0              2
 -------------------------------------------------------------------------------
-SUM:                            10             60             27            384
+SUM:                            10             62             37            411
 -------------------------------------------------------------------------------
 ```
 ## TODO

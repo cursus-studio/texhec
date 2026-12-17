@@ -3,7 +3,6 @@ package internal
 import (
 	"container/heap"
 	"core/modules/obstruction"
-	"core/modules/pathfind"
 	"core/modules/tile"
 	"engine/modules/grid"
 )
@@ -45,7 +44,7 @@ func (pq *PriorityQueue) Pop() any {
 }
 
 func heuristic(a, b grid.Coords) int {
-	return abs(int(a.X-b.X)) + abs(int(a.Y-b.Y))
+	return abs(int(a.X)-int(b.X)) + abs(int(a.Y)-int(b.Y))
 }
 
 func (s *service) findPath(
@@ -95,8 +94,7 @@ func (s *service) findPath(
 				Y: current.coords.Y + d.y,
 			}
 
-			step := pathfind.NewStep(neighborCoords.X, neighborCoords.Y)
-			if !s.Pathfind().CanStep(current.coords, size, obstruction, step) {
+			if !s.Pathfind().CanStep(current.coords, neighborCoords, size, obstruction) {
 				continue
 			}
 

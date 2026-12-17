@@ -14,12 +14,7 @@ func MapRelationPkg[IndexType comparable](
 ) ioc.Pkg {
 	return ioc.NewPkg(func(b ioc.Builder) {
 		ioc.Register(b, func(c ioc.Dic) relation.Service[IndexType] {
-			w := ioc.Get[ecs.World](c)
-			return onetokey.NewMapIndex(
-				w,
-				queryFactory,
-				componentIndex(w),
-			)
+			return onetokey.NewMapIndex(c, queryFactory, componentIndex)
 		})
 	})
 }

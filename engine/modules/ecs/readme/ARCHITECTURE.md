@@ -17,7 +17,7 @@ Lazy listener should be a default choice for modifying data.\
 Lazily modifying data allows us to do this in batches which is highly efficient
 
 ### Active listeners
-`OnUpsert` and `OnRemove` are active listeners.\
+`OnUpsert`, `OnRemove`, and `BeforeUnset` are active listeners.\
 They allow to instantly act on data modification but:
 - they are heavy and called for every single entity
 - using them can cause calling them too much in dependency loops
@@ -107,6 +107,7 @@ type AnyComponentArray interface {
 
 	OnUpsert(OnMod)
 	OnRemove(OnMod)
+	BeforeUnset(OnMod)
 }
 
 type ComponentsArray[Component any] interface {
@@ -161,6 +162,11 @@ Its less efficient then `BeforeGet`
 
 #### `OnRemove`
 It gets called instantly on component removal.
+
+#### `BeforeUnset`
+It gets called instantly before an existing component value is unset.\
+This happens before removing a component and before overwriting an existing component with `Set`.\
+The previous component value is still present in storage when this listener runs, so it can still be read.
 
 #### `Get`
 It returns entity component if entity has any.

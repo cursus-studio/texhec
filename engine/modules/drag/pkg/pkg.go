@@ -10,7 +10,7 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[drag.DraggableEvent],
+		typeregistrypkg.PkgT[drag.DraggableEvent](),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

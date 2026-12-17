@@ -11,12 +11,12 @@ goos: linux
 goarch: amd64
 pkg: engine/modules/prototype/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkClone1-8         	  561829	      2106 ns/op
-BenchmarkClone2-8         	  547321	      2149 ns/op
-BenchmarkManual1Clone-8   	54823017	        21.72 ns/op
-BenchmarkManual2Clone-8   	45089587	        26.40 ns/op
+BenchmarkClone1-8         	  349359	      3246 ns/op
+BenchmarkClone2-8         	  328048	      3375 ns/op
+BenchmarkManual1Clone-8   	57327379	        20.99 ns/op
+BenchmarkManual2Clone-8   	42722542	        27.95 ns/op
 PASS
-ok  	engine/modules/prototype/test	4.769s
+ok  	engine/modules/prototype/test	4.666s
 ```
 ## Lines of code
 ```
@@ -24,9 +24,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               7             46              4            194
+Go                               7             46              4            200
 -------------------------------------------------------------------------------
-SUM:                             7             46              4            194
+SUM:                             7             46              4            200
 -------------------------------------------------------------------------------
 ```
 ## Dependencies

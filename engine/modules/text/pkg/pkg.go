@@ -50,11 +50,11 @@ func (c *config) SetSize(size, normalizedYBaseline float64) {
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[text.BreakComponent],
-		typeregistrypkg.PkgT[text.TextComponent],
-		typeregistrypkg.PkgT[text.FontFamilyComponent],
-		typeregistrypkg.PkgT[text.FontSizeComponent],
-		typeregistrypkg.PkgT[text.AlignComponent],
+		typeregistrypkg.PkgT[text.BreakComponent](),
+		typeregistrypkg.PkgT[text.TextComponent](),
+		typeregistrypkg.PkgT[text.FontFamilyComponent](),
+		typeregistrypkg.PkgT[text.FontSizeComponent](),
+		typeregistrypkg.PkgT[text.AlignComponent](),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

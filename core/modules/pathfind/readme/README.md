@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               7            112             36            808
+Go                               7            102             33            774
 Markdown                         1              1              0              5
 -------------------------------------------------------------------------------
-SUM:                             8            113             36            813
+SUM:                             8            103             33            779
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -55,37 +55,37 @@ Research materials:
   - `core/modules/pathfind.Entity`
   - `core/modules/pathfind.ErrInvalidPath`
   - `core/modules/pathfind.FindPathEvent`
-  - `core/modules/pathfind.InvSpeed`
+  - `core/modules/pathfind.From`
+  - `core/modules/pathfind.IsMoving`
+  - `core/modules/pathfind.MovementLeft`
+  - `core/modules/pathfind.NewMovementLeft`
+  - `core/modules/pathfind.NewNextTileTarget`
   - `core/modules/pathfind.NewSpeed`
-  - `core/modules/pathfind.NewStep`
   - `core/modules/pathfind.NewTarget`
+  - `core/modules/pathfind.NextTileTargetComponent`
   - `core/modules/pathfind.PlayerContext`
   - `core/modules/pathfind.Region`
   - `core/modules/pathfind.Service`
   - `core/modules/pathfind.Speed`
   - `core/modules/pathfind.SpeedComponent`
-  - `core/modules/pathfind.Step`
-  - `core/modules/pathfind.StepComponent`
-  - `core/modules/pathfind.Target`
   - `core/modules/pathfind.TargetComponent`
+  - `core/modules/pathfind.TimePerTile`
+  - `core/modules/pathfind.To`
 
 `core/modules/tile`:
   - `core/modules/tile.Aligned`
   - `core/modules/tile.Blueprint`
-  - `core/modules/tile.Coord`
   - `core/modules/tile.Coords`
   - `core/modules/tile.ErrInvalidPosition`
-  - `core/modules/tile.ErrInvalidStep`
-  - `core/modules/tile.ErrPositionAndSpeedIsRequiredToStep`
   - `core/modules/tile.GetTile`
   - `core/modules/tile.Grid`
+  - `core/modules/tile.Lerp`
   - `core/modules/tile.NewPos`
   - `core/modules/tile.NewRot`
   - `core/modules/tile.NewSize`
   - `core/modules/tile.Pos`
   - `core/modules/tile.PosComponent`
   - `core/modules/tile.Rot`
-  - `core/modules/tile.RotComponent`
   - `core/modules/tile.Size`
   - `core/modules/tile.SizeComponent`
   - `core/modules/tile.UnloadChunkEvent`
@@ -113,7 +113,6 @@ Research materials:
 
 `engine/modules/feature/pkg`:
   - `engine/modules/feature/pkg.Config`
-  - `engine/modules/feature/pkg.FeatureComponentPkg`
   - `engine/modules/feature/pkg.RegisterFeature`
   - `engine/modules/feature/pkg.RegisterRuleToField`
 
@@ -143,11 +142,8 @@ Research materials:
   - `engine/modules/grid/pkg.PkgT`
 
 `engine/modules/loop`:
+  - `engine/modules/loop.Delta`
   - `engine/modules/loop.TickEvent`
-
-`engine/modules/netsync/pkg`:
-  - `engine/modules/netsync/pkg.ComponentPkg`
-  - `engine/modules/netsync/pkg.EventPkg`
 
 `engine/modules/relation`:
   - `engine/modules/relation.Get`
@@ -157,6 +153,8 @@ Research materials:
   - `engine/modules/relation/pkg.MapRelationPkg`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.FeatureFlag`
+  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
 
 `engine/modules/uuid`:
@@ -165,7 +163,6 @@ Research materials:
   - `engine/modules/uuid.UUID`
 
 ### Third Party
-- `github.com/go-gl/mathgl/mgl32`
 - `github.com/ogiusek/events`
 - `github.com/ogiusek/ioc/v2`
 - `golang.org/x/exp/constraints`

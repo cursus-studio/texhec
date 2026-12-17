@@ -93,6 +93,8 @@ func NewService(c ioc.Dic) lobby.Service {
 
 	events.Listen(s.EventsBuilder(), s.onGenerate)
 
+	s.Player().ActingConnection().OnRemove(s.OnActingConnectionRemoved)
+
 	return s
 }
 

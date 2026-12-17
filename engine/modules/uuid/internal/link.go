@@ -18,6 +18,7 @@ func NewLinkService[Wrapped any](c ioc.Dic) uuid.LinkService[Wrapped] {
 	s := ioc.GetServices[*linkService[Wrapped]](c)
 	s.linkUUID = ecs.GetComponentArray[uuid.LinkUUIDComponent[Wrapped]](s.World())
 	s.cache = ecs.GetComponentArray[uuid.LinkCacheComponent[Wrapped]](s.World())
+	s.UUID().BeforeUnset(s.Cache().Remove)
 	return s
 }
 
@@ -28,10 +29,10 @@ func (s *linkService[Wrapped]) Cache() ecs.ComponentArray[uuid.LinkCacheComponen
 	return s.cache
 }
 func (s *linkService[Wrapped]) Get(linkSrc ecs.EntityID) (linkDst ecs.EntityID, ok bool) {
-	if cache, ok := s.cache.Get(linkSrc); ok {
+	if cache, ok := s.Cache().Get(linkSrc); ok {
 		return cache.Entity, true
 	}
-	link, ok := s.linkUUID.Get(linkSrc)
+	link, ok := s.UUID().Get(linkSrc)
 	if !ok {
 		return 0, false
 	}
@@ -39,7 +40,7 @@ func (s *linkService[Wrapped]) Get(linkSrc ecs.EntityID) (linkDst ecs.EntityID, 
 	if !ok {
 		return 0, false
 	}
-	s.cache.Set(linkSrc, uuid.NewLinkCache[Wrapped](entity))
+	s.Cache().Set(linkSrc, uuid.NewLinkCache[Wrapped](entity))
 	return entity, true
 }
 

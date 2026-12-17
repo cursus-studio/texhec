@@ -19,35 +19,32 @@ type service struct {
 	game.GameWorld `inject:""`
 	*regionsService
 
-	target ecs.ComponentArray[pathfind.TargetComponent]
-	speed  ecs.ComponentArray[pathfind.SpeedComponent]
-	step   ecs.ComponentArray[pathfind.StepComponent]
+	nextTileTarget ecs.ComponentArray[pathfind.NextTileTargetComponent]
+	target         ecs.ComponentArray[pathfind.TargetComponent]
+	speed          ecs.ComponentArray[pathfind.SpeedComponent]
 }
 
 func NewService(c ioc.Dic) pathfind.Service {
 	s := ioc.GetServices[*service](c)
 	s.regionsService = newRegionService(c)
+	s.nextTileTarget = ecs.GetComponentArray[pathfind.NextTileTargetComponent](s.World())
 	s.target = ecs.GetComponentArray[pathfind.TargetComponent](s.World())
 	s.speed = ecs.GetComponentArray[pathfind.SpeedComponent](s.World())
-	s.step = ecs.GetComponentArray[pathfind.StepComponent](s.World())
 
 	return s
 }
 
 func (s *service) Register() error {
-	for i := 1; i < 256; i++ {
-		invSpeedTable[i] = 1. / tile.Coord(i)
-	}
-
 	events.Listen(s.EventsBuilder(), s.FindPath)
-	events.Listen(s.EventsBuilder(), s.StepOnTick)
 	events.Listen(s.EventsBuilder(), s.PathfindOnTick)
 	return nil
 }
 
+func (s *service) NextTileTarget() ecs.ComponentArray[pathfind.NextTileTargetComponent] {
+	return s.nextTileTarget
+}
 func (s *service) Target() ecs.ComponentArray[pathfind.TargetComponent] { return s.target }
 func (s *service) Speed() ecs.ComponentArray[pathfind.SpeedComponent]   { return s.speed }
-func (s *service) Step() ecs.ComponentArray[pathfind.StepComponent]     { return s.step }
 
 func (s *service) CanMove(entityUUID actions.Entity) error {
 	entity, ok := s.UUID().Entity(uuid.UUID(entityUUID))
@@ -84,12 +81,11 @@ func (s *service) CanMoveTo(entityUUID actions.Entity, rawCoords actions.Coords)
 func abs[Number constraints.Float | constraints.Integer](n Number) Number { return max(-n, n) }
 
 func (s *service) CanStep(
-	pos grid.Coords,
+	pos, to grid.Coords,
 	size tile.SizeComponent,
 	obstructionComp obstruction.ObstructionComponent,
-	step pathfind.StepComponent,
 ) bool {
-	isValidStep := abs(step.X-pos.X)+abs(step.Y-pos.Y) == abs(grid.Coord(1))
+	isValidStep := abs(to.X-pos.X)+abs(to.Y-pos.Y) == abs(grid.Coord(1))
 	if !isValidStep {
 		return false
 	}
@@ -99,18 +95,18 @@ func (s *service) CanStep(
 	var aabbSize tile.SizeComponent
 
 	// aabb size
-	if pos.X != step.X {
+	if pos.X != to.X {
 		aabbSize = tile.NewSize(1, size.Y)
-	} else if pos.Y != step.Y {
+	} else if pos.Y != to.Y {
 		aabbSize = tile.NewSize(size.X, 1)
 	}
 	// aabb pos
-	if pos.X < step.X {
-		aabbPos = tile.NewPos(step.X+size.X-1, step.Y)
-	} else if pos.Y < step.Y {
-		aabbPos = tile.NewPos(step.X, step.Y+size.Y-1)
+	if pos.X < to.X {
+		aabbPos = tile.NewPos(to.X+size.X-1, to.Y)
+	} else if pos.Y < to.Y {
+		aabbPos = tile.NewPos(to.X, to.Y+size.Y-1)
 	} else {
-		aabbPos = tile.NewPos(step.Coords.Coords())
+		aabbPos = tile.NewPos(to.Coords())
 	}
 	// perform is step destination occupied
 	if collisions := s.Obstruction().Collisions(obstruction.NewAABB(aabbPos, aabbSize), obstructionComp.Obstruction); len(collisions) != 0 {

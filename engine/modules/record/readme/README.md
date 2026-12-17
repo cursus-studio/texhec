@@ -17,12 +17,12 @@ goos: linux
 goarch: amd64
 pkg: engine/modules/record/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkEntityRecording-8                  	  268273	      4266 ns/op
-BenchmarkCreateNEntitiesEntityRecording-8   	 9488071	       155.3 ns/op
-BenchmarkEntityApply1Entities-8             	 5460278	       192.7 ns/op
-BenchmarkEntityApply10Entities-8            	 2164293	       564.8 ns/op
+BenchmarkEntityRecording-8                  	  356324	      3527 ns/op
+BenchmarkCreateNEntitiesEntityRecording-8   	 9657697	       134.6 ns/op
+BenchmarkEntityApply1Entities-8             	 6783570	       188.6 ns/op
+BenchmarkEntityApply10Entities-8            	 2028129	       586.2 ns/op
 PASS
-ok  	engine/modules/record/test	5.986s
+ok  	engine/modules/record/test	5.938s
 ```
 ## Lines of code
 ```

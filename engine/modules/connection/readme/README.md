@@ -6,7 +6,7 @@ defines connection and stores it in component
 ```
 $ go test ./... -bench=.
 PASS
-ok  	engine/modules/connection/test	0.035s
+ok  	engine/modules/connection/test	0.033s
 ```
 ## Lines of code
 ```
@@ -30,6 +30,9 @@ SUM:                             9            141             40            638
   - `engine.Logger`
   - `engine.UUID`
   - `engine.World`
+
+`engine/modules/codec/pkg`:
+  - `engine/modules/codec/pkg.PkgT`
 
 `engine/modules/connection`:
   - `engine/modules/connection.Close`

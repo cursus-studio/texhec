@@ -15,7 +15,4 @@ type Service interface {
 
 type SmoothConstraint[Component any] interface {
 	transition.LerpConstraint[Component]
-	// this method is a tag that component is smoothed
-	// each lerpable component with this method will automatically be registered to be smoothed
-	Smooth()
 }

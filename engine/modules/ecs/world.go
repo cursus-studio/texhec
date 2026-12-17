@@ -5,6 +5,12 @@ import (
 	"engine/modules/ecs/internal/ecstypes"
 )
 
+// events
+
+func NewRemoveEntityEvent(entity ecstypes.EntityID) ecstypes.RemoveEntityEvent {
+	return ecstypes.NewRemoveEntityEvent(entity)
+}
+
 // dirty set
 type DirtySet = ecstypes.DirtySet
 

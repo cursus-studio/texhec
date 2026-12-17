@@ -24,8 +24,9 @@ type componentArray[Component any] struct {
 	onUpsert   []ecstypes.OnMod
 	bulkUpsert []ecstypes.EntityID
 
-	onRemove   []ecstypes.OnMod
-	bulkRemove []ecstypes.EntityID
+	onRemove    []ecstypes.OnMod
+	beforeUnset []ecstypes.OnMod
+	bulkRemove  []ecstypes.EntityID
 }
 
 type Equaler[T any] interface {
@@ -64,6 +65,7 @@ func newComponentArray[Component any](entities entitiesImpl) *componentArray[Com
 		onUpsert:      nil,
 		bulkUpsert:    nil,
 		onRemove:      nil,
+		beforeUnset:   nil,
 		bulkRemove:    nil,
 	}
 	return array
@@ -75,6 +77,11 @@ func (c *componentArray[Component]) Set(entity ecstypes.EntityID, component Comp
 		return
 	}
 	c.entities.EnsureExists(entity)
+	if ok {
+		for _, onMod := range c.beforeUnset {
+			onMod(entity)
+		}
+	}
 	c.components.Set(entity, component)
 	if c.preparingBulk {
 		c.bulkUpsert = append(c.bulkUpsert, entity)
@@ -102,6 +109,38 @@ func (c *componentArray[Component]) SetEmpty(empty Component) { c.empty = empty 
 func (c *componentArray[Component]) GetEmpty() Component      { return c.empty }
 
 func (c *componentArray[Component]) Remove(entity ecstypes.EntityID) {
+	if _, ok := c.components.Get(entity); !ok {
+		return
+	}
+	for _, onMod := range c.beforeUnset {
+		onMod(entity)
+	}
+	c.components.Remove(entity)
+	if c.preparingBulk {
+		c.bulkRemove = append(c.bulkRemove, entity)
+	} else {
+		for _, onMod := range c.onRemove {
+			onMod(entity)
+		}
+	}
+	for _, dirtySet := range c.dirtySets.Get() {
+		if !dirtySet.Ok() {
+			c.dirtySets.RemoveElements(dirtySet)
+			continue
+		}
+		dirtySet.Dirty(entity)
+	}
+}
+
+func (c *componentArray[Component]) CallRemoveListener(entity ecstypes.EntityID) {
+	if _, ok := c.components.Get(entity); !ok {
+		return
+	}
+	for _, onMod := range c.beforeUnset {
+		onMod(entity)
+	}
+}
+func (c *componentArray[Component]) RawRemove(entity ecstypes.EntityID) {
 	if _, ok := c.components.Get(entity); !ok {
 		return
 	}
@@ -228,11 +267,12 @@ func (c *componentArray[Component]) CommitBulk() {
 func (c *componentArray[Component]) OnUpsert(onUpsert ecstypes.OnMod) {
 	c.onUpsert = append(c.onUpsert, onUpsert)
 }
-
 func (c *componentArray[Component]) OnRemove(onRemove ecstypes.OnMod) {
 	c.onRemove = append(c.onRemove, onRemove)
 }
-
+func (c *componentArray[Component]) BeforeUnset(beforeUnset ecstypes.OnMod) {
+	c.beforeUnset = append(c.beforeUnset, beforeUnset)
+}
 func (c *componentArray[Component]) OnMod(onMod ecstypes.OnMod) {
 	c.OnUpsert(onMod)
 	c.OnRemove(onMod)

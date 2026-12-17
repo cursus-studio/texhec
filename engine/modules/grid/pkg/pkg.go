@@ -35,10 +35,10 @@ type Config interface {
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[grid.Coords],
-		typeregistrypkg.PkgT[grid.ChunkCoordsComponent],
-		typeregistrypkg.PkgT[grid.ClickEvent],
-		typeregistrypkg.PkgT[grid.HoverEvent],
+		typeregistrypkg.PkgT[grid.Coords](),
+		typeregistrypkg.PkgT[grid.ChunkCoordsComponent](),
+		typeregistrypkg.PkgT[grid.ClickEvent](),
+		typeregistrypkg.PkgT[grid.HoverEvent](),
 
 		relationpkg.MapRelationPkg(
 			func(w ecs.World) ecs.DirtySet {
@@ -68,7 +68,7 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 
 func PkgT[Tile grid.TileConstraint](b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[grid.ChunkComponent[Tile]],
+		typeregistrypkg.PkgT[grid.ChunkComponent[Tile]](),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

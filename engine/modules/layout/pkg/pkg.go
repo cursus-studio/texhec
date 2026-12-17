@@ -10,9 +10,9 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[layout.AlignComponent],
-		typeregistrypkg.PkgT[layout.GapComponent],
-		typeregistrypkg.PkgT[layout.OrderComponent],
+		typeregistrypkg.PkgT[layout.AlignComponent](),
+		typeregistrypkg.PkgT[layout.GapComponent](),
+		typeregistrypkg.PkgT[layout.OrderComponent](),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

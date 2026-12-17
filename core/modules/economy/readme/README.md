@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             31              2            180
+Go                               3             30              2            177
 Markdown                         1              0              0              1
 -------------------------------------------------------------------------------
-SUM:                             4             31              2            181
+SUM:                             4             30              2            178
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -57,9 +57,6 @@ SUM:                             4             31              2            181
   - `engine/modules/loop.FrameEvent`
   - `engine/modules/loop.TickEvent`
 
-`engine/modules/netsync/pkg`:
-  - `engine/modules/netsync/pkg.ComponentPkg`
-
 `engine/modules/text`:
   - `engine/modules/text.Align`
   - `engine/modules/text.Break`
@@ -83,7 +80,9 @@ SUM:                             4             31              2            181
   - `engine/modules/transform.RelativePos`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
+  - `engine/modules/typeregistry/pkg.SmoothFlag`
 
 ### Third Party
 - `github.com/ogiusek/events`

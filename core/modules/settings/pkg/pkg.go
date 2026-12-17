@@ -10,7 +10,7 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[settings.EnterSettingsEvent],
+		typeregistrypkg.PkgT[settings.EnterSettingsEvent](),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

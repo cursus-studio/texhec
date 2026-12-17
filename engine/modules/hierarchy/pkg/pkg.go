@@ -11,7 +11,7 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[hierarchy.ParentComponent],
+		typeregistrypkg.PkgT[hierarchy.ParentComponent](),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)
@@ -23,7 +23,7 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 func PkgT[Component any]() ioc.Pkg {
 	return ioc.NewPkg(func(b ioc.Builder) {
 		pkgs := []ioc.Pkg{
-			typeregistrypkg.PkgT[hierarchy.InheritComponent[Component]],
+			typeregistrypkg.PkgT[hierarchy.InheritComponent[Component]](),
 		}
 		for _, pkg := range pkgs {
 			pkg(b)

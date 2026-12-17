@@ -6,7 +6,6 @@ import (
 	"core/modules/economy/internal"
 	"engine/modules/ecs"
 	"engine/modules/entityregistry"
-	netsyncpkg "engine/modules/netsync/pkg"
 	typeregistrypkg "engine/modules/typeregistry/pkg"
 	"errors"
 	"fmt"
@@ -17,11 +16,9 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[economy.WalletComponent],
-		typeregistrypkg.PkgT[economy.FactoryComponent],
-		typeregistrypkg.PkgT[economy.CostComponent],
-
-		netsyncpkg.ComponentPkg[economy.WalletComponent],
+		typeregistrypkg.PkgT[economy.WalletComponent](typeregistrypkg.SmoothFlag | typeregistrypkg.NetSyncFlag),
+		typeregistrypkg.PkgT[economy.FactoryComponent](),
+		typeregistrypkg.PkgT[economy.CostComponent](),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

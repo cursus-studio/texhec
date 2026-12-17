@@ -10,7 +10,7 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[scene.ChangeSceneEvent],
+		typeregistrypkg.PkgT[scene.ChangeSceneEvent](),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

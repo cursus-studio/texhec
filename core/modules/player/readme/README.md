@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             45             12            332
+Go                               3             44             12            318
 Markdown                         2              0              0              3
 -------------------------------------------------------------------------------
-SUM:                             5             45             12            335
+SUM:                             5             44             12            321
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -85,7 +85,6 @@ Perhaps attach `PlayerComponent` to camera.
   - `engine/modules/netsync/pkg.AddGenericEventValidation`
   - `engine/modules/netsync/pkg.ComponentPkg`
   - `engine/modules/netsync/pkg.Config`
-  - `engine/modules/netsync/pkg.EventPkg`
 
 `engine/modules/relation`:
   - `engine/modules/relation.Service`
@@ -94,6 +93,7 @@ Perhaps attach `PlayerComponent` to camera.
   - `engine/modules/relation/pkg.MapRelationPkg`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
 
 `engine/modules/uuid`:

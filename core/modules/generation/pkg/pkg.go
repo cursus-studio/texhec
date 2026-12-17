@@ -7,7 +7,6 @@ import (
 	"engine/modules/ecs"
 	"engine/modules/entityregistry"
 	"engine/modules/grid"
-	netsyncpkg "engine/modules/netsync/pkg"
 	typeregistrypkg "engine/modules/typeregistry/pkg"
 	"math/bits"
 	"runtime"
@@ -18,9 +17,7 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[generation.GeneratorComponent],
-
-		netsyncpkg.ComponentPkg[generation.GeneratorComponent],
+		typeregistrypkg.PkgT[generation.GeneratorComponent](typeregistrypkg.NetSyncFlag),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

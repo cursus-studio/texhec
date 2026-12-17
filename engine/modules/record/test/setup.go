@@ -28,7 +28,7 @@ type Setup struct {
 func NewSetup() Setup {
 	c := ioc.NewContainer(
 		enginepkg.Pkg,
-		typeregistrypkg.PkgT[Component],
+		typeregistrypkg.PkgT[Component](),
 	)
 
 	s := Setup{

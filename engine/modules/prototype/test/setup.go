@@ -30,8 +30,8 @@ type Setup struct {
 func NewSetup() Setup {
 	c := ioc.NewContainer(
 		enginepkg.Pkg,
-		typeregistrypkg.PkgT[Cloned1Component],
-		typeregistrypkg.PkgT[Cloned2Component],
+		typeregistrypkg.PkgT[Cloned1Component](),
+		typeregistrypkg.PkgT[Cloned2Component](),
 	)
 
 	s := ioc.GetServices[Setup](c)

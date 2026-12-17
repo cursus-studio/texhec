@@ -17,6 +17,7 @@ import (
 	"core/modules/settings"
 	"core/modules/tile"
 	"core/modules/ui"
+	"core/modules/win"
 	"engine"
 	"engine/modules/scene"
 
@@ -43,6 +44,7 @@ type GameWorld struct {
 	Settings    ioc.Lazy[settings.Service]    `inject:""`
 	Tile        ioc.Lazy[tile.Service]        `inject:""`
 	Ui          ioc.Lazy[ui.Service]          `inject:""`
+	Win         ioc.Lazy[win.Service]         `inject:""`
 }
 
 // [PlayBuilder] [SettingsBuilder] [CreditsBuilder]

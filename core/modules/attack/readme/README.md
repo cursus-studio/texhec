@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               4             38              3            305
+Go                               4             35              4            315
 Markdown                         1              0              0              1
 -------------------------------------------------------------------------------
-SUM:                             5             38              3            306
+SUM:                             5             35              4            316
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -62,6 +62,7 @@ SUM:                             5             38              3            306
   - `core/modules/obstruction.Obstruction`
 
 `core/modules/pathfind`:
+  - `core/modules/pathfind.CoordsRegion`
   - `core/modules/pathfind.EntityRegion`
   - `core/modules/pathfind.NewTarget`
   - `core/modules/pathfind.Speed`
@@ -78,6 +79,7 @@ SUM:                             5             38              3            306
   - `core/modules/reach/pkg.PkgT`
 
 `core/modules/tile`:
+  - `core/modules/tile.Aligned`
   - `core/modules/tile.NewPos`
   - `core/modules/tile.Pos`
   - `core/modules/tile.Size`
@@ -96,7 +98,6 @@ SUM:                             5             38              3            306
 
 `engine/modules/feature/pkg`:
   - `engine/modules/feature/pkg.Config`
-  - `engine/modules/feature/pkg.FeatureComponentPkg`
   - `engine/modules/feature/pkg.RegisterFeature`
   - `engine/modules/feature/pkg.RegisterRuleToField`
 
@@ -109,15 +110,14 @@ SUM:                             5             38              3            306
   - `engine/modules/loop.FrameEvent`
   - `engine/modules/loop.TickEvent`
 
-`engine/modules/netsync/pkg`:
-  - `engine/modules/netsync/pkg.ComponentPkg`
-  - `engine/modules/netsync/pkg.EventPkg`
-
 `engine/modules/transition`:
   - `engine/modules/transition.LerpInt`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.FeatureFlag`
+  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
+  - `engine/modules/typeregistry/pkg.SmoothFlag`
 
 `engine/modules/uuid`:
   - `engine/modules/uuid.Entity`

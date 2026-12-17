@@ -26,8 +26,8 @@ func (s *serviceT[Component]) Reach() ecs.ComponentArray[reach.ReachComponent[Co
 	return s.component
 }
 func (s *serviceT[Component]) Reaches(fromEntity, toEntity ecs.EntityID) bool {
-	reach, _ := s.component.Get(fromEntity)
-	if reach.Reach == 0 {
+	reach, ok := s.component.Get(fromEntity)
+	if !ok {
 		return false
 	}
 
@@ -72,19 +72,27 @@ func (s *serviceT[Component]) TilesFrom(
 	size tile.SizeComponent,
 	reach reach.ReachComponent[Component],
 ) []grid.Coords {
-	if reach.Reach == 0 {
-		return nil
-	}
-	start, aligned := pos.Aligned()
-	if !aligned {
-		return nil
-	}
+	start, _ := pos.Aligned()
 	r := grid.Coord(math.Sqrt(float64(reach.Reach)))
 
 	min := grid.NewCoords(start.X-r, start.Y-r)
 	max := grid.NewCoords(start.X+size.X+r-1, start.Y+size.Y+r-1)
 
-	tiles := make([]grid.Coords, 0, (max.X-min.X)*(max.Y-min.Y))
+	posCoords, aligned := pos.Aligned()
+	side := size.X
+	if !aligned {
+		side += 1
+	}
+
+	tiles := make([]grid.Coords, 0, (max.X-min.X)*(max.Y-min.Y)+side*side)
+	for x := range side {
+		for y := range side {
+			tiles = append(tiles, grid.NewCoords(posCoords.X+x, posCoords.Y+y))
+		}
+	}
+	if reach.Reach == 0 {
+		return tiles
+	}
 
 	for y := min.Y; y <= max.Y || (min.Y > max.Y && y >= min.Y); y++ {
 		for x := min.X; x <= max.X || (min.X > max.X && x >= min.X); x++ {

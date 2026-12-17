@@ -9,9 +9,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               7            135             36            751
+Go                               7            131             35            756
 -------------------------------------------------------------------------------
-SUM:                             7            135             36            751
+SUM:                             7            131             35            756
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -29,11 +29,11 @@ SUM:                             7            135             36            751
   - `core/modules/definitions.Assets`
   - `core/modules/definitions.AwaitingHost`
   - `core/modules/definitions.Blank`
+  - `core/modules/definitions.Brain`
   - `core/modules/definitions.Btn`
   - `core/modules/definitions.CenterChunkGenerator`
   - `core/modules/definitions.Closed`
   - `core/modules/definitions.Connection`
-  - `core/modules/definitions.Farm`
   - `core/modules/definitions.Generate`
   - `core/modules/definitions.Hud`
   - `core/modules/definitions.Input`
@@ -183,10 +183,6 @@ SUM:                             7            135             36            751
   - `engine/modules/netsync.ClientsComponent`
   - `engine/modules/netsync.Server`
 
-`engine/modules/netsync/pkg`:
-  - `engine/modules/netsync/pkg.ComponentPkg`
-  - `engine/modules/netsync/pkg.EventPkg`
-
 `engine/modules/render`:
   - `engine/modules/render.Color`
   - `engine/modules/render.Mesh`
@@ -233,6 +229,7 @@ SUM:                             7            135             36            751
   - `engine/modules/translation.PhraseKey`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
 
 `engine/modules/uuid`:

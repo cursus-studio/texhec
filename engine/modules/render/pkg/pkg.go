@@ -22,10 +22,10 @@ import (
 
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
-		typeregistrypkg.PkgT[render.MeshComponent],
-		typeregistrypkg.PkgT[render.TextureComponent],
-		typeregistrypkg.PkgT[render.TextureFrameComponent],
-		typeregistrypkg.PkgT[render.ColorComponent],
+		typeregistrypkg.PkgT[render.MeshComponent](),
+		typeregistrypkg.PkgT[render.TextureComponent](),
+		typeregistrypkg.PkgT[render.TextureFrameComponent](typeregistrypkg.TransitionFlag),
+		typeregistrypkg.PkgT[render.ColorComponent](typeregistrypkg.SmoothFlag),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)

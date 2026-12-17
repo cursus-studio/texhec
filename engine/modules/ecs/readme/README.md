@@ -19,7 +19,7 @@ Lazy listener should be a default choice for modifying data.\
 Lazily modifying data allows us to do this in batches which is highly efficient
 
 ### Active listeners
-`OnUpsert` and `OnRemove` are active listeners.\
+`OnUpsert`, `OnRemove`, and `BeforeUnset` are active listeners.\
 They allow to instantly act on data modification but:
 - they are heavy and called for every single entity
 - using them can cause calling them too much in dependency loops
@@ -109,6 +109,7 @@ type AnyComponentArray interface {
 
 	OnUpsert(OnMod)
 	OnRemove(OnMod)
+	BeforeUnset(OnMod)
 }
 
 type ComponentsArray[Component any] interface {
@@ -164,6 +165,11 @@ Its less efficient then `BeforeGet`
 #### `OnRemove`
 It gets called instantly on component removal.
 
+#### `BeforeUnset`
+It gets called instantly before an existing component value is unset.\
+This happens before removing a component and before overwriting an existing component with `Set`.\
+The previous component value is still present in storage when this listener runs, so it can still be read.
+
 #### `Get`
 It returns entity component if entity has any.
 Else it returns default value and `false` (`false` standing for !ok).
@@ -209,26 +215,26 @@ goos: linux
 goarch: amd64
 pkg: engine/modules/ecs/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkDirtySetDirty-8               	136779376	         8.510 ns/op
-BenchmarkDirtySetDirtyInversed-8       	142420308	         7.598 ns/op
-BenchmarkDirtySetGet-8                 	364334444	         3.291 ns/op
-BenchmarkDirtySetDirtyAndGet-8         	172570784	         6.984 ns/op
-BenchmarkDirtySetDirtyAnd1Get-8        	128563323	         9.322 ns/op
-Benchmark4SavesWith7Systems-8          	28424787	        40.80 ns/op
-Benchmark16SavesWith7Systems-8         	 6945501	       169.0 ns/op
-Benchmark256SavesWith7Systems-8        	  466573	      2578 ns/op
-Benchmark4096SavesWith7Systems-8       	   28816	     41169 ns/op
-Benchmark16384SavesWith7Systems-8      	    6309	    165026 ns/op
-Benchmark65536SavesWith7Systems-8      	    1830	    658071 ns/op
-Benchmark262144SavesWith7Systems-8     	     454	   2627196 ns/op
-BenchmarkGetComponent-8                	82656285	        14.60 ns/op
-BenchmarkCreateComponents-8            	41006534	        30.88 ns/op
-BenchmarkUpdateComponents-8            	100000000	        10.46 ns/op
-BenchmarkRemoveComponent-8             	  110287	    117774 ns/op
-BenchmarkRemoveEntityWithComponent-8   	  111123	    123029 ns/op
-BenchmarkRemoveEntity-8                	60122199	        21.47 ns/op
+BenchmarkDirtySetDirty-8               	139404620	         7.755 ns/op
+BenchmarkDirtySetDirtyInversed-8       	154386668	         7.740 ns/op
+BenchmarkDirtySetGet-8                 	365460080	         3.257 ns/op
+BenchmarkDirtySetDirtyAndGet-8         	173390798	         6.961 ns/op
+BenchmarkDirtySetDirtyAnd1Get-8        	128865391	         8.694 ns/op
+Benchmark4SavesWith7Systems-8          	28269934	        41.20 ns/op
+Benchmark16SavesWith7Systems-8         	 7051122	       171.1 ns/op
+Benchmark256SavesWith7Systems-8        	  449125	      2660 ns/op
+Benchmark4096SavesWith7Systems-8       	   28876	     41831 ns/op
+Benchmark16384SavesWith7Systems-8      	    7149	    167008 ns/op
+Benchmark65536SavesWith7Systems-8      	    1720	    664653 ns/op
+Benchmark262144SavesWith7Systems-8     	     451	   2712174 ns/op
+BenchmarkGetComponent-8                	82205468	        14.74 ns/op
+BenchmarkCreateComponents-8            	39062443	        31.14 ns/op
+BenchmarkUpdateComponents-8            	100000000	        10.39 ns/op
+BenchmarkRemoveComponent-8             	  111075	    118368 ns/op
+BenchmarkRemoveEntityWithComponent-8   	  110716	    118682 ns/op
+BenchmarkRemoveEntity-8                	58592830	        17.76 ns/op
 PASS
-ok  	engine/modules/ecs/test	58.805s
+ok  	engine/modules/ecs/test	56.335s
 ```
 ## Lines of code
 ```
@@ -236,10 +242,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              13            224             45            955
-Markdown                         1             44              0            157
+Go                              13            229             48           1019
+Markdown                         1             45              0            162
 -------------------------------------------------------------------------------
-SUM:                            14            268             45           1112
+SUM:                            14            274             48           1181
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -256,4 +262,5 @@ SUM:                            14            268             45           1112
   - `engine/modules/ecs.World`
 
 ### Third Party
+- `github.com/ogiusek/events`
 - `github.com/ogiusek/ioc/v2`

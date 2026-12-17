@@ -6,7 +6,7 @@ defines how obstruction map is stored and accessed
 ```
 $ go test ./... -bench=.
 PASS
-ok  	core/modules/obstruction/test	0.037s
+ok  	core/modules/obstruction/test	0.013s
 ```
 ## Lines of code
 ```
@@ -14,9 +14,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               6             56             11            317
+Go                               6             55             11            318
 -------------------------------------------------------------------------------
-SUM:                             6             56             11            317
+SUM:                             6             55             11            318
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -28,6 +28,7 @@ SUM:                             6             56             11            317
 `core/modules/definitions`:
   - `core/modules/definitions.AirspaceObstruction`
   - `core/modules/definitions.LowlandObstruction`
+  - `core/modules/definitions.ObjectLayer`
   - `core/modules/definitions.WaterObstruction`
 
 `core/modules/obstruction`:
@@ -46,6 +47,8 @@ SUM:                             6             56             11            317
 `core/modules/tile`:
   - `core/modules/tile.Coord`
   - `core/modules/tile.ErrInvalidPosition`
+  - `core/modules/tile.Layer`
+  - `core/modules/tile.NewLayer`
   - `core/modules/tile.Pos`
   - `core/modules/tile.PosComponent`
   - `core/modules/tile.Size`
@@ -88,9 +91,6 @@ SUM:                             6             56             11            317
 `engine/modules/grid/pkg`:
   - `engine/modules/grid/pkg.PkgT`
 
-`engine/modules/netsync/pkg`:
-  - `engine/modules/netsync/pkg.ComponentPkg`
-
 `engine/modules/record`:
   - `engine/modules/record.AddToConfig`
   - `engine/modules/record.ComponentGetter`
@@ -102,6 +102,7 @@ SUM:                             6             56             11            317
   - `engine/modules/record.Stop`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
 
 `engine/modules/uuid`:

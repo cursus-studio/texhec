@@ -37,7 +37,7 @@ func NewSetup() Setup {
 	messages := []Message{}
 	c := ioc.NewContainer(
 		enginepkg.Pkg,
-		typeregistrypkg.PkgT[Message],
+		typeregistrypkg.PkgT[Message](),
 		func(b ioc.Builder) {
 			ioc.Wrap(b, func(c ioc.Dic, builder events.Builder) {
 				events.Listen(builder, func(msg Message) {

@@ -9,40 +9,42 @@ import (
 	"engine/modules/grid"
 	"engine/modules/uuid"
 	"errors"
-
-	"golang.org/x/exp/constraints"
+	"time"
 )
 
 var (
 	ErrInvalidPath error = errors.New("pathfind:invalid path")
 )
 
-// all entities without [tile.StepComponent] get one on tick which will move them towards target
+type NextTileTargetComponent struct {
+	From, To     grid.Coords
+	MovementLeft time.Duration
+}
 type TargetComponent struct {
 	grid.Coords
 }
 
-func NewTarget(coords grid.Coords) TargetComponent {
-	return TargetComponent{coords}
+func NewNextTileTarget(from, to grid.Coords, movementLeft time.Duration) NextTileTargetComponent {
+	return NextTileTargetComponent{from, to, movementLeft}
 }
+func NewMovementLeft(movementLeft time.Duration) NextTileTargetComponent {
+	return NextTileTargetComponent{MovementLeft: movementLeft}
+}
+func NewTarget(coords grid.Coords) TargetComponent { return TargetComponent{coords} }
+
+func (s *NextTileTargetComponent) IsMoving() bool { return s.From != s.To }
 
 //
 
+// change speed to store tiles per second
+// remove step component
 type SpeedComponent struct {
-	InvSpeed int8 // ticks to move one tile
+	TimePerTile time.Duration
 }
 
-func NewSpeed[Number constraints.Integer](invSpeed Number) SpeedComponent {
-	return SpeedComponent{int8(invSpeed)}
+func NewSpeed(timePerTime time.Duration) SpeedComponent {
+	return SpeedComponent{timePerTime}
 }
-
-//
-
-// Step coords should be +/- 1 x or y from current target position.
-// Otherwise step will be removed and warning will be logged.
-type StepComponent struct{ grid.Coords }
-
-func NewStep(x, y grid.Coord) StepComponent { return StepComponent{grid.NewCoords(x, y)} }
 
 //
 
@@ -53,9 +55,9 @@ var NotARegion = ^Region(0)
 
 type Service interface {
 	ecs.SystemRegister
+	NextTileTarget() ecs.ComponentArray[NextTileTargetComponent]
 	Target() ecs.ComponentArray[TargetComponent]
 	Speed() ecs.ComponentArray[SpeedComponent]
-	Step() ecs.ComponentArray[StepComponent]
 
 	CanMove(actions.Entity) error
 	CanMoveTo(actions.Entity, actions.Coords) error
@@ -70,10 +72,9 @@ type Service interface {
 	FindPath(FindPathEvent)
 
 	CanStep(
-		grid.Coords,
-		tile.SizeComponent,
-		obstruction.ObstructionComponent,
-		StepComponent,
+		from, to grid.Coords,
+		size tile.SizeComponent,
+		obstruction obstruction.ObstructionComponent,
 	) bool
 }
 
