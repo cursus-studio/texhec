@@ -6,7 +6,7 @@ defines how obstruction map is stored and accessed
 ```
 $ go test ./... -bench=.
 PASS
-ok  	core/modules/obstruction/test	0.013s
+ok  	core/modules/obstruction/test	0.014s
 ```
 ## Lines of code
 ```
@@ -14,9 +14,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               6             55             11            318
+Go                               6             55             11            332
 -------------------------------------------------------------------------------
-SUM:                             6             55             11            318
+SUM:                             6             55             11            332
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -29,6 +29,7 @@ SUM:                             6             55             11            318
   - `core/modules/definitions.AirspaceObstruction`
   - `core/modules/definitions.LowlandObstruction`
   - `core/modules/definitions.ObjectLayer`
+  - `core/modules/definitions.TexHecObstruction`
   - `core/modules/definitions.WaterObstruction`
 
 `core/modules/obstruction`:
