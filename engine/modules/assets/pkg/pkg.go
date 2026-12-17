@@ -5,6 +5,7 @@ import (
 	"engine/modules/assets/internal"
 	"engine/modules/ecs"
 	"engine/modules/entityregistry"
+	"strings"
 
 	"github.com/ogiusek/ioc/v2"
 )
@@ -43,8 +44,13 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 		config := ioc.Get[Config](c)
 		registry.Register("path", func(entity ecs.EntityID, structTagValue string) {
 			assetsService := ioc.Get[assets.Service](c)
-			path := assets.NewPath(config.GetPath() + structTagValue)
-			assetsService.Path().Set(entity, path)
+			path := strings.TrimLeft(structTagValue, "*")
+			pathComp := assets.NewPath(config.GetPath() + path)
+			assetsService.Path().Set(entity, pathComp)
+			isRequired := path != structTagValue
+			if isRequired {
+				_, _ = assetsService.Get(entity)
+			}
 		})
 	})
 })

@@ -26,14 +26,11 @@ func NewDelayedEvent(
 	event any,
 	duration time.Duration,
 ) DelayedEvent {
-	if event, ok := event.(ApplyDelay); ok {
-		return DelayedEvent{
-			Event:    event,
-			Duration: duration,
-		}
+	if _, ok := event.(ApplyDelay); !ok {
+		event = applyDelayWrapper{event}
 	}
 	return DelayedEvent{
-		Event:    applyDelayWrapper{event},
+		Event:    event.(ApplyDelay),
 		Duration: duration,
 	}
 }

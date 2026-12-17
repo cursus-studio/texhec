@@ -26,6 +26,7 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 		typeregistrypkg.PkgT[attack.HealthComponent](typeregistrypkg.NetSyncFlag, typeregistrypkg.SmoothFlag),
 		typeregistrypkg.PkgT[attack.DamageComponent](),
 
+		typeregistrypkg.PkgT[attack.AttackEvent](typeregistrypkg.NetSyncFlag),
 		reachpkg.PkgT[attack.TargetComponent],
 	}
 	for _, pkg := range pkgs {

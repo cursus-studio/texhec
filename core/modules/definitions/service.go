@@ -87,6 +87,7 @@ type Assets struct {
 
 type Hud struct {
 	Btn         ecs.EntityID `path:"hud/btn.png-trim"`
+	Confetti    ecs.EntityID `path:"*hud/confetti.gif"`
 	Text        ecs.EntityID
 	Input       ecs.EntityID
 	Cursor      ecs.EntityID `path:"hud/cursor.png-trim"`
@@ -145,7 +146,7 @@ type Tiles struct {
 }
 
 type Objects struct {
-	Brain   ecs.EntityID `path:"objects/farm.png" name:"brain" object:"construct" obstruction:"lowland" size:"2x2" deployReach:"3" health:"1000" factory:"100" brain:""`
+	Brain   ecs.EntityID `path:"objects/farm.png" name:"brain" object:"construct" obstruction:"lowland" size:"2x2" deployReach:"3" health:"100" factory:"100" brain:""`
 	HouseT1 ecs.EntityID `path:"objects/houseT1.png" name:"house t1" object:"construct" obstruction:"lowland" size:"1x1" cost:"100" health:"100"`
 	HouseT2 ecs.EntityID `path:"objects/houseT2.png" name:"house t2" object:"construct" obstruction:"lowland" size:"2x2" cost:"2000" health:"200"`
 	HouseT3 ecs.EntityID `path:"objects/houseT3.png" name:"house t3" object:"construct" obstruction:"lowland" size:"3x3" cost:"3000" health:"300" factory:"100"`

@@ -2,6 +2,16 @@ package ecstypes
 
 import "reflect"
 
+// events
+
+type RemoveEntityEvent struct {
+	Entity EntityID
+}
+
+func NewRemoveEntityEvent(entity EntityID) RemoveEntityEvent {
+	return RemoveEntityEvent{entity}
+}
+
 // dirty set
 
 type DirtySet interface {

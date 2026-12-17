@@ -3,11 +3,17 @@ package internal
 import (
 	"core/game"
 	"core/modules/win"
+	"engine/modules/delay"
 	"engine/modules/ecs"
 	"engine/modules/inputs"
+	"engine/modules/render"
 	"engine/modules/text"
+	"engine/modules/transform"
+	"engine/modules/transition"
 	"fmt"
+	"time"
 
+	"github.com/ogiusek/events"
 	"github.com/ogiusek/ioc/v2"
 )
 
@@ -71,6 +77,7 @@ func (s *service) EliminatePlayer(player ecs.EntityID) {
 	}
 	// mark a winner
 	winner := playersLeft[0]
+	_, acts := s.Player().ActingPlayer().Get(winner)
 	name, _ := s.Player().Name().Get(winner)
 
 	// temporary way to display it
@@ -79,7 +86,24 @@ func (s *service) EliminatePlayer(player ecs.EntityID) {
 		event any
 	}
 	btns := []Button{
-		{text: fmt.Sprintf("\"%v\" won", name.Name)},
+		{text: fmt.Sprintf("%v won", name.Name)},
+	}
+	if acts {
+		confettiEntity := s.World().NewEntity()
+
+		duration := time.Second * 3
+		s.Hierarchy().SetParent(confettiEntity, s.Ui().UiCamera().GetEntities()[0])
+		s.Groups().InheritGroups(confettiEntity)
+		s.Render().Mesh().Set(confettiEntity, render.NewMesh(s.Definitions().Assets().SquareMesh))
+		s.Render().Texture().Set(confettiEntity, render.NewTexture(s.Definitions().Hud().Confetti))
+		s.Transform().Inherit().Set(confettiEntity, transform.NewInherit(transform.RelativePos|transform.RelativeSizeXY))
+		s.Transform().Size().Set(confettiEntity, transform.NewSize(1, 1, 1))
+
+		events.Emit(s.Events(), transition.NewTransitionEvent(
+			confettiEntity, render.NewTextureFrame(0), render.NewTextureFrame(1), duration))
+		e := delay.NewDelayedEvent(ecs.NewRemoveEntityEvent(confettiEntity), duration)
+		s.Logger().Info(fmt.Errorf("%T", e.Event.ApplyDelay(0)))
+		s.Delay().Delay(delay.NewDelayedEvent(ecs.NewRemoveEntityEvent(confettiEntity), duration))
 	}
 	for _, p := range s.Ui().ShowMenu() {
 		for _, btn := range btns {

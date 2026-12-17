@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             24              6            123
+Go                               3             26              6            145
 -------------------------------------------------------------------------------
-SUM:                             3             24              6            123
+SUM:                             3             26              6            145
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -30,10 +30,17 @@ SUM:                             3             24              6            123
   - `core/modules/win.PlayerBrainComponent`
   - `core/modules/win.Service`
 
+`engine/modules/delay`:
+  - `engine/modules/delay.ApplyDelay`
+  - `engine/modules/delay.Delay`
+  - `engine/modules/delay.Event`
+  - `engine/modules/delay.NewDelayedEvent`
+
 `engine/modules/ecs`:
   - `engine/modules/ecs.ComponentArray`
   - `engine/modules/ecs.EntityID`
   - `engine/modules/ecs.GetComponentArray`
+  - `engine/modules/ecs.NewRemoveEntityEvent`
   - `engine/modules/ecs.SystemRegister`
 
 `engine/modules/entityregistry`:
@@ -44,9 +51,27 @@ SUM:                             3             24              6            123
   - `engine/modules/inputs.LeftClick`
   - `engine/modules/inputs.NewLeftClick`
 
+`engine/modules/render`:
+  - `engine/modules/render.Mesh`
+  - `engine/modules/render.NewMesh`
+  - `engine/modules/render.NewTexture`
+  - `engine/modules/render.NewTextureFrame`
+  - `engine/modules/render.Texture`
+
 `engine/modules/text`:
   - `engine/modules/text.Content`
   - `engine/modules/text.NewText`
+
+`engine/modules/transform`:
+  - `engine/modules/transform.Inherit`
+  - `engine/modules/transform.NewInherit`
+  - `engine/modules/transform.NewSize`
+  - `engine/modules/transform.RelativePos`
+  - `engine/modules/transform.RelativeSizeXY`
+  - `engine/modules/transform.Size`
+
+`engine/modules/transition`:
+  - `engine/modules/transition.NewTransitionEvent`
 
 `engine/modules/typeregistry/pkg`:
   - `engine/modules/typeregistry/pkg.NetSyncFlag`
@@ -59,4 +84,5 @@ SUM:                             3             24              6            123
   - `engine/modules/uuid.UUID`
 
 ### Third Party
+- `github.com/ogiusek/events`
 - `github.com/ogiusek/ioc/v2`

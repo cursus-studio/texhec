@@ -13,7 +13,7 @@ to parse is to our asset type.
 ```
 $ go test ./... -bench=.
 PASS
-ok  	engine/modules/assets/test	0.013s
+ok  	engine/modules/assets/test	0.016s
 ```
 ## Lines of code
 ```
@@ -21,10 +21,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               6             60              5            274
+Go                               6             60              5            280
 Markdown                         1              0              0              8
 -------------------------------------------------------------------------------
-SUM:                             7             60              5            282
+SUM:                             7             60              5            288
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -39,6 +39,7 @@ SUM:                             7             60              5            282
   - `engine/modules/assets.CacheComponent`
   - `engine/modules/assets.ErrAssetNotFound`
   - `engine/modules/assets.Extension`
+  - `engine/modules/assets.Get`
   - `engine/modules/assets.NewCache`
   - `engine/modules/assets.NewPath`
   - `engine/modules/assets.Path`

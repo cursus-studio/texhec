@@ -163,11 +163,18 @@ func main() {
 // TODO
 
 // 1. winning condition
+//    add animation or something on win/lose
 // 2. render wallet in proper place
-// 3. add tests to feature module for rerender
-// 4. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned, min 2 people game should be required)
-// 5. add texhec buildings
-// 6. add AI
+//    money isn't visible in buying menu
+// 3. tweak:
+//    health
+//    economy
+//    add texhec buildings
+// 4. fog of war
+// 5. research
+// 6. add tests to feature module for re-render
+// 7. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned, min 2 people game should be required)
+// 8. add AI
 
 // 1. reactivity like in solid
 // think about signals like in solid.
