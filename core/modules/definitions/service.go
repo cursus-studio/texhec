@@ -58,8 +58,7 @@ const (
 
 const (
 	TileLayer tile.Coord = iota + 1
-	ConstructLayer
-	UnitLayer
+	ObjectLayer
 	// PathLayer
 	TilePlaceholderLayer
 	RangePlaceholderLayer
@@ -68,9 +67,9 @@ const (
 )
 
 const (
-	AirspaceObstruction obstruction.Obstruction = 1 << iota // obstructed by mountains and planes
-	WaterObstruction                                        // obstructed by non-water tiles and ships
+	WaterObstruction    obstruction.Obstruction = 1 << iota // obstructed by non-water tiles and ships
 	LowlandObstruction                                      // obstructed by buildings and tanks
+	AirspaceObstruction                                     // obstructed by mountains and planes
 )
 
 // In DI container
@@ -145,12 +144,14 @@ type Tiles struct {
 	Mountain ecs.EntityID `path:"tiles/mountain.biome" tile:"" generate:"5" obstruction:"water lowland"`
 }
 
+// cannot attack on different obstructions/regions
 type Objects struct {
-	Brain   ecs.EntityID `path:"objects/farm.png" name:"brain" object:"construct" obstruction:"lowland" size:"2x2" deployReach:"3" health:"100" factory:"100" brain:""`
-	HouseT1 ecs.EntityID `path:"objects/houseT1.png" name:"house t1" object:"construct" obstruction:"lowland" size:"1x1" cost:"100" health:"100"`
-	HouseT2 ecs.EntityID `path:"objects/houseT2.png" name:"house t2" object:"construct" obstruction:"lowland" size:"2x2" cost:"2000" health:"200"`
-	HouseT3 ecs.EntityID `path:"objects/houseT3.png" name:"house t3" object:"construct" obstruction:"lowland" size:"3x3" cost:"3000" health:"300" factory:"100"`
-	HouseT4 ecs.EntityID `path:"objects/houseT4.png" name:"house t4" object:"construct" obstruction:"lowland" size:"4x4" cost:"500" health:"100" factory:"20"`
+	Brain   ecs.EntityID `path:"objects/farm.png" name:"brain" obstruction:"lowland" size:"2x2" deployReach:"3" health:"100" factory:"100" brain:""`
+	HouseT1 ecs.EntityID `path:"objects/houseT1.png" name:"house t1" obstruction:"lowland" size:"1x1" cost:"100" health:"100"`
+	// HouseT1 ecs.EntityID `path:"objects/houseT1.png" name:"house t1" obstruction:"air" size:"1x1" cost:"10" health:"10" speed:"0.05s"  damage:"100" attackReach:"0"`
+	HouseT2 ecs.EntityID `path:"objects/houseT2.png" name:"house t2" obstruction:"lowland" size:"2x2" cost:"2000" health:"200"`
+	HouseT3 ecs.EntityID `path:"objects/houseT3.png" name:"house t3" obstruction:"lowland" size:"3x3" cost:"3000" health:"300" factory:"100"`
+	HouseT4 ecs.EntityID `path:"objects/houseT4.png" name:"house t4" obstruction:"lowland" size:"4x4" cost:"500" health:"100" factory:"20"`
 
-	Tank ecs.EntityID `path:"objects/tank.png" name:"tank" object:"unit" obstruction:"lowland" speed:"0.25s" deployReach:"1" cost:"200" health:"20" damage:"10" attackReach:"3"`
+	Tank ecs.EntityID `path:"objects/tank.png" name:"tank" obstruction:"lowland" speed:"0.25s" deployReach:"1" cost:"200" health:"20" damage:"10" attackReach:"3"`
 }

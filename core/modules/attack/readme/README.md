@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               4             35              3            299
+Go                               4             35              4            315
 Markdown                         1              0              0              1
 -------------------------------------------------------------------------------
-SUM:                             5             35              3            300
+SUM:                             5             35              4            316
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -62,6 +62,7 @@ SUM:                             5             35              3            300
   - `core/modules/obstruction.Obstruction`
 
 `core/modules/pathfind`:
+  - `core/modules/pathfind.CoordsRegion`
   - `core/modules/pathfind.EntityRegion`
   - `core/modules/pathfind.NewTarget`
   - `core/modules/pathfind.Speed`
@@ -78,6 +79,7 @@ SUM:                             5             35              3            300
   - `core/modules/reach/pkg.PkgT`
 
 `core/modules/tile`:
+  - `core/modules/tile.Aligned`
   - `core/modules/tile.NewPos`
   - `core/modules/tile.Pos`
   - `core/modules/tile.Size`

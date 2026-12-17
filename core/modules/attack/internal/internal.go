@@ -78,10 +78,27 @@ func (s *service) CanBeAttacked(attackerUUID, attackedUUID actions.Entity) error
 	if !ok || attackerOwner == attackedOwner {
 		return s.Actions().CanBeAttacked().Error()
 	}
-	attackerRegion, _ := s.Pathfind().EntityRegion(attacker)
+	// check region
 	attackedRegion, ok := s.Pathfind().EntityRegion(attacked)
-	if !ok || attackerRegion != attackedRegion {
+	if !ok {
 		return s.Actions().CanBeAttacked().Error()
+	}
+	attackerOb, _ := s.Obstruction().Obstrucion().Get(attacker)
+	attackedOb, _ := s.Obstruction().Obstrucion().Get(attacked)
+	if attackerOb == attackedOb {
+		if attackerRegion, ok := s.Pathfind().EntityRegion(attacker); !ok || attackerRegion != attackedRegion {
+			return s.Actions().CanBeAttacked().Error()
+		}
+	} else {
+		attackerPos, ok := s.Tile().Pos().Get(attacker)
+		if !ok {
+			return s.Actions().CanBeAttacked().Error()
+		}
+		attackerCoords, _ := attackerPos.Aligned()
+		attackerRegion, ok := s.Pathfind().CoordsRegion(attackerCoords, attackedOb.Obstruction)
+		if !ok || attackerRegion != attackedRegion {
+			return s.Actions().CanBeAttacked().Error()
+		}
 	}
 	return nil
 }

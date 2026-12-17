@@ -5,6 +5,7 @@ import (
 	"core/modules/definitions"
 	"core/modules/obstruction"
 	"core/modules/obstruction/internal/service"
+	"core/modules/tile"
 	"engine/modules/ecs"
 	"engine/modules/entityregistry"
 	gridpkg "engine/modules/grid/pkg"
@@ -43,6 +44,9 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 				obstructionVal |= definitions.AirspaceObstruction
 			}
 			world.Obstruction().Obstrucion().Set(entity, obstruction.NewObstruction(obstructionVal))
+			layer := definitions.ObjectLayer
+			layer += tile.Coord(obstructionVal) / tile.Coord(^obstruction.Obstruction(0))
+			world.Tile().Layer().Set(entity, tile.NewLayer(layer))
 		})
 	})
 })
