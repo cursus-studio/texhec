@@ -270,7 +270,7 @@ func (s *service) OnTick(loop.TickEvent) {
 		// place
 		deployed := s.World().NewEntity()
 		s.Player().Owner().SetUUID(deployed, ownerUUID.ID)
-		s.Obstruction().Deployed().Set(deployed, obstruction.NewDeployed(s.UUID().NewUUIDFromAny(event)))
+		s.Obstruction().Deployed().Set(deployed, obstruction.NewDeployed(event.GeneratedUUID))
 		s.Tile().Blueprint().SetUUID(deployed, blueprintUUID.ID)
 		s.Tile().Pos().Set(deployed, pos)
 	}

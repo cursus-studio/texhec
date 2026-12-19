@@ -40,6 +40,14 @@ func (s *service) Register(structTagKey string, handler func(entity ecs.EntityID
 	s.handlers = append(s.handlers, handler)
 }
 
+func fieldUUIDSeed(structType reflect.Type, field reflect.StructField) []byte {
+	name := structType.String()
+	if pkgPath := structType.PkgPath(); pkgPath != "" {
+		name = pkgPath + "." + structType.Name()
+	}
+	return []byte(name + "." + field.Name)
+}
+
 func (s *service) populateValue(v reflect.Value) error {
 	t := v.Type()
 	var err error
@@ -56,7 +64,7 @@ func (s *service) populateValue(v reflect.Value) error {
 			}
 			continue
 		}
-		uuidValue := s.UUID().NewDeterministicUUID([]byte(fieldType.Tag))
+		uuidValue := s.UUID().NewDeterministicUUID(fieldUUIDSeed(t, fieldType))
 		if entity, ok := s.UUID().Entity(uuidValue); ok {
 			fieldValue.Set(reflect.ValueOf(entity))
 			continue

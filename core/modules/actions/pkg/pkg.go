@@ -16,6 +16,7 @@ import (
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	pkgs := []ioc.Pkg{
 		featurepkg.FieldPkg[actions.PlayerContext],
+		featurepkg.FieldPkg[actions.GeneratedUUID],
 		featurepkg.FieldPkg[actions.Coords],
 		featurepkg.FieldPkg[actions.Entity],
 		featurepkg.FieldPkg[actions.Blueprint],
@@ -88,6 +89,13 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 
 	ioc.Register(b, func(c ioc.Dic) actions.Service {
 		return internal.NewService(c)
+	})
+
+	ioc.Wrap(b, func(c ioc.Dic, config featurepkg.Config) {
+		s := ioc.Get[game.GameWorld](c)
+		featurepkg.RegisterFieldProvider(config, func() actions.GeneratedUUID {
+			return actions.GeneratedUUID(s.UUID().NewUUID())
+		})
 	})
 
 	ioc.Wrap(b, func(c ioc.Dic, config netsyncpkg.Config) {

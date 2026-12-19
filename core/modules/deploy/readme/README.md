@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             56             16            366
+Go                               3             56             16            370
 -------------------------------------------------------------------------------
-SUM:                             3             56             16            366
+SUM:                             3             56             16            370
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -31,6 +31,7 @@ SUM:                             3             56             16            366
   - `core/modules/actions.CanDeployBlueprint`
   - `core/modules/actions.Coords`
   - `core/modules/actions.Entity`
+  - `core/modules/actions.GeneratedUUID`
   - `core/modules/actions.NewCanDeployAtRule`
   - `core/modules/actions.NewCanDeployBlueprintRule`
   - `core/modules/actions.NewCanDeployRule`
@@ -49,6 +50,7 @@ SUM:                             3             56             16            366
   - `core/modules/deploy.Deployable`
   - `core/modules/deploy.DestroyEvent`
   - `core/modules/deploy.Entity`
+  - `core/modules/deploy.GeneratedUUID`
   - `core/modules/deploy.I`
   - `core/modules/deploy.Inc`
   - `core/modules/deploy.NewDeploy`
@@ -126,7 +128,6 @@ SUM:                             3             56             16            366
   - `engine/modules/uuid.Get`
   - `engine/modules/uuid.ID`
   - `engine/modules/uuid.NewDeterministicUUID`
-  - `engine/modules/uuid.NewUUIDFromAny`
   - `engine/modules/uuid.SetUUID`
   - `engine/modules/uuid.UUID`
 

@@ -10,6 +10,7 @@ import (
 // fields
 
 type PlayerContext uuid.UUID
+type GeneratedUUID uuid.UUID
 type Coords grid.Coords
 type Entity uuid.UUID
 type Blueprint uuid.UUID
@@ -112,6 +113,7 @@ func (r CanBeAttackedRule) AppliedToField() int { return r.Attacked.Index }
 type Service interface {
 	// fields
 	PlayerContext() feature.FieldService[PlayerContext]
+	GeneratedUUID() feature.FieldService[GeneratedUUID]
 	Coords() feature.FieldService[Coords]
 	Entity() feature.FieldService[Entity]
 	Blueprint() feature.FieldService[Blueprint]
