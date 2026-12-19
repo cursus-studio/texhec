@@ -20,28 +20,22 @@ import (
 	"github.com/ogiusek/ioc/v2"
 )
 
-type BoughtComponent deploy.DeployEvent
-
-func NewBought(event deploy.DeployEvent) BoughtComponent { return BoughtComponent(event) }
-
-//
-
 type service struct {
 	game.GameWorld `inject:""`
-	ReachT         reach.ServiceT[deploy.DeployComponent] `inject:""`
+	ReachT         reach.ServiceT[deploy.CanDeployComponent] `inject:""`
 
-	boughtComponent        ecs.ComponentArray[BoughtComponent]
+	deployComponent        ecs.ComponentArray[deploy.DeployComponent]
 	deployCounterComponent ecs.ComponentArray[deploy.DeployCounterComponent]
-	component              ecs.ComponentArray[deploy.DeployComponent]
+	canDeployComponent     ecs.ComponentArray[deploy.CanDeployComponent]
 }
 
 func NewService(c ioc.Dic) deploy.Service {
 	s := ioc.GetServices[*service](c)
-	s.ReachT.Reach().SetEmpty(reach.NewReach[deploy.DeployComponent](1))
+	s.ReachT.Reach().SetEmpty(reach.NewReach[deploy.CanDeployComponent](1))
 
-	s.boughtComponent = ecs.GetComponentArray[BoughtComponent](s.World())
+	s.deployComponent = ecs.GetComponentArray[deploy.DeployComponent](s.World())
 	s.deployCounterComponent = ecs.GetComponentArray[deploy.DeployCounterComponent](s.World())
-	s.component = ecs.GetComponentArray[deploy.DeployComponent](s.World())
+	s.canDeployComponent = ecs.GetComponentArray[deploy.CanDeployComponent](s.World())
 
 	events.Listen(s.EventsBuilder(), s.DeployEvent)
 	events.Listen(s.EventsBuilder(), s.DestroyEvent)
@@ -57,8 +51,11 @@ func (s *service) Register() error {
 func (s *service) DeployCounter() ecs.ComponentArray[deploy.DeployCounterComponent] {
 	return s.deployCounterComponent
 }
-func (s *service) DeployComp() ecs.ComponentArray[deploy.DeployComponent] { return s.component }
-func (s *service) Reach() reach.ServiceT[deploy.DeployComponent]          { return s.ReachT }
+func (s *service) DeployComp() ecs.ComponentArray[deploy.DeployComponent] { return s.deployComponent }
+func (s *service) CanDeployComp() ecs.ComponentArray[deploy.CanDeployComponent] {
+	return s.canDeployComponent
+}
+func (s *service) Reach() reach.ServiceT[deploy.CanDeployComponent] { return s.ReachT }
 
 //
 
@@ -71,7 +68,7 @@ func (s *service) CanDeploy(entityUUID actions.Entity) error {
 	if !ok {
 		return s.Actions().CanDeploy().Error()
 	}
-	comp, _ := s.DeployComp().Get(entityBlueprint)
+	comp, _ := s.CanDeployComp().Get(entityBlueprint)
 	if len(comp.Deployable) == 0 {
 		return s.Actions().CanDeploy().Error()
 	}
@@ -90,7 +87,7 @@ func (s *service) CanDeployBlueprint(entityUUID actions.Entity, blueprint action
 	if !ok {
 		return s.Actions().CanDeploy().Error()
 	}
-	comp, _ := s.DeployComp().Get(entityBlueprint)
+	comp, _ := s.CanDeployComp().Get(entityBlueprint)
 	if !slices.Contains(comp.Deployable, blueprintEntity) {
 		return s.Actions().CanDeployBlueprint().Error()
 	}
@@ -138,7 +135,7 @@ func (s *service) incCounter() (deploy.DeployCounterComponent, bool) {
 
 //
 
-func (s *service) Deploy(
+func (s *service) Place(
 	blueprint,
 	owner ecs.EntityID,
 	coords grid.Coords,
@@ -183,7 +180,7 @@ func (s *service) Deploy(
 
 func (s *service) DeployEvent(e deploy.DeployEvent) {
 	entity := s.World().NewEntity()
-	s.boughtComponent.Set(entity, NewBought(e))
+	s.deployComponent.Set(entity, deploy.NewDeploy(e))
 }
 func (s *service) DestroyEvent(e deploy.DestroyEvent) {
 	entity, ok := s.UUID().Entity(uuid.UUID(e.Entity))
@@ -194,9 +191,9 @@ func (s *service) DestroyEvent(e deploy.DestroyEvent) {
 }
 
 func (s *service) OnTick(loop.TickEvent) {
-	entities := s.boughtComponent.GetEntities()
+	entities := s.deployComponent.GetEntities()
 	for _, entity := range entities {
-		event, ok := s.boughtComponent.Get(entity)
+		event, ok := s.deployComponent.Get(entity)
 		if !ok {
 			continue
 		}

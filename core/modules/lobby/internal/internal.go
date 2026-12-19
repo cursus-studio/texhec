@@ -206,7 +206,7 @@ func (s *service) onGenerate(lobby.GenerateEvent) {
 				neighbor := s.Tile().GetNthNeighbor(i)
 				coords := grid.NewCoords(coords.X+neighbor.X, coords.Y+neighbor.Y)
 				deployed := units[0]
-				if _, err := s.Deploy().Deploy(deployed, playerEntity, coords); err == nil {
+				if _, err := s.Deploy().Place(deployed, playerEntity, coords); err == nil {
 					units = units[1:]
 				}
 				if len(units) == 0 {

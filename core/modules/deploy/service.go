@@ -12,15 +12,15 @@ import (
 type DeployCounterComponent struct {
 	I uint32
 }
-type DeployComponent struct {
+type CanDeployComponent struct {
 	Deployable []ecs.EntityID
 }
 
 func NewDeployCounter(i uint32) DeployCounterComponent {
 	return DeployCounterComponent{i}
 }
-func NewDeploy(deployable ...ecs.EntityID) DeployComponent {
-	return DeployComponent{
+func NewCanDeploy(deployable ...ecs.EntityID) CanDeployComponent {
+	return CanDeployComponent{
 		deployable,
 	}
 }
@@ -56,20 +56,35 @@ func NewDestroyEvent(ctx actions.PlayerContext, uuid uuid.UUID) DestroyEvent {
 
 //
 
+type DeployComponent struct {
+	By, Blueprint uuid.UUID
+	Coords        grid.Coords
+}
+
+func NewDeploy(event DeployEvent) DeployComponent {
+	return DeployComponent{
+		By:        uuid.UUID(event.By),
+		Blueprint: uuid.UUID(event.Blueprint),
+		Coords:    grid.Coords(event.Coords),
+	}
+}
+
+//
+
 type Service interface {
 	ecs.SystemRegister
-	Reach() reach.ServiceT[DeployComponent]
+	Reach() reach.ServiceT[CanDeployComponent]
 
 	DeployCounter() ecs.ComponentArray[DeployCounterComponent]
 	DeployComp() ecs.ComponentArray[DeployComponent]
+	CanDeployComp() ecs.ComponentArray[CanDeployComponent]
 
 	CanDeploy(actions.Entity) error
 	CanDeployBlueprint(actions.Entity, actions.Blueprint) error
 	CanDeployAt(actions.Entity, actions.Blueprint, actions.Coords) error
 
-	// deploy differs from execute event by who deploys.
-	// execute adds costs and everything where deploy just deploys without any costs (its deployed by system)
-	Deploy(
+	// [Service.Place] skips most deploy steps
+	Place(
 		blueprint,
 		owner ecs.EntityID,
 		coords grid.Coords,

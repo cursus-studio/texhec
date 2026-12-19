@@ -61,10 +61,10 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/modules/definitions.WaterObstruction`
 
 `core/modules/deploy`:
-  - `core/modules/deploy.DeployComp`
+  - `core/modules/deploy.CanDeployComp`
   - `core/modules/deploy.DeployEvent`
   - `core/modules/deploy.DestroyEvent`
-  - `core/modules/deploy.NewDeploy`
+  - `core/modules/deploy.NewCanDeploy`
 
 `core/modules/generation`:
   - `core/modules/generation.ChunkGenerateService`

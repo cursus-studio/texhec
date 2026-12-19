@@ -195,9 +195,9 @@ func (s *service) Objects() definitions.Objects {
 	def, err := entityregistry.GetRegistry[definitions.Objects](s.World.EntityRegistry())
 	s.World.Logger().Log(err)
 
-	s.World.Deploy().DeployComp().Set(def.Tank, deploy.NewDeploy(def.Tank, def.TexHecFactory, def.HouseT3, def.HouseT4))
-	s.World.Deploy().DeployComp().Set(def.Brain, deploy.NewDeploy(def.Tank, def.HouseT1, def.TexHecFactory, def.HouseT3, def.HouseT4))
-	s.World.Deploy().DeployComp().Set(def.HouseT4, deploy.NewDeploy(def.Tank, def.HouseT1, def.TexHecFactory, def.HouseT3, def.HouseT4))
+	s.World.Deploy().CanDeployComp().Set(def.Tank, deploy.NewCanDeploy(def.Tank, def.TexHecFactory, def.HouseT3, def.HouseT4))
+	s.World.Deploy().CanDeployComp().Set(def.Brain, deploy.NewCanDeploy(def.Tank, def.HouseT1, def.TexHecFactory, def.HouseT3, def.HouseT4))
+	s.World.Deploy().CanDeployComp().Set(def.HouseT4, deploy.NewCanDeploy(def.Tank, def.HouseT1, def.TexHecFactory, def.HouseT3, def.HouseT4))
 	s.objects = &def
 	return def
 }

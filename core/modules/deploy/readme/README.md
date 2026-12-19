@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             56             17            353
+Go                               3             56             16            366
 -------------------------------------------------------------------------------
-SUM:                             3             56             17            353
+SUM:                             3             56             16            366
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -41,6 +41,7 @@ SUM:                             3             56             17            353
 `core/modules/deploy`:
   - `core/modules/deploy.Blueprint`
   - `core/modules/deploy.By`
+  - `core/modules/deploy.CanDeployComponent`
   - `core/modules/deploy.Coords`
   - `core/modules/deploy.DeployComponent`
   - `core/modules/deploy.DeployCounterComponent`
@@ -50,6 +51,7 @@ SUM:                             3             56             17            353
   - `core/modules/deploy.Entity`
   - `core/modules/deploy.I`
   - `core/modules/deploy.Inc`
+  - `core/modules/deploy.NewDeploy`
   - `core/modules/deploy.PlayerContext`
   - `core/modules/deploy.Reach`
   - `core/modules/deploy.Service`

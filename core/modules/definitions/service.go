@@ -147,9 +147,9 @@ type Tiles struct {
 
 // cannot attack on different obstructions/regions
 type Objects struct {
-	Brain   ecs.EntityID `path:"objects/farm.png" name:"brain" obj_obstruction:"lowland" size:"2x2" deployReach:"3" health:"100" factory:"100" brain:""`
-	HouseT1 ecs.EntityID `path:"objects/houseT1.png" name:"house t1" obj_obstruction:"lowland" size:"1x1" cost:"100" health:"100"`
-	// HouseT1 ecs.EntityID `path:"objects/houseT1.png" name:"house t1" obstruction:"air" size:"1x1" cost:"10" health:"10" speed:"0.05s"  damage:"100" attackReach:"0"` // show case of how one liner can change useless bulding from fast destroyer
+	Brain ecs.EntityID `path:"objects/farm.png" name:"brain" obj_obstruction:"lowland" size:"2x2" deployReach:"3" health:"100" factory:"100" brain:"" damage:"10" attackReach:"3"`
+	// HouseT1 ecs.EntityID `path:"objects/houseT1.png" name:"house t1" obj_obstruction:"lowland" size:"1x1" cost:"100" health:"100"`
+	HouseT1       ecs.EntityID `path:"objects/houseT1.png" name:"house t1" obj_obstruction:"air" size:"1x1" cost:"10" health:"10" speed:"0.05s"  damage:"100" attackReach:"0"` // show case of how one liner can change useless bulding from fast destroyer
 	TexHecFactory ecs.EntityID `path:"objects/houseT2.png" name:"texhec factory" obj_obstruction:"lowland texhec" size:"2x2" cost:"100" health:"200" factory:"1000"`
 	HouseT3       ecs.EntityID `path:"objects/houseT3.png" name:"house t3" obj_obstruction:"lowland" size:"3x3" cost:"3000" health:"300" factory:"10"`
 	HouseT4       ecs.EntityID `path:"objects/houseT4.png" name:"house t4" obj_obstruction:"lowland" size:"4x4" cost:"500" health:"100" factory:"20"`
