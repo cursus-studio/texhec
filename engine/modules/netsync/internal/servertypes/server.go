@@ -29,7 +29,6 @@ func (err Error) Error() error {
 
 type ReconcileDTO struct {
 	connection.MsgCtx
-	TickUnixNano   int64
 	TickState      record.UUIDState
 	PostTickEvents []any
 	Error          Error

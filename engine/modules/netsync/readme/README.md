@@ -6,7 +6,7 @@ synchronizes client and server worlds while accounting for permissions
 ```
 $ go test ./... -bench=.
 PASS
-ok  	engine/modules/netsync/test/prediction_test	0.014s
+ok  	engine/modules/netsync/test/prediction_test	0.015s
 ```
 ## Lines of code
 ```
@@ -14,9 +14,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              14            207             94           1009
+Go                              14            207             93           1016
 -------------------------------------------------------------------------------
-SUM:                            14            207             94           1009
+SUM:                            14            207             93           1016
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -26,7 +26,6 @@ SUM:                            14            207             94           1009
   - `engine.Events`
   - `engine.EventsBuilder`
   - `engine.Logger`
-  - `engine.Loop`
   - `engine.NetSync`
   - `engine.Record`
   - `engine.World`
@@ -58,12 +57,7 @@ SUM:                            14            207             94           1009
 
 `engine/modules/loop`:
   - `engine/modules/loop.FrameEvent`
-  - `engine/modules/loop.LastTick`
-  - `engine/modules/loop.Stats`
-  - `engine/modules/loop.SyncToUnixNano`
-  - `engine/modules/loop.TickBudget`
   - `engine/modules/loop.TickEvent`
-  - `engine/modules/loop.UnixNano`
 
 `engine/modules/netsync`:
   - `engine/modules/netsync.Client`
