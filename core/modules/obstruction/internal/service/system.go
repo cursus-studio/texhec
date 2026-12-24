@@ -16,7 +16,7 @@ func (s *service) Register() error {
 }
 
 func (s *service) UpdateObstructionGridBeforeGet() {
-	if len(s.dirtyEntities.Get()) == 0 {
+	if s.Smooth().IsDuringSmooth() || len(s.dirtyEntities.Get()) == 0 {
 		return
 	}
 

@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             51             12            521
+Go                               3             51             12            522
 Markdown                         1              1              0              3
 -------------------------------------------------------------------------------
-SUM:                             4             52             12            524
+SUM:                             4             52             12            525
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -54,6 +54,7 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/modules/definitions.SquareMesh`
   - `core/modules/definitions.Tank`
   - `core/modules/definitions.TexHecFactory`
+  - `core/modules/definitions.TexHecObstruction`
   - `core/modules/definitions.Text`
   - `core/modules/definitions.Tiles`
   - `core/modules/definitions.Transitions`

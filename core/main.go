@@ -104,6 +104,7 @@ func main() {
 		world.Transition(),
 		temporaryInlineSystems,
 
+		world.Lobby(),
 		world.Generation(),
 		world.Tile(),
 		world.Obstruction(),

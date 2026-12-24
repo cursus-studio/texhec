@@ -11,6 +11,8 @@ type ServiceT[StateComponent any] any
 type Service interface {
 	Start() ecs.SystemRegister
 	Stop() ecs.SystemRegister
+
+	IsDuringSmooth() bool
 }
 
 type SmoothConstraint[Component any] interface {

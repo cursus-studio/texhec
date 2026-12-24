@@ -165,8 +165,9 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 		return internal.NewService(c)
 	})
 	ioc.Wrap(b, func(c ioc.Dic, service obstruction.Service) {
-		_ = service.Obstructions().Add(definitions.AirspaceObstruction)
 		_ = service.Obstructions().Add(definitions.WaterObstruction)
 		_ = service.Obstructions().Add(definitions.LowlandObstruction)
+		_ = service.Obstructions().Add(definitions.TexHecObstruction)
+		_ = service.Obstructions().Add(definitions.AirspaceObstruction)
 	})
 })

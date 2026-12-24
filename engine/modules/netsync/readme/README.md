@@ -1,6 +1,9 @@
 # netsync
 ## Architecture
-synchronizes client and server worlds while accounting for permissions
+Synchronizes client and server with prediction, rollback and reconcile.
+Prediction works even with:
+- 500ms ping and rolls back without issue
+- desynchronized client/server clocks
 
 ## Benchmarks
 ```
@@ -14,9 +17,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              14            207             93           1016
+Go                              14            207             92           1016
+Markdown                         1              0              0              4
 -------------------------------------------------------------------------------
-SUM:                            14            207             93           1016
+SUM:                            15            207             92           1020
 -------------------------------------------------------------------------------
 ```
 ## Dependencies

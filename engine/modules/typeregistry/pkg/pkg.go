@@ -29,6 +29,7 @@ const (
 	NotAPrototypeFlag Flags = 1 << iota
 	TransitionFlag
 	SmoothFlag
+	IgnoreSmoothFlag
 	NetSyncFlag
 	FeatureFlag
 )
@@ -63,6 +64,9 @@ func PkgT[T any](flags ...Flags) ioc.Pkg {
 		} else {
 			if flag&NetSyncFlag != 0 {
 				pkgs = append(pkgs, netsyncpkg.EventPkg[T])
+			}
+			if flag&IgnoreSmoothFlag != 0 {
+				pkgs = append(pkgs, smoothpkg.IgnorePkgT[T])
 			}
 		}
 

@@ -94,6 +94,7 @@ func NewGenerateEvent() GenerateEvent { return GenerateEvent{} }
 //
 
 type Service interface {
+	ecs.SystemRegister
 	PlayersInitials() ecs.ComponentArray[PlayersInitialsComponent]
 	GameCamera() ecs.ComponentArray[GameCameraComponent]
 	Lobby() ecs.ComponentArray[LobbyComponent]

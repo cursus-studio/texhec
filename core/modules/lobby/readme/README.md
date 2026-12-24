@@ -9,9 +9,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               7            131             35            756
+Go                               7            129             35            760
 -------------------------------------------------------------------------------
-SUM:                             7            131             35            756
+SUM:                             7            129             35            760
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -146,6 +146,7 @@ SUM:                             7            131             35            756
   - `engine/modules/ecs.ComponentArray`
   - `engine/modules/ecs.EntityID`
   - `engine/modules/ecs.GetComponentArray`
+  - `engine/modules/ecs.SystemRegister`
 
 `engine/modules/grid`:
   - `engine/modules/grid.ChunkSize`
@@ -229,6 +230,7 @@ SUM:                             7            131             35            756
   - `engine/modules/translation.PhraseKey`
 
 `engine/modules/typeregistry/pkg`:
+  - `engine/modules/typeregistry/pkg.IgnoreSmoothFlag`
   - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
 

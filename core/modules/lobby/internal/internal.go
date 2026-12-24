@@ -75,6 +75,11 @@ func NewService(c ioc.Dic) lobby.Service {
 
 	s.Lobby().OnUpsert(func(ecs.EntityID) { s.onLobbyUpsert() })
 
+	s.Player().ActingConnection().OnRemove(s.OnActingConnectionRemoved)
+	return s
+}
+
+func (s *service) Register() error {
 	events.Listen(s.EventsBuilder(), s.OnReRollSeed)
 	events.Listen(s.EventsBuilder(), s.OnPasteSeed)
 	events.Listen(s.EventsBuilder(), wrapCall(s.onLobbyUpsert, s.OnSetSeed))
@@ -92,10 +97,7 @@ func NewService(c ioc.Dic) lobby.Service {
 	events.Listen(s.EventsBuilder(), wrapCall(s.onLobbyUpsert, s.OnSetPlayersConnection))
 
 	events.Listen(s.EventsBuilder(), s.onGenerate)
-
-	s.Player().ActingConnection().OnRemove(s.OnActingConnectionRemoved)
-
-	return s
+	return nil
 }
 
 func (s *service) PlayersInitials() ecs.ComponentArray[lobby.PlayersInitialsComponent] {
@@ -224,7 +226,6 @@ func (s *service) onGenerate(lobby.GenerateEvent) {
 	for _, task := range s.Batcher().Tasks() {
 		task.Perform()
 	}
-
 }
 
 func (s *service) NewPlayersInitials(wallet economy.WalletComponent, units []ecs.EntityID) lobby.PlayersInitialsComponent {
