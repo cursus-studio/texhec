@@ -44,7 +44,7 @@ render:
 		s.Logger().Warn(s.CanDeployBlueprint().Error())
 		return
 	}
-	deployed, _ := s.Deploy().DeployComp().Get(canEntityBuildBlueprint)
+	deployed, _ := s.Deploy().CanDeployComp().Get(canEntityBuildBlueprint)
 	if len(deployed.Deployable) == 0 {
 		s.Logger().Warn(s.CanDeployBlueprint().Error())
 		return

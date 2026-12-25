@@ -78,6 +78,11 @@ func (s *service) CanBeAttacked(attackerUUID, attackedUUID actions.Entity) error
 	if !ok || attackerOwner == attackedOwner {
 		return s.Actions().CanBeAttacked().Error()
 	}
+
+	if _, canMove := s.Pathfind().Speed().Get(attacker); !canMove && !s.Attack().Reach().Reaches(attacker, attacked) {
+		return s.Actions().CanBeAttacked().Error()
+	}
+
 	// check region
 	attackedRegion, ok := s.Pathfind().EntityRegion(attacked)
 	if !ok {

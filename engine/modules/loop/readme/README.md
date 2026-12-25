@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             60             20            207
+Go                               3             56             19            205
 -------------------------------------------------------------------------------
-SUM:                             3             60             20            207
+SUM:                             3             56             19            205
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -36,20 +36,18 @@ SUM:                             3             60             20            207
   - `engine/modules/loop.Event`
   - `engine/modules/loop.FPS`
   - `engine/modules/loop.FrameEvent`
-  - `engine/modules/loop.LastTickComponent`
   - `engine/modules/loop.Service`
   - `engine/modules/loop.Stats`
   - `engine/modules/loop.StopEvent`
   - `engine/modules/loop.TPS`
   - `engine/modules/loop.TickEvent`
-  - `engine/modules/loop.UnixNano`
+  - `engine/modules/loop.UndoTickEvent`
 
 `engine/modules/netsync/pkg`:
   - `engine/modules/netsync/pkg.AddTickEvent`
   - `engine/modules/netsync/pkg.Config`
 
 `engine/modules/typeregistry/pkg`:
-  - `engine/modules/typeregistry/pkg.NetSyncFlag`
   - `engine/modules/typeregistry/pkg.PkgT`
 
 `engine/modules/uuid`:

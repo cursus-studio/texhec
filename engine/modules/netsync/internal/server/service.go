@@ -83,7 +83,6 @@ func (s *Service) ListenReconcile(dto clienttypes.ReconcileDTO) {
 		return
 	}
 	err := connComp.Conn().Send(servertypes.ReconcileDTO{
-		TickUnixNano:   s.Loop().LastTick().UnixNano,
 		TickState:      s.Record().UUIDState(s.state),
 		PostTickEvents: s.postTickEvents,
 	})
@@ -101,6 +100,13 @@ func (s *Service) ListenPredictedEvent(dto clienttypes.PredictedEventDTO) {
 		s.Logger().Log(conn.Conn().Send(response))
 		return
 	}
+
+	if s.Config().IsTickEvent(event) {
+		response := servertypes.PredictionResponseDTO{ID: dto.ID, Accepted: false}
+		s.Logger().Log(conn.Conn().Send(response))
+		return
+	}
+
 	response := servertypes.PredictionResponseDTO{ID: dto.ID, Accepted: true}
 	s.Logger().Log(conn.Conn().Send(response))
 

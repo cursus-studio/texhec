@@ -24,6 +24,10 @@ var (
 type EventType reflect.Type
 type Event = any
 
+type UndoEvent interface {
+	UndoEvent() Event
+}
+
 type ServerEvent struct {
 	Event Event
 }
@@ -121,6 +125,9 @@ func (s *service) UndoPredictions() []Prediction {
 	recordings := make([]record.Recording, 0, len(predictions))
 	for _, prediction := range predictions {
 		recordings = append(recordings, prediction.Recording)
+		if event, ok := prediction.Event.(UndoEvent); ok {
+			events.EmitAny(s.World.Events(), event.UndoEvent())
+		}
 	}
 	s.World.Record().Apply(s.Config.RecordConfig, recordings...)
 	return predictions
@@ -223,17 +230,10 @@ func (s *service) ServerResponseToPrediction(id ClientEventID, accepted bool) er
 		return ErrPredictionMachineFailed
 	}
 
-	predictionIndex := -1
-	for i, iId := range s.predictions.GetIndices() {
-		if iId == id {
-			predictionIndex = i
-			break
-		}
-	}
+	predictionIndex := slices.Index(s.predictions.GetIndices(), id)
 	if predictionIndex == -1 {
 		return ErrPredictionMachineFailed
 	}
-
 	// if accepted response we just remove it
 	if accepted && predictionIndex == 0 {
 		s.predictions.Remove(id)
@@ -242,14 +242,16 @@ func (s *service) ServerResponseToPrediction(id ClientEventID, accepted bool) er
 
 	// if rejected response we remove it
 	undone := s.UndoPredictions()
-	s.predictions.Remove(id)
-	s.ReApplyPredictions(append(undone[:predictionIndex], undone[predictionIndex+1:]...))
-
-	if accepted {
-		return nil
+	undoneIndex := slices.IndexFunc(undone, func(prediction Prediction) bool { return prediction.ID == id })
+	if undoneIndex == -1 {
+		return ErrPredictionMachineFailed
 	}
-
-	// consider logging reason of rejection
+	if accepted {
+		prediction := undone[undoneIndex]
+		events.EmitAny(s.World.Events(), prediction.Event)
+	}
+	s.predictions.Remove(id)
+	s.ReApplyPredictions(slices.Delete(undone, undoneIndex, undoneIndex+1))
 
 	return nil
 }

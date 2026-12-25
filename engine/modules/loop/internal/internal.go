@@ -12,11 +12,21 @@ import (
 	"github.com/ogiusek/ioc/v2"
 )
 
+type LastTickComponent struct {
+	UnixNano int64
+}
+
+func NewLastTick(unixNano int64) LastTickComponent {
+	return LastTickComponent{unixNano}
+}
+
+//
+
 type service struct {
 	engine.EngineWorld `inject:""`
 	emitOnFrameArray   ecs.ComponentArray[loop.EmitOnFrameComponent]
 	emitOnTickArray    ecs.ComponentArray[loop.EmitOnTickComponent]
-	lastTick           ecs.ComponentArray[loop.LastTickComponent]
+	lastTick           ecs.ComponentArray[LastTickComponent]
 	Running            bool
 
 	TickDuration,
@@ -31,7 +41,7 @@ func NewService(c ioc.Dic) loop.Service {
 	s := ioc.GetServices[*service](c)
 	s.emitOnFrameArray = ecs.GetComponentArray[loop.EmitOnFrameComponent](s.World())
 	s.emitOnTickArray = ecs.GetComponentArray[loop.EmitOnTickComponent](s.World())
-	s.lastTick = ecs.GetComponentArray[loop.LastTickComponent](s.World())
+	s.lastTick = ecs.GetComponentArray[LastTickComponent](s.World())
 	s.Running = false
 
 	// TickDuration is initialized lazily
@@ -56,6 +66,15 @@ func (s *service) Register() error {
 			entity = s.World().NewEntity()
 		}
 		lastTick.UnixNano = time.Unix(0, lastTick.UnixNano).Add(s.TickDuration).UnixNano()
+		s.UUID().UUID().Set(entity, uuid)
+		s.lastTick.Set(entity, lastTick)
+	})
+	events.Listen(s.EventsBuilder(), func(loop.UndoTickEvent) {
+		entity, lastTick, ok := s.lastTick.GetSingleton()
+		if !ok {
+			entity = s.World().NewEntity()
+		}
+		lastTick.UnixNano = time.Unix(0, lastTick.UnixNano).Add(-s.TickDuration).UnixNano()
 		s.UUID().UUID().Set(entity, uuid)
 		s.lastTick.Set(entity, lastTick)
 	})
@@ -89,11 +108,6 @@ func (s *service) Register() error {
 	events.Listen(s.EventsBuilder(), s.Configure)
 
 	return nil
-}
-
-func (s *service) LastTick() loop.LastTickComponent {
-	_, comp, _ := s.lastTick.GetSingleton()
-	return comp
 }
 
 func (s *service) Run(e loop.ConfigureEvent) {
@@ -140,16 +154,6 @@ func (s *service) Configure(e loop.ConfigureEvent) {
 	if prev != nil {
 		prev.Stop()
 	}
-}
-
-func (s *service) SyncToUnixNano(lastTickUnix int64) {
-	entity, lastTick, ok := s.lastTick.GetSingleton()
-	if !ok {
-		entity = s.World().NewEntity()
-	}
-
-	lastTick.UnixNano = min(lastTick.UnixNano, lastTickUnix)
-	s.lastTick.Set(entity, lastTick)
 }
 
 func (s *service) Stats() loop.Stats { return s }

@@ -21,22 +21,13 @@ func NewConfigureEvent(fps, tps int) ConfigureEvent {
 	return ConfigureEvent{fps, tps}
 }
 
-//
-
-type LastTickComponent struct {
-	UnixNano int64
-}
-
-func NewLastTick(unixNano int64) LastTickComponent {
-	return LastTickComponent{unixNano}
-}
-
-//
-
 // tick has fixed delta to ensure determinism
 // tick is triggered before frame as many times as many ticks passed between frames
+type UndoTickEvent struct{ Delta time.Duration }
 type TickEvent struct{ Delta time.Duration }
 type FrameEvent struct{ Delta time.Duration }
+
+func (e TickEvent) UndoEvent() any { return UndoTickEvent(e) }
 
 //
 
@@ -64,9 +55,6 @@ func NewEmitOnTickEvent(event any) EmitOnTickEvent {
 
 type Service interface {
 	ecs.SystemRegister
-	LastTick() LastTickComponent
-	SyncToUnixNano(int64)
-
 	// Starts the game loop if it isn't started.
 	// Waits until game loop stops.
 	Run(initialConfiguration ConfigureEvent)

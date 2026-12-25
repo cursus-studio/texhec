@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               2             10              1             64
+Go                               2             10              1             68
 -------------------------------------------------------------------------------
-SUM:                             2             10              1             64
+SUM:                             2             10              1             68
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -28,6 +28,7 @@ SUM:                             2             10              1             64
   - `engine/modules/prototype/pkg.PkgT`
 
 `engine/modules/smooth/pkg`:
+  - `engine/modules/smooth/pkg.IgnorePkgT`
   - `engine/modules/smooth/pkg.PkgT`
 
 `engine/modules/transition/pkg`:

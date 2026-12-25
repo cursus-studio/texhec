@@ -8,10 +8,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             51             12            520
+Go                               3             51             12            522
 Markdown                         1              1              0              3
 -------------------------------------------------------------------------------
-SUM:                             4             52             12            523
+SUM:                             4             52             12            525
 -------------------------------------------------------------------------------
 ```
 ## TODO
@@ -40,7 +40,6 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/modules/definitions.CenterChunkGenerator`
   - `core/modules/definitions.EaseOutElastic`
   - `core/modules/definitions.HouseT1`
-  - `core/modules/definitions.HouseT2`
   - `core/modules/definitions.HouseT3`
   - `core/modules/definitions.HouseT4`
   - `core/modules/definitions.Hud`
@@ -54,6 +53,8 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/modules/definitions.SquareCollider`
   - `core/modules/definitions.SquareMesh`
   - `core/modules/definitions.Tank`
+  - `core/modules/definitions.TexHecFactory`
+  - `core/modules/definitions.TexHecObstruction`
   - `core/modules/definitions.Text`
   - `core/modules/definitions.Tiles`
   - `core/modules/definitions.Transitions`
@@ -61,10 +62,10 @@ Create automatic export from `.pxo` to `.png` and/or `.git`
   - `core/modules/definitions.WaterObstruction`
 
 `core/modules/deploy`:
-  - `core/modules/deploy.DeployComp`
+  - `core/modules/deploy.CanDeployComp`
   - `core/modules/deploy.DeployEvent`
   - `core/modules/deploy.DestroyEvent`
-  - `core/modules/deploy.NewDeploy`
+  - `core/modules/deploy.NewCanDeploy`
 
 `core/modules/generation`:
   - `core/modules/generation.ChunkGenerateService`

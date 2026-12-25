@@ -24,9 +24,9 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 		typeregistrypkg.PkgT[deploy.DeployEvent](typeregistrypkg.NetSyncFlag),
 		typeregistrypkg.PkgT[deploy.DestroyEvent](typeregistrypkg.NetSyncFlag),
 		typeregistrypkg.PkgT[deploy.DeployCounterComponent](typeregistrypkg.NetSyncFlag),
-		typeregistrypkg.PkgT[internal.BoughtComponent](typeregistrypkg.NetSyncFlag),
+		typeregistrypkg.PkgT[deploy.DeployComponent](typeregistrypkg.NetSyncFlag),
 
-		reachpkg.PkgT[deploy.DeployComponent],
+		reachpkg.PkgT[deploy.CanDeployComponent],
 	}
 	for _, pkg := range pkgs {
 		pkg(b)
@@ -60,7 +60,7 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 				return
 			}
 			reachVal *= reachVal
-			reachComp := reach.NewReach[deploy.DeployComponent](grid.Coord(reachVal))
+			reachComp := reach.NewReach[deploy.CanDeployComponent](grid.Coord(reachVal))
 			world.Deploy().Reach().Reach().Set(entity, reachComp)
 		})
 	})

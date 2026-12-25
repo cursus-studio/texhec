@@ -52,9 +52,9 @@ func (s *service) findPath(
 	size tile.SizeComponent,
 	obstruction obstruction.ObstructionComponent,
 ) (path []grid.Coords, ok bool) {
-	r1, _ := s.CoordsRegion(from, obstruction.Obstruction)
+	r1, ok := s.CoordsRegion(from, obstruction.Obstruction)
 	r2, _ := s.CoordsRegion(to, obstruction.Obstruction)
-	if r1 != r2 {
+	if r1 != r2 || !ok {
 		return nil, false
 	}
 

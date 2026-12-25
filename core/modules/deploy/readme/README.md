@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             56             17            353
+Go                               3             56             16            370
 -------------------------------------------------------------------------------
-SUM:                             3             56             17            353
+SUM:                             3             56             16            370
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -31,6 +31,7 @@ SUM:                             3             56             17            353
   - `core/modules/actions.CanDeployBlueprint`
   - `core/modules/actions.Coords`
   - `core/modules/actions.Entity`
+  - `core/modules/actions.GeneratedUUID`
   - `core/modules/actions.NewCanDeployAtRule`
   - `core/modules/actions.NewCanDeployBlueprintRule`
   - `core/modules/actions.NewCanDeployRule`
@@ -41,6 +42,7 @@ SUM:                             3             56             17            353
 `core/modules/deploy`:
   - `core/modules/deploy.Blueprint`
   - `core/modules/deploy.By`
+  - `core/modules/deploy.CanDeployComponent`
   - `core/modules/deploy.Coords`
   - `core/modules/deploy.DeployComponent`
   - `core/modules/deploy.DeployCounterComponent`
@@ -48,8 +50,10 @@ SUM:                             3             56             17            353
   - `core/modules/deploy.Deployable`
   - `core/modules/deploy.DestroyEvent`
   - `core/modules/deploy.Entity`
+  - `core/modules/deploy.GeneratedUUID`
   - `core/modules/deploy.I`
   - `core/modules/deploy.Inc`
+  - `core/modules/deploy.NewDeploy`
   - `core/modules/deploy.PlayerContext`
   - `core/modules/deploy.Reach`
   - `core/modules/deploy.Service`
@@ -124,7 +128,6 @@ SUM:                             3             56             17            353
   - `engine/modules/uuid.Get`
   - `engine/modules/uuid.ID`
   - `engine/modules/uuid.NewDeterministicUUID`
-  - `engine/modules/uuid.NewUUIDFromAny`
   - `engine/modules/uuid.SetUUID`
   - `engine/modules/uuid.UUID`
 

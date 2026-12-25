@@ -10,10 +10,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               7             83             17            603
+Go                               7             84             17            616
 Markdown                         1              0              0              3
 -------------------------------------------------------------------------------
-SUM:                             8             83             17            606
+SUM:                             8             84             17            619
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -43,6 +43,7 @@ SUM:                             8             83             17            606
   - `core/modules/actions.CanMoveToRule`
   - `core/modules/actions.Coords`
   - `core/modules/actions.Entity`
+  - `core/modules/actions.GeneratedUUID`
   - `core/modules/actions.IsEnemyRule`
   - `core/modules/actions.OwnRule`
   - `core/modules/actions.PlayerContext`
@@ -110,7 +111,9 @@ SUM:                             8             83             17            606
   - `engine/modules/feature.Value`
 
 `engine/modules/feature/pkg`:
+  - `engine/modules/feature/pkg.Config`
   - `engine/modules/feature/pkg.FieldPkg`
+  - `engine/modules/feature/pkg.RegisterFieldProvider`
   - `engine/modules/feature/pkg.RulePkg`
 
 `engine/modules/grid`:
@@ -159,6 +162,7 @@ SUM:                             8             83             17            606
   - `engine/modules/uuid.Entity`
   - `engine/modules/uuid.Get`
   - `engine/modules/uuid.ID`
+  - `engine/modules/uuid.NewUUID`
   - `engine/modules/uuid.SetUUID`
   - `engine/modules/uuid.UUID`
 

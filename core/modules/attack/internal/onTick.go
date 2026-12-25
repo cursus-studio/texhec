@@ -46,7 +46,7 @@ func (s *service) OnTick(event loop.TickEvent) {
 		if !ok {
 			continue
 		}
-		if s.Reach().Reaches(entity, target.Entity) {
+		if s.Attack().Reach().Reaches(entity, target.Entity) {
 			targetHealth -= min(targetHealth, damage.Damage)
 			s.Attack().Health().Set(target.Entity, attack.NewHealth(targetHealth))
 			if targetHealth != 0 {
@@ -67,7 +67,7 @@ func (s *service) OnTick(event loop.TickEvent) {
 			continue
 		}
 		size, _ := s.Tile().Size().Get(target.Entity)
-		reach, _ := s.Reach().Reach().Get(entity)
+		reach, _ := s.Attack().Reach().Reach().Get(entity)
 		obstructionComp, _ := s.Obstruction().Obstrucion().Get(entity)
 		coords := s.Attack().Reach().TilesFrom(pos, size, reach)
 		for _, coord := range coords {

@@ -29,7 +29,7 @@ func NewFpsLoggerSystem(c ioc.Dic) ecs.SystemRegister {
 var format = "02-01-2006 15:04:05"
 
 func (system *logsSystem) Listen(args loop.FrameEvent) {
-	now := time.Now()
+	now := system.Clock().Now()
 	latestAcceptableFrame := now.Add(-time.Second)
 	startIndex := 0
 	for i, frame := range system.frames {
@@ -43,7 +43,7 @@ func (system *logsSystem) Listen(args loop.FrameEvent) {
 	//
 
 	text := "----------------------------------------------------------------\n"
-	text += fmt.Sprintf("now %s\n", time.Now().Format(format))
+	text += fmt.Sprintf("now %s\n", system.Clock().Now().Format(format))
 	text += fmt.Sprintf("fps %d, entities %d\n", len(system.frames), len(system.World().GetEntities()))
 
 	system.Console().Print(text)

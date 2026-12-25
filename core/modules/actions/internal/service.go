@@ -12,6 +12,7 @@ import (
 type service struct {
 	game.GameWorld       `inject:""`
 	PlayerContextService feature.FieldService[actions.PlayerContext] `inject:""`
+	GeneratedUUIDService feature.FieldService[actions.GeneratedUUID] `inject:""`
 	CoordsService        feature.FieldService[actions.Coords]        `inject:""`
 	EntityService        feature.FieldService[actions.Entity]        `inject:""`
 	BlueprintService     feature.FieldService[actions.Blueprint]     `inject:""`
@@ -60,6 +61,9 @@ func NewService(c ioc.Dic) actions.Service {
 // fields
 func (s *service) PlayerContext() feature.FieldService[actions.PlayerContext] {
 	return s.PlayerContextService
+}
+func (s *service) GeneratedUUID() feature.FieldService[actions.GeneratedUUID] {
+	return s.GeneratedUUIDService
 }
 func (s *service) Coords() feature.FieldService[actions.Coords] {
 	return s.CoordsService

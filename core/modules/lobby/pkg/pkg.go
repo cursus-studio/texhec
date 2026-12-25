@@ -26,7 +26,7 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 		typeregistrypkg.PkgT[lobby.RemovePlayersUnitEvent](typeregistrypkg.NetSyncFlag),
 		typeregistrypkg.PkgT[lobby.SetPlayersConnectionEvent](typeregistrypkg.NetSyncFlag),
 
-		typeregistrypkg.PkgT[lobby.GenerateEvent](typeregistrypkg.NetSyncFlag),
+		typeregistrypkg.PkgT[lobby.GenerateEvent](typeregistrypkg.NetSyncFlag, typeregistrypkg.IgnoreSmoothFlag),
 	}
 	for _, pkg := range pkgs {
 		pkg(b)
