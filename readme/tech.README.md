@@ -151,12 +151,15 @@ modules/
 ```
 
 ## Cherry picked readmes
-**CI/CD**:
-- [docs](/cicd/modules/docs/readme/README.md)
-- [pipe](/cicd/modules/pipe/readme/README.md)
 **Foundations**:
 - [tile](/core/modules/tile/readme/README.md)
 - [ecs](/engine/modules/ecs/readme/README.md)
+- [netsync](/engine/modules/netsync/readme/README.md)
+
+**CI/CD**:
+- [docs](/cicd/modules/docs/readme/README.md)
+- [pipe](/cicd/modules/pipe/readme/README.md)
+
 **Building Blocks**:
 - [assets](/engine/modules/assets/readme/README.md)
 - [hierarchy](/engine/modules/hierarchy/readme/README.md)
