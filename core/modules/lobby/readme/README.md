@@ -31,6 +31,7 @@ SUM:                             7            129             35            760
   - `core/modules/definitions.Blank`
   - `core/modules/definitions.Brain`
   - `core/modules/definitions.Btn`
+  - `core/modules/definitions.Builder`
   - `core/modules/definitions.CenterChunkGenerator`
   - `core/modules/definitions.Closed`
   - `core/modules/definitions.Connection`
@@ -43,7 +44,6 @@ SUM:                             7            129             35            760
   - `core/modules/definitions.Remove`
   - `core/modules/definitions.RerollSeed`
   - `core/modules/definitions.SquareMesh`
-  - `core/modules/definitions.Tank`
   - `core/modules/definitions.Translations`
   - `core/modules/definitions.You`
 

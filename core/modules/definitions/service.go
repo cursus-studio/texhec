@@ -147,12 +147,14 @@ type Tiles struct {
 
 // cannot attack on different obstructions/regions
 type Objects struct {
-	Brain ecs.EntityID `path:"objects/farm.png" name:"brain" obj_obstruction:"lowland" size:"2x2" deployReach:"3" health:"100" factory:"100" brain:"" damage:"10" attackReach:"3"`
-	// HouseT1       ecs.EntityID `path:"objects/houseT1.png" name:"house t1" obj_obstruction:"lowland" size:"1x1" cost:"100" health:"100"`
-	HouseT1       ecs.EntityID `path:"objects/houseT1.png" name:"house t1" obj_obstruction:"air" size:"1x1" cost:"10" health:"10" speed:"0.05s" damage:"100" attackReach:"0"` // show case of how one liner can change useless bulding from fast destroyer
-	TexHecFactory ecs.EntityID `path:"objects/houseT2.png" name:"texhec factory" obj_obstruction:"lowland texhec" size:"2x2" cost:"100" health:"200" factory:"1000"`
-	HouseT3       ecs.EntityID `path:"objects/houseT3.png" name:"house t3" obj_obstruction:"lowland" size:"3x3" cost:"3000" health:"300" factory:"10"`
-	HouseT4       ecs.EntityID `path:"objects/houseT4.png" name:"house t4" obj_obstruction:"lowland" size:"4x4" cost:"500" health:"100" factory:"20"`
+	Brain           ecs.EntityID `path:"objects/brain.png" name:"brain" obj_obstruction:"lowland" size:"4x4" deployReach:"3" health:"100" factory:"100" brain:"" damage:"10" attackReach:"3"`
+	TexHecFactoryT1 ecs.EntityID `path:"objects/texhecT1.png" name:"texhec factory T1" obj_obstruction:"lowland texhec" size:"3x3" cost:"700" health:"800" factory:"8"`
+	TexHecFactoryT3 ecs.EntityID `path:"objects/texhecT3.png" name:"texhec factory T3" obj_obstruction:"lowland texhec" size:"3x3" cost:"4000" health:"2000" factory:"20"`
+	FabricatorT1    ecs.EntityID `path:"objects/fabricatorT1.png" name:"fabricator T1" obj_obstruction:"lowland" size:"3x3" cost:"2200" health:"500" factory:"2"`
+	FabricatorT3    ecs.EntityID `path:"objects/fabricatorT3.png" name:"fabricator T3" obj_obstruction:"lowland" size:"3x3" cost:"14100" health:"2200" factory:"14"`
 
-	Tank ecs.EntityID `path:"objects/tank.png" name:"tank" obj_obstruction:"lowland" speed:"0.25s" deployReach:"1" cost:"200" health:"20" damage:"10" attackReach:"3"`
+	Builder        ecs.EntityID `path:"objects/builder.png" name:"builder" obj_obstruction:"lowland" speed:"0.5s" deployReach:"4" cost:"500" health:"1000"`
+	Scout          ecs.EntityID `path:"objects/scout.png" name:"scout" obj_obstruction:"lowland" speed:"0.5s" cost:"700" health:"350" damage:"20" attackReach:"4"`
+	HeavyArtillery ecs.EntityID `path:"objects/heavy_artillery.png" name:"heavy artillery" obj_obstruction:"lowland" size:"1x1" speed:"0.8333s" cost:"3100" health:"600" damage:"44" attackReach:"12"`
+	Amphibia       ecs.EntityID `path:"objects/amphibia.png" name:"amphibia" obj_obstruction:"air" speed:"0.3125s" cost:"2000" health:"530" damage:"40" attackReach:"6"`
 }

@@ -90,12 +90,9 @@ func TestTilesWithinReach(t *testing.T) {
 		[]grid.Coords{
 			// -++-
 			// +XX+
-			// +XX+
 			// -++-
 			grid.NewCoords(1, 0), grid.NewCoords(2, 0),
 			grid.NewCoords(0, 1), grid.NewCoords(1, 1), grid.NewCoords(2, 1), grid.NewCoords(3, 1),
-			grid.NewCoords(1, 2), grid.NewCoords(2, 2),
-			// an object wider than it is tall also reports these tiles twice
 			grid.NewCoords(1, 2), grid.NewCoords(2, 2),
 		},
 		s.getTilesWithinReach(tile.NewPos(1, 1), tile.NewSize(2, 1), 1),

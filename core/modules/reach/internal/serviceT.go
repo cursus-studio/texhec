@@ -78,15 +78,18 @@ func (s *serviceT[Component]) TilesFrom(
 	min := grid.NewCoords(start.X-r, start.Y-r)
 	max := grid.NewCoords(start.X+size.X+r-1, start.Y+size.Y+r-1)
 
-	posCoords, aligned := pos.Aligned()
-	side := size.X
-	if !aligned {
-		side += 1
+	posCoords, _ := pos.Aligned()
+	sideX, sideY := size.X, size.Y
+	if tile.Coord(posCoords.X) != pos.X {
+		sideX += 1
+	}
+	if tile.Coord(posCoords.Y) != pos.Y {
+		sideY += 1
 	}
 
-	tiles := make([]grid.Coords, 0, (max.X-min.X)*(max.Y-min.Y)+side*side)
-	for x := range side {
-		for y := range side {
+	tiles := make([]grid.Coords, 0, (max.X-min.X)*(max.Y-min.Y)+sideX*sideY)
+	for x := range sideX {
+		for y := range sideY {
 			tiles = append(tiles, grid.NewCoords(posCoords.X+x, posCoords.Y+y))
 		}
 	}

@@ -33,9 +33,9 @@ func (s *service) setupServerLobbyVariables() {
 	s.Player().PlayersConnection().Set(hostEntity, player.NewPlayersConnection(true))
 	s.NetSync().Clients().Set(hostEntity, netsync.ClientsComponent{})
 	s.Seed().Seed().Set(hostEntity, seed.NewSeed(seed.New(21377137))) // seed.NewSeed(seed.New(s.Clock().Now().UnixNano()))
-	s.PlayersInitials().Set(hostEntity, s.NewPlayersInitials(economy.NewWallet(10), []ecs.EntityID{
+	s.PlayersInitials().Set(hostEntity, s.NewPlayersInitials(economy.NewWallet(4000), []ecs.EntityID{
 		s.Definitions().Objects().Brain,
-		s.Definitions().Objects().Tank,
+		s.Definitions().Objects().Builder,
 	}))
 	s.Generation().Generator().Set(hostEntity, generation.NewGenerator(definitions.CenterChunkGenerator))
 	s.GameCamera().Set(hostEntity, lobby.NewGameCamera(3))
