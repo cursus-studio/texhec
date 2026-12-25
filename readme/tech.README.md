@@ -2,6 +2,8 @@
 ## About
 **TEXHEC** is an experimental, high-performance, ECS-based simulation engine.
 
+[**page on itch.io**](https://ogiusek.itch.io/texhec)
+
 **The Goal:** Create a massive, immersive strategy game world that pushes hardware limits within a realistic timeframe.
 
 ## Projects
@@ -9,7 +11,7 @@ Pick readme for your niche:
 - ### DevOps [CI/CD](/cicd/readme/README.md)
 Contains:
 1. `testing/patching pipeline` which runs locally using `git hooks` (patching for e.g. docs) and in cloud using GitHub Actions or Jenkins (only testing).
-2. `release pipeline` which generates `zip` files to download project on Windows or Linux using `GitHub Actions`
+2. `release pipeline` which generates `zip` files to download project on `Windows` or `Linux` using `GitHub Actions` and releases them on [**itch.io**](https://ogiusek.itch.io/texhec)
 
 - ### Low-Level [TEXHEC Engine](/engine/readme/README.md)
 Defines data structures to store whole game state in continuous chunks and game engine foundations.
