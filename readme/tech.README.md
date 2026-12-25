@@ -34,6 +34,7 @@ of writing and maintaining them is well worth it.
 ## Architecture
 ### DOD
 Following **DOD** creates exceptionally performant software and avoids **GC**.
+We follow **DOD** by using [ECS](/engine/modules/ecs/readme/README.md)
 #### Zero allocation **ECS** framework
 [ECS benchmark](/engine/modules/ecs/readme/README.md#benchmarks)
 
@@ -52,19 +53,11 @@ A 1,000,000 tile map is generated in seconds and rendered in less than **5.1ms**
 
 ![Map scroll](map_scroll.mp4)
 
-#### Architecture
-In this project we follow **DOD** by using [ECS](/engine/modules/ecs/readme/README.md)
-
-### Determinism
-Using **DOD** alongside **EDD** creates deterministic engine.
-Using **TPS** (ticks per second) to perform modifications and **FPS** (frames per second)
-to perform client GUI and input updates creates environment which is easy to debug and to send over network.
-
 ### Client side prediction
 Deterministic architecture (based on **DOD** and **EDD**) enabled easy introduction of
 [netsync module](/engine/modules/netsync/readme/README.md) with [prediction domain tests](/engine/modules/netsync/test/prediction_test/prediction_test.go).
-During gameplay only events are exchanged to avoid growing domain complexity, performance costs and delay for the client.
-In case anti-cheat would be needed it would be implemented separately to avoid all issues not only state preview.
+During gameplay no state is exchanged, only events are exchanged to avoid growing domain complexity, performance costs and delay for the client.
+This trades strict cheat resistance for lower latency and simpler domain logic, authoritative server snapshots remain a future option.
 
 ![Client server connection](server_client.mp4)
 
