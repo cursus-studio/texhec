@@ -58,6 +58,7 @@ A 1,000,000 tile map is generated in seconds and rendered in less than **5.1ms**
 ### Client side prediction
 Deterministic architecture (based on **DOD** and **EDD**) enabled easy introduction of
 [netsync module](/engine/modules/netsync/readme/README.md) with [prediction domain tests](/engine/modules/netsync/test/prediction_test/prediction_test.go).
+It was tested on **500ms** of ping and rolled back properly.
 During gameplay no state is exchanged, only events are exchanged to avoid growing domain complexity, performance costs and delay for the client.
 This trades strict cheat resistance for lower latency and simpler domain logic, authoritative server snapshots remain a future option.
 
