@@ -147,7 +147,7 @@ type Tiles struct {
 
 // cannot attack on different obstructions/regions
 type Objects struct {
-	Brain           ecs.EntityID `path:"objects/brain.png" name:"brain" obj_obstruction:"lowland" size:"4x4" deployReach:"3" health:"100" factory:"100" brain:"" damage:"10" attackReach:"3"`
+	Brain           ecs.EntityID `path:"objects/brain.png" name:"brain" obj_obstruction:"lowland" size:"4x4" deployReach:"3" health:"4000" factory:"100" brain:"" damage:"60" attackReach:"10"`
 	TexHecFactoryT1 ecs.EntityID `path:"objects/texhecT1.png" name:"texhec factory T1" obj_obstruction:"lowland texhec" size:"3x3" cost:"700" health:"800" factory:"8"`
 	TexHecFactoryT3 ecs.EntityID `path:"objects/texhecT3.png" name:"texhec factory T3" obj_obstruction:"lowland texhec" size:"3x3" cost:"4000" health:"2000" factory:"20"`
 	FabricatorT1    ecs.EntityID `path:"objects/fabricatorT1.png" name:"fabricator T1" obj_obstruction:"lowland" size:"3x3" cost:"2200" health:"500" factory:"2"`
