@@ -17,8 +17,9 @@ type FeatureConfig = *featureConfig
 type FeatureFieldIndexConfig = *featureIndexConfig
 
 type fieldConfig struct {
-	Key     feature.FieldKey
-	Provide func() any
+	Key          feature.FieldKey
+	Provide      func() any
+	ProvideCache []func(any) any
 }
 type featureFieldConfig struct {
 	FieldConfig
@@ -38,8 +39,9 @@ type featureIndexConfig struct {
 
 func NewFieldConfig(key feature.FieldKey) FieldConfig {
 	return &fieldConfig{
-		Key:     key,
-		Provide: nil,
+		Key:          key,
+		Provide:      nil,
+		ProvideCache: nil,
 	}
 }
 func NewFeatureFieldConfig(fieldConfig FieldConfig) FeatureFieldConfig {
@@ -143,6 +145,26 @@ func RegisterFieldProvider[FieldType any](
 		config.fields[fieldKey] = fieldConfig
 	}
 	fieldConfig.Provide = func() any { return provide() }
+
+	fieldIndexConfig, ok := config.featureFieldIndex[fieldKey]
+	if !ok {
+		return
+	}
+	delete(config.featureFieldIndex, fieldKey)
+	for _, featureKey := range fieldIndexConfig.Features {
+		addFeatureFieldIndex(config, featureKey)
+	}
+}
+func RegisterFieldCacheProvider[FieldType, FieldCacheType any](
+	config Config, provide feature.ProvideFieldCacheService[FieldType, FieldCacheType]) {
+	fieldKey := reflect.TypeFor[FieldType]()
+	fieldConfig, ok := config.fields[fieldKey]
+	if !ok {
+		fieldConfig = NewFieldConfig(fieldKey)
+		config.fields[fieldKey] = fieldConfig
+	}
+	provideCache := func(a any) any { return provide(a.(FieldType)) }
+	fieldConfig.ProvideCache = append(fieldConfig.ProvideCache, provideCache)
 
 	fieldIndexConfig, ok := config.featureFieldIndex[fieldKey]
 	if !ok {

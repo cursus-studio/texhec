@@ -12,6 +12,10 @@ func RegisterFieldProvider[FieldType any](
 	config Config, provide feature.ProvideFieldService[FieldType]) {
 	internal.RegisterFieldProvider(config, provide)
 }
+func RegisterFieldCacheProvider[FieldType, FieldCacheType any](
+	config Config, provide feature.ProvideFieldCacheService[FieldType, FieldCacheType]) {
+	internal.RegisterFieldCacheProvider(config, provide)
+}
 func RegisterRuleToField[FieldRule feature.Rule, Feature any](
 	config Config, _ Feature, rule FieldRule) {
 	internal.RegisterRuleToField[Feature](config, rule)

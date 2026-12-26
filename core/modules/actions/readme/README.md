@@ -10,10 +10,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               7             84             17            616
+Go                               7             86             18            627
 Markdown                         1              0              0              3
 -------------------------------------------------------------------------------
-SUM:                             8             84             17            619
+SUM:                             8             86             18            630
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -31,6 +31,7 @@ SUM:                             8             84             17            619
   - `core/game.Ui`
 
 `core/modules/actions`:
+  - `core/modules/actions.AttackReachCache`
   - `core/modules/actions.Attacked`
   - `core/modules/actions.Attacker`
   - `core/modules/actions.Blueprint`
@@ -42,6 +43,7 @@ SUM:                             8             84             17            619
   - `core/modules/actions.CanMoveRule`
   - `core/modules/actions.CanMoveToRule`
   - `core/modules/actions.Coords`
+  - `core/modules/actions.DeployReachCache`
   - `core/modules/actions.Entity`
   - `core/modules/actions.GeneratedUUID`
   - `core/modules/actions.IsEnemyRule`
@@ -113,6 +115,7 @@ SUM:                             8             84             17            619
 `engine/modules/feature/pkg`:
   - `engine/modules/feature/pkg.Config`
   - `engine/modules/feature/pkg.FieldPkg`
+  - `engine/modules/feature/pkg.RegisterFieldCacheProvider`
   - `engine/modules/feature/pkg.RegisterFieldProvider`
   - `engine/modules/feature/pkg.RulePkg`
 

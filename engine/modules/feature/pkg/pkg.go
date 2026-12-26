@@ -19,6 +19,16 @@ func FieldPkg[FieldType any](b ioc.Builder) {
 	ioc.Register(b, internal.NewFieldService[FieldType])
 }
 
+func FieldCachePkg[FieldType, FieldCacheType any](b ioc.Builder) {
+	pkgs := []ioc.Pkg{
+		codecpkg.PkgT[feature.FieldRenderComponent[FieldType]],
+	}
+	for _, pkg := range pkgs {
+		pkg(b)
+	}
+	ioc.Register(b, internal.NewFieldService[FieldType])
+}
+
 func RulePkg[RuleType feature.Rule](
 	applies func(c ioc.Dic) func(RuleType, feature.AllFields) error,
 	err error,

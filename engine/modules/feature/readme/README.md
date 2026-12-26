@@ -44,7 +44,7 @@ Specialized component for rendering rules for preview field
 ```
 $ go test ./... -bench=.
 PASS
-ok  	engine/modules/feature/test	0.014s
+ok  	engine/modules/feature/test	0.016s
 ```
 ## Lines of code
 ```
@@ -52,10 +52,10 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                              13            216            116           1364
+Go                              13            218            116           1411
 Markdown                         1              6              0             33
 -------------------------------------------------------------------------------
-SUM:                            14            222            116           1397
+SUM:                            14            224            116           1444
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -119,6 +119,7 @@ SUM:                            14            222            116           1397
   - `engine/modules/feature.NewRender`
   - `engine/modules/feature.NewRuleRender`
   - `engine/modules/feature.PreviewInteraction`
+  - `engine/modules/feature.ProvideFieldCacheService`
   - `engine/modules/feature.ProvideFieldService`
   - `engine/modules/feature.Render`
   - `engine/modules/feature.RenderAny`

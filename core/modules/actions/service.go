@@ -15,6 +15,9 @@ type Coords grid.Coords
 type Entity uuid.UUID
 type Blueprint uuid.UUID
 
+type DeployReachCache []grid.Coords
+type AttackReachCache []grid.Coords
+
 //
 
 type PlayerContextGetter interface {

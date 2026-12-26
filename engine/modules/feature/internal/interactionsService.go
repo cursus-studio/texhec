@@ -13,12 +13,13 @@ import (
 )
 
 type RenderedInteractionsComponent struct {
-	Comp      feature.InteractionsComponent
-	RulesPass bool
+	Comp        feature.InteractionsComponent
+	FieldsCache []any // stores [FieldCacheGetter] [Cache] type paramenter only to compare
+	RulesPass   bool
 }
 
-func NewRenderedInteractions(comp feature.InteractionsComponent, rulesPass bool) RenderedInteractionsComponent {
-	return RenderedInteractionsComponent{comp, rulesPass}
+func NewRenderedInteractions(comp feature.InteractionsComponent, cache []any, rulesPass bool) RenderedInteractionsComponent {
+	return RenderedInteractionsComponent{comp, cache, rulesPass}
 }
 
 //

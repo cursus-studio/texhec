@@ -62,16 +62,28 @@ func (s *interactionsService) RenderState(entity ecs.EntityID) {
 	if !ok {
 		return
 	}
+	cache := []any{}
+	for _, field := range append(interactionsComp.Interactions, interactionsComp.PreviewInteraction) {
+		if field == nil {
+			break
+		}
+		t := reflect.TypeOf(field)
+		for _, provideCache := range s.Config.fields[t].ProvideCache {
+			cache = append(cache, provideCache(field))
+		}
+	}
 
 	renderedInteractionsComp, ok := s.renderedInteractions.Get(entity)
-	cachedRenderInteractions := ok && interactionsComp.Equal(renderedInteractionsComp.Comp)
+	cachedRenderInteractions := ok &&
+		interactionsComp.Equal(renderedInteractionsComp.Comp) &&
+		reflect.DeepEqual(renderedInteractionsComp.FieldsCache, cache)
 
 	if !interactionsComp.LockedFeature && cachedRenderInteractions {
 		return
 	}
 	if !interactionsComp.LockedFeature {
 		s.renderFields(interactionsComp)
-		newRenderedInteractionsComp := NewRenderedInteractions(interactionsComp, true)
+		newRenderedInteractionsComp := NewRenderedInteractions(interactionsComp, cache, true)
 		s.renderedInteractions.Set(entity, newRenderedInteractionsComp)
 		return
 	}
@@ -155,7 +167,7 @@ func (s *interactionsService) RenderState(entity ecs.EntityID) {
 			interactionsComp.PreviewInteraction, feature.FieldRenderPreviewRulesFail)
 	}
 
-	newRenderedInteractionsComp := NewRenderedInteractions(interactionsComp, rulesPass)
+	newRenderedInteractionsComp := NewRenderedInteractions(interactionsComp, cache, rulesPass)
 	s.renderedInteractions.Set(entity, newRenderedInteractionsComp)
 
 	previewInteractionEntity := s.World.World().NewEntity()

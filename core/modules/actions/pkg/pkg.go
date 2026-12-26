@@ -8,6 +8,7 @@ import (
 	"engine/modules/feature"
 	featurepkg "engine/modules/feature/pkg"
 	netsyncpkg "engine/modules/netsync/pkg"
+	"engine/modules/uuid"
 	"errors"
 
 	"github.com/ogiusek/ioc/v2"
@@ -95,6 +96,14 @@ var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 		s := ioc.Get[game.GameWorld](c)
 		featurepkg.RegisterFieldProvider(config, func() actions.GeneratedUUID {
 			return actions.GeneratedUUID(s.UUID().NewUUID())
+		})
+		featurepkg.RegisterFieldCacheProvider(config, func(object actions.Entity) actions.AttackReachCache {
+			entity, _ := s.UUID().Entity(uuid.UUID(object))
+			return s.Attack().Reach().TilesWithinReach(entity)
+		})
+		featurepkg.RegisterFieldCacheProvider(config, func(object actions.Entity) actions.DeployReachCache {
+			entity, _ := s.UUID().Entity(uuid.UUID(object))
+			return s.Deploy().Reach().TilesWithinReach(entity)
 		})
 	})
 

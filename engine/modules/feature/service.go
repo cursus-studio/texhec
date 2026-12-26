@@ -34,6 +34,7 @@ const (
 )
 
 type ProvideFieldService[FieldType any] func() FieldType
+type ProvideFieldCacheService[FieldType, FieldCacheType any] func(FieldType) FieldCacheType
 
 type FieldRenderComponent[FieldType any] struct {
 	Value  FieldType
@@ -68,9 +69,7 @@ const (
 	RuleRenderPreviewRulesFail
 )
 
-type FieldGetter[Field any] struct {
-	Index int
-}
+type FieldGetter[Field any] struct{ Index int }
 
 func NewFieldGetter[Feature, Field any](feature *Feature, field *Field) FieldGetter[Field] {
 	return FieldGetter[Field]{GetFieldIndex(feature, field)}
@@ -123,7 +122,7 @@ type RuleService[RuleType Rule] interface {
 type AllFields = []any
 
 type InteractionsComponent struct {
-	Interactions       []any
+	Interactions       []any // stores [FieldGetter] [Field] type parameter
 	PreviewInteraction any
 	Features           []FeatureKey
 	LockedFeature      bool
@@ -134,7 +133,8 @@ type LockFeatureEvent struct {
 	Feature FeatureKey
 }
 
-func NewInteractions(interactions []any, previewInteraction any, features []FeatureKey, lockFeature bool) InteractionsComponent {
+func NewInteractions(
+	interactions []any, previewInteraction any, features []FeatureKey, lockFeature bool) InteractionsComponent {
 	return InteractionsComponent{interactions, previewInteraction, features, lockFeature}
 }
 func NewRender() RenderComponent                                 { return RenderComponent{} }

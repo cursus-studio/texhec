@@ -10,7 +10,9 @@ import (
 )
 
 type service struct {
-	game.GameWorld       `inject:""`
+	game.GameWorld `inject:""`
+
+	// fields
 	PlayerContextService feature.FieldService[actions.PlayerContext] `inject:""`
 	GeneratedUUIDService feature.FieldService[actions.GeneratedUUID] `inject:""`
 	CoordsService        feature.FieldService[actions.Coords]        `inject:""`
