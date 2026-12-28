@@ -192,6 +192,10 @@ func (s *entityKeyedRecorder) getStateFor(config record.Config, entities []ecs.E
 	recording := record.NewEmptyRecording()
 
 	for _, entity := range entities {
+		if !s.World().EntityExists(entity) {
+			recording.Entities.Set(entity, nil)
+			continue
+		}
 		components := make(record.EntityComponents, 0, len(arrays))
 		for _, array := range arrays {
 			v, ok := array.GetAny(entity)

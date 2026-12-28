@@ -13,7 +13,6 @@ var playGeneratePkg = ioc.NewPkg(func(b ioc.Builder) {
 		s := ioc.Get[game.GameWorld](c)
 		return func(sceneParent ecs.EntityID) {
 			entity := s.World().NewEntity()
-			s.Hierarchy().SetParent(entity, sceneParent)
 			s.Lobby().Lobby().Set(entity, lobby.NewLobby())
 		}
 	})

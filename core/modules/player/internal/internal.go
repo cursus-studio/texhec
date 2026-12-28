@@ -40,7 +40,7 @@ func NewService(c ioc.Dic) player.Service {
 	s.playerConnection = ecs.GetComponentArray[player.PlayerConnectionComponent](s.World())
 
 	s.Name().OnUpsert(s.OnPlayerUpsert)
-	s.PlayerUUID().OnUpsert(s.OnPlayerUUIDUpsert)
+	s.PlayerUUID().OnUpsert(s.Scene().MakeSceneChild)
 	s.PlayerUUID().OnUpsert(s.OnPlayerUUIDUpsert)
 	s.ActingConnection().OnUpsert(s.OnActingConnectionUpsert)
 	s.PlayerConnection().BeforeUnset(s.BeforePlayerConnectionRemove)
@@ -106,11 +106,6 @@ func (s *service) IsEnemy(ctx actions.PlayerContext, entityUUID actions.Entity) 
 //
 
 func (s *service) OnPlayerUpsert(playerEntity ecs.EntityID) {
-	worldGenerationEntity, _, ok := s.Seed().Seed().GetSingleton()
-	if !ok {
-		return
-	}
-	s.Hierarchy().SetParent(playerEntity, worldGenerationEntity)
 	if _, ok := s.Economy().Wallet().Get(playerEntity); !ok {
 		s.Economy().Wallet().Set(playerEntity, economy.NewWallet(0))
 	}

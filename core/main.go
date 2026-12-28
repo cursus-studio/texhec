@@ -163,6 +163,17 @@ func main() {
 
 // TODO
 
+// bugs:
+// when playing second game wallet isn't loaded properly from players initials
+//
+// when playing with desynchronized clocks:
+// - client ignored the event
+// - server received event and handled it
+//
+// application froze randomly when I've selected pathfind
+//
+// cannot attack buildings on texhec biome
+
 // 1. winning condition
 //    add animation or something on win/lose
 // 2. render wallet in proper place

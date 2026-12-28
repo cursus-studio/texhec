@@ -32,4 +32,6 @@ type Scene func(sceneParent ecs.EntityID)
 type Service interface {
 	Scene() ecs.EntityID
 	SetScene(ID, Scene)
+
+	MakeSceneChild(ecs.EntityID)
 }

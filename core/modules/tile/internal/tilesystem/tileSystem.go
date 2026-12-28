@@ -109,6 +109,7 @@ func (s *system) OnObstructionUpsert(entity ecs.EntityID) {
 	if !ok {
 		return
 	}
+	s.Hierarchy().SetParent(entity, s.Scene().Scene())
 	s.UUID().UUID().Set(entity, uuid.NewUUID(deployed.UUID))
 	s.Inputs().Stack().Set(entity, inputs.StackComponent{})
 	s.Collider().Collider().Set(entity, collider.NewCollider(s.Definitions().Assets().SquareCollider))

@@ -24,21 +24,21 @@ import (
 )
 
 func (s *service) setupServerLobbyVariables() {
-	if len(s.NetSync().Clients().GetEntities()) != 0 {
+	if len(s.Seed().Seed().GetEntities()) != 0 {
 		return
 	}
 
 	hostEntity := s.World().NewEntity()
-	s.Hierarchy().SetParent(hostEntity, s.Scene().Scene())
 	s.Player().PlayersConnection().Set(hostEntity, player.NewPlayersConnection(true))
 	s.NetSync().Clients().Set(hostEntity, netsync.ClientsComponent{})
-	s.Seed().Seed().Set(hostEntity, seed.NewSeed(seed.New(21377137))) // seed.NewSeed(seed.New(s.Clock().Now().UnixNano()))
+	// s.Seed().Seed().Set(hostEntity, seed.NewSeed(seed.New(21377137)))
+	s.Seed().Seed().Set(hostEntity, seed.NewSeed(seed.New(s.Clock().Now().UnixNano())))
 	s.PlayersInitials().Set(hostEntity, s.NewPlayersInitials(economy.NewWallet(4000), []ecs.EntityID{
 		s.Definitions().Objects().Brain,
 		s.Definitions().Objects().Builder,
 	}))
 	s.Generation().Generator().Set(hostEntity, generation.NewGenerator(definitions.CenterChunkGenerator))
-	s.GameCamera().Set(hostEntity, lobby.NewGameCamera(3))
+	s.GameCamera().Set(hostEntity, lobby.NewGameCamera(10))
 
 	events.Emit(s.Events(), lobby.NewInputAddPlayerEvent())
 	players := s.Player().Name().GetEntities()

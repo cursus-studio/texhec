@@ -74,6 +74,8 @@ func NewService(c ioc.Dic) lobby.Service {
 	})
 
 	s.Lobby().OnUpsert(func(ecs.EntityID) { s.onLobbyUpsert() })
+	s.Seed().Seed().OnUpsert(s.Scene().MakeSceneChild)
+	s.Lobby().OnUpsert(s.Scene().MakeSceneChild)
 
 	s.Player().ActingConnection().OnRemove(s.OnActingConnectionRemoved)
 	return s

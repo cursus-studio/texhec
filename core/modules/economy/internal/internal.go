@@ -60,13 +60,14 @@ func (s *service) Register() error {
 }
 
 func (s *service) OnFrame(loop.FrameEvent) {
-	entity := s.WalletPreview()
-
 	uiCameraEntities := s.Ui().UiCamera().GetEntities()
 	if len(uiCameraEntities) == 0 {
-		s.World().RemoveEntity(entity)
+		for _, entity := range s.walletPreview.GetEntities() {
+			s.World().RemoveEntity(entity)
+		}
 		return
 	}
+	entity := s.WalletPreview()
 	uiCamera := uiCameraEntities[0]
 	var wallet economy.WalletComponent
 	var ok bool

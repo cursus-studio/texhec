@@ -47,6 +47,70 @@ func TestEntityForwardRecording(t *testing.T) {
 	}
 }
 
+func TestDoesPeekRemove(t *testing.T) {
+	s := NewSetup()
+	middleState := Component{Counter: 7}
+
+	peekRecordingID := s.Record.StartRecording(s.Config)
+
+	emptyBackwardsRecordingID := s.Record.StartBackwardsRecording(s.Config)
+	entity := s.World.NewEntity()
+	s.ComponentArray.Set(entity, middleState)
+	emptyBackwardRecording, ok := s.Record.Stop(emptyBackwardsRecordingID)
+	if !ok {
+		t.Fatalf("expected recording to exist")
+	}
+
+	peekRecording, ok := s.Record.Peek(peekRecordingID)
+	if !ok {
+		t.Fatalf("expected recording to exist")
+	}
+	emptyForwardRecordingID := s.Record.StartRecording(s.Config)
+	s.World.RemoveEntity(entity)
+	emptyForwardRecording, ok := s.Record.Stop(emptyForwardRecordingID)
+	if !ok {
+		t.Fatalf("expected recording to exist")
+	}
+
+	emptyPeekRecording, ok := s.Record.Stop(peekRecordingID)
+	if !ok {
+		t.Fatalf("expected recording to exist")
+	}
+
+	//
+
+	if len(peekRecording.Entities.GetIndices()) != 1 || peekRecording.Entities.GetIndices()[0] != entity {
+		t.Fatalf("expected array entities to be only entity [%v] not %v", entity, peekRecording.Entities.GetIndices())
+	}
+	if val := peekRecording.Entities.GetValues()[0]; len(peekRecording.Entities.GetValues()) != 1 ||
+		len(val) != 1 || val[0].Value != middleState || !val[0].Modified {
+		t.Fatalf("expected array components to be only component [%v] not %v", middleState, peekRecording.Entities.GetValues())
+	}
+
+	// adding and removing object leaves track after it
+	if len(emptyPeekRecording.Entities.GetIndices()) != 1 || emptyPeekRecording.Entities.GetIndices()[0] != entity {
+		t.Fatalf("expected array entities to be only entity [%v] not %v", entity, emptyPeekRecording.Entities.GetIndices())
+	}
+	if val := emptyPeekRecording.Entities.GetValues()[0]; len(emptyPeekRecording.Entities.GetValues()) != 1 ||
+		len(val) != 0 || val != nil {
+		t.Fatalf("expected array components to be only component [] not %v", emptyPeekRecording.Entities.GetValues())
+	}
+
+	if len(emptyForwardRecording.Entities.GetIndices()) != 1 || emptyForwardRecording.Entities.GetIndices()[0] != entity {
+		t.Fatalf("expected array entities to be only entity [%v] not %v", entity, emptyForwardRecording.Entities.GetIndices())
+	}
+	if val := emptyForwardRecording.Entities.GetValues()[0]; len(emptyForwardRecording.Entities.GetValues()) != 1 || val != nil {
+		t.Fatalf("expected array components to be only component [%v] not %v", nil, peekRecording.Entities.GetValues())
+	}
+
+	if len(emptyBackwardRecording.Entities.GetIndices()) != 1 || emptyBackwardRecording.Entities.GetIndices()[0] != entity {
+		t.Fatalf("expected array entities to be only entity [%v] not %v", entity, emptyBackwardRecording.Entities.GetIndices())
+	}
+	if val := emptyBackwardRecording.Entities.GetValues()[0]; len(emptyBackwardRecording.Entities.GetValues()) != 1 || val != nil {
+		t.Fatalf("expected array components to be only component [%v] not %v", nil, peekRecording.Entities.GetValues())
+	}
+}
+
 func TestEntityBackwardsRecording(t *testing.T) {
 	s := NewSetup()
 	initialState := Component{Counter: 6}

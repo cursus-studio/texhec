@@ -55,3 +55,5 @@ func (s *service) Scene() ecs.EntityID {
 func (s *service) SetScene(id scene.ID, scene scene.Scene) {
 	s.scenes[id] = scene
 }
+
+func (s *service) MakeSceneChild(e ecs.EntityID) { s.Hierarchy().SetParent(e, s.Scene()) }

@@ -5,7 +5,6 @@ import (
 	"core/modules/player"
 	"engine/modules/ecs"
 	"engine/modules/seed"
-	"engine/modules/uuid"
 	"fmt"
 	"math/rand"
 	"slices"
@@ -51,7 +50,7 @@ func (s *service) OnAddPlayer(event lobby.AddPlayerEvent) {
 		}
 	}
 	entity := s.World().NewEntity()
-	s.UUID().UUID().Set(entity, uuid.NewUUID(event.NewPlayerUUID))
+	s.Player().PlayerUUID().Set(entity, player.NewPlayerUUID(event.NewPlayerUUID))
 	s.Player().Name().Set(entity, name)
 	s.Player().Color().Set(entity, color)
 }

@@ -71,9 +71,8 @@ func isTexhecCoords(coords grid.Coords,
 func (s *service) Register() error {
 	events.Listen(s.EventsBuilder(), s.GenerateOn)
 	s.Grid().Coords().OnUpsert(func(chunkEntity ecs.EntityID) {
-		worldGenerationEntity, _, _ := s.Seed().Seed().GetSingleton()
-		s.Hierarchy().SetParent(chunkEntity, worldGenerationEntity)
-		s.Groups().InheritGroups(chunkEntity)
+		s.Hierarchy().SetParent(chunkEntity, s.Scene().Scene())
+		s.Groups().Groups().Set(chunkEntity, groups.EmptyGroups().Enable(definitions.GameGroup))
 		s.Collider().Collider().Set(chunkEntity, collider.NewCollider(s.Definitions().Assets().SquareCollider))
 	})
 	s.Seed().Seed().OnUpsert(func(entity ecs.EntityID) {

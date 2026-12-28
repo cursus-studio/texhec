@@ -93,6 +93,7 @@ func newRegionService(c ioc.Dic) *regionsService {
 
 	s.chunksData = make(map[grid.ChunkCoordsComponent]ChunkData)
 
+	s.chunkObstruction.OnUpsert(s.Scene().MakeSceneChild)
 	s.Tile().Grid().Chunk().OnUpsert(s.OnChunkUpsert)
 	s.Grid().Coords().OnUpsert(s.OnChunkUpsert)
 	events.Listen(s.EventsBuilder(), s.OnChunkUnload)

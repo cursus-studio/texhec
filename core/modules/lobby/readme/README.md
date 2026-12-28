@@ -9,9 +9,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               7            129             35            760
+Go                               7            129             36            760
 -------------------------------------------------------------------------------
-SUM:                             7            129             35            760
+SUM:                             7            129             36            760
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -111,7 +111,9 @@ SUM:                             7            129             35            760
   - `core/modules/player.NewActingPlayer`
   - `core/modules/player.NewColor`
   - `core/modules/player.NewName`
+  - `core/modules/player.NewPlayerUUID`
   - `core/modules/player.NewPlayersConnection`
+  - `core/modules/player.PlayerUUID`
   - `core/modules/player.PlayersConnection`
 
 `core/modules/tile`:
