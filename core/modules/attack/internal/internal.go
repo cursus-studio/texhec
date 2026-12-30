@@ -84,26 +84,35 @@ func (s *service) CanBeAttacked(attackerUUID, attackedUUID actions.Entity) error
 	}
 
 	// check region
-	attackedRegion, ok := s.Pathfind().EntityRegion(attacked)
-	if !ok {
-		return s.Actions().CanBeAttacked().Error()
-	}
-	attackerOb, _ := s.Obstruction().Obstrucion().Get(attacker)
-	attackedOb, _ := s.Obstruction().Obstrucion().Get(attacked)
-	if attackerOb == attackedOb {
-		if attackerRegion, ok := s.Pathfind().EntityRegion(attacker); !ok || attackerRegion != attackedRegion {
-			return s.Actions().CanBeAttacked().Error()
-		}
-	} else {
-		attackerPos, ok := s.Tile().Pos().Get(attacker)
-		if !ok {
-			return s.Actions().CanBeAttacked().Error()
-		}
-		attackerCoords, _ := attackerPos.Aligned()
-		attackerRegion, ok := s.Pathfind().CoordsRegion(attackerCoords, attackedOb.Obstruction)
-		if !ok || attackerRegion != attackedRegion {
-			return s.Actions().CanBeAttacked().Error()
-		}
-	}
+	// here should be check can we attack a specific object:
+	// 1. is it in reach
+	// 2. is it on the same land
+	// 3. is it in reach from the same land
+	//
+	// currently due to performance concerns this is disabled
+	// especially when considering multiple obstructions (like water or air)
+
+	// previous code
+	// attackedRegion, ok := s.Pathfind().EntityRegion(attacked)
+	// if !ok {
+	// 	return s.Actions().CanBeAttacked().Error()
+	// }
+	// attackerOb, _ := s.Obstruction().Obstrucion().Get(attacker)
+	// attackedOb, _ := s.Obstruction().Obstrucion().Get(attacked)
+	// if attackerOb.Obstruction&attackedOb.Obstruction != 0 {
+	// 	if attackerRegion, ok := s.Pathfind().EntityRegion(attacker); !ok || attackerRegion != attackedRegion {
+	// 		return s.Actions().CanBeAttacked().Error()
+	// 	}
+	// } else {
+	// 	attackerPos, ok := s.Tile().Pos().Get(attacker)
+	// 	if !ok {
+	// 		return s.Actions().CanBeAttacked().Error()
+	// 	}
+	// 	attackerCoords, _ := attackerPos.Aligned()
+	// 	attackerRegion, ok := s.Pathfind().CoordsRegion(attackerCoords, attackedOb.Obstruction)
+	// 	if !ok || attackerRegion != attackedRegion {
+	// 		return s.Actions().CanBeAttacked().Error()
+	// 	}
+	// }
 	return nil
 }
