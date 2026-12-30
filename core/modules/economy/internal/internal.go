@@ -83,7 +83,7 @@ func (s *service) OnFrame(loop.FrameEvent) {
 	}
 
 	s.Hierarchy().SetParent(entity, uiCamera)
-	s.Transform().Pos().Set(entity, transform.NewPos(-10, 0, 0))
+	s.Transform().Pos().Set(entity, transform.NewPos(-10, 0, 1))
 	s.Transform().PivotPoint().Set(entity, transform.NewPivotPoint(1, 1, .5))
 	s.Transform().Inherit().Set(entity, transform.NewInherit(transform.RelativePos))
 	s.Transform().ParentPivotPoint().Set(entity, transform.NewParentPivotPoint(1, 1, .5))

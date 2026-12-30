@@ -46,9 +46,9 @@ mainLoop:
 
 		s.Transform().Pos().Set(quit, transform.NewPos(0, 0, 1))
 		s.Transform().Inherit().Set(quit, transform.NewInherit(transform.RelativePos))
-		s.Transform().ParentPivotPoint().Set(quit, transform.NewParentPivotPoint(1, 1, .5))
+		s.Transform().ParentPivotPoint().Set(quit, transform.NewParentPivotPoint(0, 1, .5))
 		s.Transform().Size().Set(quit, transform.NewSize(25, 25, 1))
-		s.Transform().PivotPoint().Set(quit, transform.NewPivotPoint(1, 1, .5))
+		s.Transform().PivotPoint().Set(quit, transform.NewPivotPoint(0, 1, .5))
 
 		s.Text().Content().Set(quit, text.NewText("X"))
 		s.Text().FontSize().Set(quit, text.NewFontSize(25))
