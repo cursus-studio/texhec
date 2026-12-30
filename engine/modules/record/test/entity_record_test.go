@@ -72,7 +72,7 @@ func TestDoesPeekRemove(t *testing.T) {
 		t.Fatalf("expected recording to exist")
 	}
 
-	emptyPeekRecording, ok := s.Record.Stop(peekRecordingID)
+	emptyPeekRecording, ok := s.Record.Peek(peekRecordingID)
 	if !ok {
 		t.Fatalf("expected recording to exist")
 	}
@@ -87,13 +87,8 @@ func TestDoesPeekRemove(t *testing.T) {
 		t.Fatalf("expected array components to be only component [%v] not %v", middleState, peekRecording.Entities.GetValues())
 	}
 
-	// adding and removing object leaves track after it
-	if len(emptyPeekRecording.Entities.GetIndices()) != 1 || emptyPeekRecording.Entities.GetIndices()[0] != entity {
-		t.Fatalf("expected array entities to be only entity [%v] not %v", entity, emptyPeekRecording.Entities.GetIndices())
-	}
-	if val := emptyPeekRecording.Entities.GetValues()[0]; len(emptyPeekRecording.Entities.GetValues()) != 1 ||
-		len(val) != 0 || val != nil {
-		t.Fatalf("expected array components to be only component [] not %v", emptyPeekRecording.Entities.GetValues())
+	if len(emptyPeekRecording.Entities.GetIndices()) != 0 {
+		t.Fatalf("expected array entities to be only entity [] not %v", emptyPeekRecording.Entities.GetIndices())
 	}
 
 	if len(emptyForwardRecording.Entities.GetIndices()) != 1 || emptyForwardRecording.Entities.GetIndices()[0] != entity {

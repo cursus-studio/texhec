@@ -17,7 +17,6 @@ func NewRemoveEntityEvent(entity EntityID) RemoveEntityEvent {
 type DirtySet interface {
 	// get also clears
 	Get() []EntityID
-	GetWithoutClear() []EntityID
 	Dirty(EntityID)
 	Clear()
 
@@ -44,6 +43,7 @@ type World interface {
 	// there is a public method [GetComponentArray] to call generic method in Go
 	OnArrayInitialization(func(AnyComponentArray))
 	GetArrByComp(Component) (AnyComponentArray, bool)
+	GetAllArrays() []AnyComponentArray
 
 	// tooling
 	WarmUp()

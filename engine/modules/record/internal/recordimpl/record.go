@@ -61,12 +61,24 @@ func (s *service) UUIDState(recording record.Recording) record.UUIDState {
 		if len(recording.Entities.GetValues()[i]) == 0 {
 			continue
 		}
-		state.Keys = append(state.Keys, s.UUID().CreateGetUUID(entity))
-		state.Values = append(state.Values, recording.Entities.GetValues()[i])
+		if !s.World().EntityExists(entity) {
+			continue
+		}
+
+		components := recording.Entities.GetValues()[i]
+		for _, component := range components {
+			if component.Value == nil {
+				continue
+			}
+			state.Values = append(state.Values, components)
+			state.Keys = append(state.Keys, s.UUID().CreateGetUUID(entity))
+			break
+		}
 	}
 
 	return state
 }
+
 func (s *service) ApplyUUIDState(config record.Config, state record.UUIDState) {
 	arrays := make([]entityArray, 0, len(*config.ComponentsOrder))
 	for _, arrayType := range *config.ComponentsOrder {

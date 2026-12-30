@@ -4,6 +4,7 @@ import (
 	"engine/modules/datastructures"
 	"engine/modules/ecs"
 	"engine/modules/record"
+	"slices"
 
 	"github.com/ogiusek/events"
 )
@@ -131,7 +132,13 @@ func (s *entityKeyedRecorder) Peek(id record.RecordingID) (r record.Recording, o
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
 	if recording, ok := s.forwardRecordings.Get(id); ok {
-		return s.getStateFor(recording.Config, recording.DirtySet.GetWithoutClear()), true
+		entities := slices.DeleteFunc(recording.DirtySet.Get(), func(entity ecs.EntityID) bool {
+			return !s.World().EntityExists(entity)
+		})
+		for _, entity := range entities {
+			recording.DirtySet.Dirty(entity)
+		}
+		return s.getStateFor(recording.Config, entities), true
 	}
 	if recording, ok := s.backwardsRecordings.Get(id); ok {
 		s.SyncBackwardsRecordingState()

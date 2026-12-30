@@ -17,12 +17,12 @@ goos: linux
 goarch: amd64
 pkg: engine/modules/record/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkEntityRecording-8                  	  342579	      3616 ns/op
-BenchmarkCreateNEntitiesEntityRecording-8   	 9928200	       119.0 ns/op
-BenchmarkEntityApply1Entities-8             	 7118329	       167.2 ns/op
-BenchmarkEntityApply10Entities-8            	 2134527	       565.0 ns/op
+BenchmarkEntityRecording-8                  	  324878	      3761 ns/op
+BenchmarkCreateNEntitiesEntityRecording-8   	 7711326	       134.0 ns/op
+BenchmarkEntityApply1Entities-8             	 7066240	       169.4 ns/op
+BenchmarkEntityApply10Entities-8            	 2191599	       544.9 ns/op
 PASS
-ok  	engine/modules/record/test	5.900s
+ok  	engine/modules/record/test	5.633s
 ```
 ## Lines of code
 ```
@@ -30,9 +30,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               8            136             35            730
+Go                               8            138             34            743
 -------------------------------------------------------------------------------
-SUM:                             8            136             35            730
+SUM:                             8            138             34            743
 -------------------------------------------------------------------------------
 ```
 ## Dependencies

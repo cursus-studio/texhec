@@ -87,6 +87,13 @@ func (world *world) GetArrByComp(zero ecstypes.Component) (ecstypes.AnyComponent
 	arr, ok := world.storage.arrays[newComponentType(reflect.TypeOf(zero))]
 	return arr, ok
 }
+func (world *world) GetAllArrays() []ecstypes.AnyComponentArray {
+	arrays := make([]ecstypes.AnyComponentArray, 0, len(world.storage.arraySlice))
+	for _, arr := range world.storage.arraySlice {
+		arrays = append(arrays, arr)
+	}
+	return arrays
+}
 
 func GetComponentArray[Component any](rawWorld ecstypes.World) ecstypes.ComponentArray[Component] {
 	world := rawWorld.(*world)

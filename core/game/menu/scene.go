@@ -22,6 +22,18 @@ import (
 var Pkg = ioc.NewPkg(func(b ioc.Builder) {
 	ioc.Register(b, func(c ioc.Dic) game.MainMenuBuilder {
 		world := ioc.Get[game.GameWorld](c)
+		// usefull when there are leaking entities
+		// events.Listen(world.EventsBuilder(), func(loop.TickEvent) {
+		// 	arrays := world.World().GetAllArrays()
+		// 	msg := &strings.Builder{}
+		// 	for _, arr := range arrays {
+		// 		fmt.Fprintf(msg, "%3d %v\n",
+		// 			len(arr.GetEntities()),
+		// 			arr.ComponentType().String(),
+		// 		)
+		// 	}
+		// 	world.Logger().Info(errors.New(msg.String()))
+		// })
 		return func(sceneParent ecs.EntityID) {
 			world.Ui().AddBgCamera(sceneParent)
 

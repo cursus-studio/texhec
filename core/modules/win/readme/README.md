@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               3             26              6            145
+Go                               3             26              6            143
 -------------------------------------------------------------------------------
-SUM:                             3             26              6            145
+SUM:                             3             26              6            143
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -31,9 +31,7 @@ SUM:                             3             26              6            145
   - `core/modules/win.Service`
 
 `engine/modules/delay`:
-  - `engine/modules/delay.ApplyDelay`
   - `engine/modules/delay.Delay`
-  - `engine/modules/delay.Event`
   - `engine/modules/delay.NewDelayedEvent`
 
 `engine/modules/ecs`:

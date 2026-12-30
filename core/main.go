@@ -164,15 +164,7 @@ func main() {
 // TODO
 
 // bugs:
-// when playing second game wallet isn't loaded properly from players initials
-//
-// when playing with desynchronized clocks:
-// - client ignored the event
-// - server received event and handled it
-//
-// application froze randomly when I've selected pathfind
-//
-// cannot attack buildings on texhec biome
+// - cannot attack buildings on texhec biome
 
 // 1. winning condition
 //    add animation or something on win/lose
@@ -187,6 +179,10 @@ func main() {
 // 7. add tests to feature module for re-render
 // 8. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned, min 2 people game should be required)
 // 9. add AI
+
+// bugs:
+// - when host leaves a game -> frame rate drops to 30fps
+// - when starting game, to which we joined, after in previous one host left -> game breaks and generates world like a thousand times
 
 // 1. reactivity like in solid
 // think about signals like in solid.

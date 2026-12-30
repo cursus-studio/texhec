@@ -101,8 +101,6 @@ func (s *service) EliminatePlayer(player ecs.EntityID) {
 
 		events.Emit(s.Events(), transition.NewTransitionEvent(
 			confettiEntity, render.NewTextureFrame(0), render.NewTextureFrame(1), duration))
-		e := delay.NewDelayedEvent(ecs.NewRemoveEntityEvent(confettiEntity), duration)
-		s.Logger().Info(fmt.Errorf("%T", e.Event.ApplyDelay(0)))
 		s.Delay().Delay(delay.NewDelayedEvent(ecs.NewRemoveEntityEvent(confettiEntity), duration))
 	}
 	for _, p := range s.Ui().ShowMenu() {

@@ -13,18 +13,18 @@ goos: linux
 goarch: amd64
 pkg: engine/modules/hierarchy/test
 cpu: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
-BenchmarkChildren_1-8                          	217601652	         5.570 ns/op
-BenchmarkChildren_10-8                         	205302268	         5.859 ns/op
-BenchmarkChildren_100-8                        	211095188	         5.703 ns/op
-BenchmarkFlatChildren_1_1-8                    	163527422	         7.326 ns/op
-BenchmarkFlatChildren_10_10-8                  	160951824	         7.468 ns/op
-BenchmarkAddChildToParentWithGrandParent-8     	 7284375	       160.4 ns/op
-BenchmarkAddChildToParentWith5GrandParents-8   	 7525882	       153.9 ns/op
-BenchmarkRemoveChild-8                         	   93019	    102445 ns/op
-BenchmarkRemoveParentWith1Children-8           	   50838	     22643 ns/op
-BenchmarkRemoveParentWith100Children-8         	    5156	    206287 ns/op
+BenchmarkChildren_1-8                          	208601995	         5.659 ns/op
+BenchmarkChildren_10-8                         	217977777	         5.528 ns/op
+BenchmarkChildren_100-8                        	212842276	         5.575 ns/op
+BenchmarkFlatChildren_1_1-8                    	170691616	         7.007 ns/op
+BenchmarkFlatChildren_10_10-8                  	171696477	         7.048 ns/op
+BenchmarkAddChildToParentWithGrandParent-8     	 6560616	       192.8 ns/op
+BenchmarkAddChildToParentWith5GrandParents-8   	 5968395	       176.8 ns/op
+BenchmarkRemoveChild-8                         	   91335	    100842 ns/op
+BenchmarkRemoveParentWith1Children-8           	   48573	     23188 ns/op
+BenchmarkRemoveParentWith100Children-8         	    4584	    223308 ns/op
 PASS
-ok  	engine/modules/hierarchy/test	21.822s
+ok  	engine/modules/hierarchy/test	21.380s
 ```
 ## Lines of code
 ```
@@ -32,9 +32,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               9            126             22            585
+Go                              10            149             35            724
 -------------------------------------------------------------------------------
-SUM:                             9            126             22            585
+SUM:                            10            149             35            724
 -------------------------------------------------------------------------------
 ```
 ## Dependencies

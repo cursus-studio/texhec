@@ -2,11 +2,12 @@ package internal
 
 import (
 	"engine/modules/console"
+	"fmt"
 	"strings"
 )
 
 type service struct {
-	permanent          string
+	permanent          *strings.Builder
 	previousDrawnLines int
 	toPrint            string
 	print              func(string)
@@ -14,7 +15,7 @@ type service struct {
 
 func NewConsole() console.Service {
 	return &service{
-		permanent:          "",
+		permanent:          &strings.Builder{},
 		previousDrawnLines: 0,
 		print:              func(s string) { print(s) },
 	}
@@ -27,7 +28,7 @@ func (console *service) Disable() {
 	console.print = func(s string) {}
 }
 func (console *service) PrintPermanent(text string) {
-	console.permanent += text + "\n"
+	fmt.Fprintf(console.permanent, "%s\n", text)
 }
 
 func (console *service) Print(text string) {
@@ -41,8 +42,8 @@ func (console *service) Flush() {
 		builder.WriteString(goToPreviousLine() + clearCurrentLine())
 	}
 	flushed := builder.String()
-	console.print(flushed + console.permanent + console.toPrint)
-	console.permanent = ""
+	console.print(flushed + console.permanent.String() + console.toPrint)
+	console.permanent.Reset()
 	console.previousDrawnLines = strings.Count(console.toPrint, "\n")
 	console.toPrint = ""
 }

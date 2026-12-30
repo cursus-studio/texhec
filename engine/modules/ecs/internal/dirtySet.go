@@ -21,7 +21,6 @@ func (f *dirtySet) Get() []ecstypes.EntityID {
 	f.Clear()
 	return values
 }
-func (f *dirtySet) GetWithoutClear() []ecstypes.EntityID { return f.entities }
 
 func (f *dirtySet) Dirty(entity ecstypes.EntityID) {
 	if !f.ok {
