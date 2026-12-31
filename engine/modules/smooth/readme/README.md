@@ -8,9 +8,9 @@ github.com/AlDanial/cloc
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-Go                               4             31              6            173
+Go                               4             31              6            176
 -------------------------------------------------------------------------------
-SUM:                             4             31              6            173
+SUM:                             4             31              6            176
 -------------------------------------------------------------------------------
 ```
 ## Dependencies
@@ -47,6 +47,7 @@ SUM:                             4             31              6            173
   - `engine/modules/smooth.SmoothConstraint`
 
 `engine/modules/transition`:
+  - `engine/modules/transition.Duration`
   - `engine/modules/transition.LerpConstraint`
   - `engine/modules/transition.NewTransition`
   - `engine/modules/transition.To`

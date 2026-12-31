@@ -50,6 +50,9 @@ func (s *system[Component]) First(event FirstEvent) {
 		if !ok {
 			continue
 		}
+		if lerp.Duration != event.Delta {
+			continue
+		}
 		s.Service.lerpArray.Remove(entity)
 		s.Service.componentArray.Set(entity, lerp.To)
 	}
