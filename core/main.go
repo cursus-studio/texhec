@@ -163,22 +163,17 @@ func main() {
 
 // TODO
 
-// bugs:
-// - cannot attack buildings on texhec biome
-
-// 1. winning condition
+// 1. write in reach reactions
+//    based on collisions module (it'll need an extension)
+//    then add to all immobile objects reaction to automatically attack once enemy is in reach
+// 2. winning condition
 //    add animation or something on win/lose
-// 2. render wallet in proper place
-//    money isn't visible in buying menu
 // 3. on deploy when object can move then behave like in attack module
-// 4. tweak:
-//    health
-//    economy
-// 5. fog of war
-// 6. research
-// 7. add tests to feature module for re-render
-// 8. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned, min 2 people game should be required)
-// 9. add AI
+// 4. fog of war
+// 5. research
+// 6. add tests to feature module for re-render
+// 7. re-connect (on re-connect mid game cursor disappears and player doesn't get assigned, min 2 people game should be required)
+// 8. add AI
 
 // bugs:
 // - when host leaves a game -> frame rate drops to 30fps
