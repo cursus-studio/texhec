@@ -8,6 +8,7 @@ import (
 
 type Service interface {
 	Collider() ecs.ComponentArray[ColliderComponent]
+	CollisionMask() ecs.ComponentArray[CollisionMaskComponent]
 
 	// todo add collision groups
 	// narrow

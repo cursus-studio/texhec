@@ -14,17 +14,29 @@ import (
 	"github.com/ogiusek/ioc/v2"
 )
 
+type EntityData struct {
+	ChunkPositions []mgl32.Vec2
+	CollidesWith   datastructures.Set[ecs.EntityID]
+}
+
+func NewEntityData(positions []mgl32.Vec2, collidesWith datastructures.Set[ecs.EntityID]) EntityData {
+	return EntityData{positions, collidesWith}
+}
+
+//
+
 type service struct {
 	// shared
 	engine.EngineWorld `inject:""`
 
-	collider ecs.ComponentArray[collider.ColliderComponent]
+	collider      ecs.ComponentArray[collider.ColliderComponent]
+	collisionMask ecs.ComponentArray[collider.CollisionMaskComponent]
 
 	// tracking
 	collidersDirtySet ecs.DirtySet
 	chunkSize         float32
 	chunks            map[mgl32.Vec2]datastructures.Set[ecs.EntityID]
-	entitiesPositions map[ecs.EntityID][]mgl32.Vec2
+	entities          datastructures.SparseArray[ecs.EntityID, EntityData]
 
 	rayFallTroughPolicies []collider.FallTroughPolicy
 }
@@ -35,6 +47,7 @@ func NewService(c ioc.Dic,
 	s := ioc.GetServices[*service](c)
 
 	s.collider = ecs.GetComponentArray[collider.ColliderComponent](s.World())
+	s.collisionMask = ecs.GetComponentArray[collider.CollisionMaskComponent](s.World())
 
 	s.collidersDirtySet = ecs.NewDirtySet()
 	s.Transform().AddDirtySet(s.collidersDirtySet)
@@ -42,7 +55,7 @@ func NewService(c ioc.Dic,
 
 	s.chunkSize = chunkSize
 	s.chunks = make(map[mgl32.Vec2]datastructures.Set[ecs.EntityID])
-	s.entitiesPositions = make(map[ecs.EntityID][]mgl32.Vec2)
+	s.entities = datastructures.NewSparseArray[ecs.EntityID, EntityData]()
 	s.rayFallTroughPolicies = make([]collider.FallTroughPolicy, 0)
 
 	return s
@@ -88,7 +101,9 @@ func (s *service) ApplyChanges() {
 		}
 		aabb := TransformAABB(s.Transform(), entity)
 		positions := s.getPositions(aabb)
-		s.entitiesPositions[entity] = positions
+		// s.entities.Set(entity, NewEntityData(positions, collidesWith))
+		s.entities.Set(entity, NewEntityData(positions, nil))
+		// if collides with something then apply it
 		for _, position := range positions {
 			arr, ok := s.chunks[position]
 			if !ok {
@@ -102,12 +117,15 @@ func (s *service) ApplyChanges() {
 
 func (s *service) Remove(entities ...ecs.EntityID) {
 	for _, entity := range entities {
-		positions, ok := s.entitiesPositions[entity]
+		data, ok := s.entities.Get(entity)
 		if !ok {
 			continue
 		}
-		delete(s.entitiesPositions, entity)
-		for _, position := range positions {
+		s.entities.Remove(entity)
+		// for _, collidesWith := range data.CollidesWith.Get() {
+		// 	// remove for each
+		// }
+		for _, position := range data.ChunkPositions {
 			arr, ok := s.chunks[position]
 			if !ok {
 				continue
@@ -124,6 +142,9 @@ func (s *service) Remove(entities ...ecs.EntityID) {
 //
 
 func (s *service) Collider() ecs.ComponentArray[collider.ColliderComponent] { return s.collider }
+func (s *service) CollisionMask() ecs.ComponentArray[collider.CollisionMaskComponent] {
+	return s.collisionMask
+}
 
 func (s *service) CollidesWithRay(entity ecs.EntityID, ray collider.Ray) *collider.ObjectRayCollision {
 	s.ApplyChanges()
